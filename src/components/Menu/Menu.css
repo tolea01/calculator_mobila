@@ -1,0 +1,35 @@
+.menu-bar {
+  width: 45px;
+  height: 100vh;
+  background-color: #303030;
+}
+
+.menu-button {
+  margin-top: 100px;
+  cursor: pointer;
+  color: #f7f7f7
+}
+
+.menu-button:hover, .admin-panel-close:hover {
+  color: var(--primary-color);
+}
+
+.admin-panel {
+  width: 270px !important;
+  background-color: #303030;
+  color: #f7f7f7;
+}
+
+.admin-panel-close {
+  cursor: pointer;
+}
+
+.menu-item {
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu-item:hover, .active {
+  background-color: #3c3c3c;
+  color: var(--primary-color);
+}

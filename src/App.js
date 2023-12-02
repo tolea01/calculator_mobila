@@ -1,9 +1,10 @@
-import Login from "./pages/Login/Login";
+import Login from './pages/Login/Login';
+import Menu from './components/Menu/Menu';
 
 function App() {
   return (
-    <Login/>
-  )
+    <Menu />
+  );
 }
 
 export default App;
