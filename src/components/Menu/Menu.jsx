@@ -11,7 +11,10 @@ const Menu = () => {
 
   const handleClose = () => setShow(false);
   const toggleShow = () => setShow((show) => !show);
-  const handleItemClick = (index) => setSelectedItem(index);
+  const handleItemClick = (index) => {
+    setSelectedItem(index)
+    handleClose();
+  }
 
   return (
     <section>
