@@ -9,14 +9,11 @@
 
 .login-form {
   width: 60%;
+  @media (max-width: 720px) {
+    width: 100%;
+  }
 }
 
 .login-form input, .login-button {
   height: 45px;
-}
-
-@media(max-width: 720px) {
-  .login-form {
-    width: 100%;
-  }
 }
