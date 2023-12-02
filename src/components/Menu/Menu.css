@@ -25,7 +25,8 @@
 }
 
 .menu-item {
-  list-style: none;
+  text-decoration: none;
+  color: #f7f7f7;
   cursor: pointer;
 }
 

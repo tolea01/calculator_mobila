@@ -3,6 +3,7 @@ import MenuStyles from './Menu.css'
 import {Offcanvas} from 'react-bootstrap';
 import {AiOutlineMenuUnfold, AiOutlineClose} from "react-icons/ai";
 import {FaDatabase, FaEdit, FaCog} from "react-icons/fa";
+import {Link} from 'react-router-dom'
 
 const Menu = () => {
   const [show, setShow] = useState(false);
@@ -26,21 +27,21 @@ const Menu = () => {
         <Offcanvas.Body className="p-0">
           <nav className="menu">
             <ul className="menu-list p-0">
-              <li className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 1 ? 'active' : ''}`}
+              <Link to="/" className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 1 ? 'active' : ''}`}
                   onClick={() => handleItemClick(1)}>
                 <FaDatabase className="me-3"/>
                 Baza de comenzi
-              </li>
-              <li className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 2 ? 'active' : ''}`}
+              </Link>
+              <Link to="create-order" className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 2 ? 'active' : ''}`}
                   onClick={() => handleItemClick(2)}>
                 <FaEdit className="me-3"/>
                 Crează comanda
-              </li>
-              <li className={`menu-item p-3 d-flex align-items-center ${selectedItem === 3 ? 'active' : ''}`}
+              </Link>
+              <Link to="edit" className={`menu-item p-3 d-flex align-items-center ${selectedItem === 3 ? 'active' : ''}`}
                   onClick={() => handleItemClick(3)}>
                 <FaCog className="me-3"/>
                 Editează materiale
-              </li>
+              </Link>
             </ul>
           </nav>
         </Offcanvas.Body>
