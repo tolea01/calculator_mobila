@@ -1,8 +1,10 @@
 import React from 'react';
 import CreateOrderStyles from './CreateOrder.css';
 import {Button, Container, Form, Row, Table} from "react-bootstrap";
-import {FaUserEdit} from "react-icons/fa";
 import {MdAddBox} from "react-icons/md";
+import {FaDownload} from "react-icons/fa";
+import {FaSave} from "react-icons/fa";
+import { FaTrash } from "react-icons/fa";
 
 const CreateOrder = () => {
   const addTableInput = (inputType, length, lastColumnsReadonly) => {
@@ -47,6 +49,7 @@ const CreateOrder = () => {
             <caption>Materiale</caption>
             <thead className="text-center table-primary">
             <tr>
+              <th></th>
               <th>Detaliu</th>
               <th>Material</th>
               <th>Un.m</th>
@@ -61,6 +64,9 @@ const CreateOrder = () => {
             </thead>
             <tbody>
             <tr>
+              <td>
+                <MdAddBox className="add-row-icon" size={20}/>
+              </td>
               {addTableInput('text', 2)}
               {addTableInput('number', 8, 2)}
             </tr>
@@ -74,6 +80,7 @@ const CreateOrder = () => {
             <caption>Lucrări</caption>
             <thead className="text-center table-primary">
             <tr>
+              <th></th>
               <th>Lucrare</th>
               <th>Un.m</th>
               <th>L</th>
@@ -87,6 +94,9 @@ const CreateOrder = () => {
             </thead>
             <tbody>
             <tr>
+              <td>
+                <MdAddBox className="add-row-icon" size={20}/>
+              </td>
               {addTableInput('text', 2)}
               {addTableInput('number', 7, 2)}
             </tr>
@@ -100,6 +110,7 @@ const CreateOrder = () => {
             <caption>Alte checluieli</caption>
             <thead className="text-center table-primary">
             <tr>
+              <th></th>
               <th>Cheltuieli</th>
               <th>Unități</th>
               <th>Cantitate(1)</th>
@@ -110,6 +121,9 @@ const CreateOrder = () => {
             </thead>
             <tbody>
             <tr>
+              <td>
+                <MdAddBox className="add-row-icon" size={20}/>
+              </td>
               {addTableInput('text', 1)}
               {addTableInput('number', 5, 2)}
             </tr>
@@ -119,6 +133,22 @@ const CreateOrder = () => {
         </Row>
 
         <h3 className="text-end m-0">Spre plata: 2000</h3>
+
+        <div className="mt-3 d-flex justify-content-end">
+
+          <Button variant="danger">
+            <FaTrash/>
+          </Button>
+
+          <Button className="mx-3" variant="success">
+            <FaSave/>
+          </Button>
+
+          <Button variant="primary">
+            <FaDownload/>
+          </Button>
+
+        </div>
       </Container>
     </section>
   );

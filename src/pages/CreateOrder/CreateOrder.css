@@ -3,3 +3,11 @@
     /*border: 0;*/
     /*outline: 0;*/
 }
+
+.add-row-icon {
+    cursor: pointer;
+}
+
+.add-row-icon:hover {
+    color: var(--primary-color)
+}
