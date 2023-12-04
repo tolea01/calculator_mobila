@@ -5,10 +5,31 @@ import {FaUserEdit} from "react-icons/fa";
 import {MdAddBox} from "react-icons/md";
 
 const CreateOrder = () => {
+  const addTableInput = (inputType, length, lastColumnsReadonly) => {
+    return Array.from({length: length}, (_, index) => (
+      <>
+        <td className="text-center" key={index}>
+          <input
+            type={inputType}
+            min={inputType === 'number' ? 0 : undefined}
+            className="table-input text-center"
+            readOnly={lastColumnsReadonly ? index >= length - lastColumnsReadonly : null}
+          />
+        </td>
+      </>
+    ));
+  }
   return (
     <section className="create-order">
       <Container fluid='xl'>
         <h2 className="mb-3">Crează comanda</h2>
+
+        <div className="d-flex gap-3 mb-4">
+          <Form.Control type="text" placeholder="Client"/>
+          <Form.Control type="text" placeholder="Telefon"/>
+          <Form.Control type="text" placeholder="Adresa"/>
+        </div>
+
         <Form className="d-flex search-input mb-4">
           <Form.Control
             type="search"
@@ -21,7 +42,7 @@ const CreateOrder = () => {
 
         <h2 className="mb-3 text-center">Produs1</h2>
 
-        <Row className="m-0">
+        <Row>
           <Table responsive="xl" className="table caption-top table-bordered">
             <caption>Materiale</caption>
             <thead className="text-center table-primary">
@@ -40,18 +61,15 @@ const CreateOrder = () => {
             </thead>
             <tbody>
             <tr>
-              {Array.from({length: 10}, (_, index) => (
-                <td key={index}>
-                  <Form.Control type="number" size="sm"/>
-                </td>
-              ))}
+              {addTableInput('text', 2)}
+              {addTableInput('number', 8, 2)}
             </tr>
             </tbody>
           </Table>
           <h4 className="text-end">Total: 200</h4>
         </Row>
 
-        <Row className="m-0">
+        <Row>
           <Table responsive="xl" className="table caption-top table-bordered">
             <caption>Lucrări</caption>
             <thead className="text-center table-primary">
@@ -69,18 +87,15 @@ const CreateOrder = () => {
             </thead>
             <tbody>
             <tr>
-              {Array.from({length: 9}, (_, index) => (
-                <td key={index}>
-                  <Form.Control type="number" size="sm"/>
-                </td>
-              ))}
+              {addTableInput('text', 2)}
+              {addTableInput('number', 7, 2)}
             </tr>
             </tbody>
           </Table>
           <h4 className="text-end">Total: 200</h4>
         </Row>
 
-        <Row className="m-0">
+        <Row>
           <Table responsive="xl" className="table caption-top table-bordered">
             <caption>Alte checluieli</caption>
             <thead className="text-center table-primary">
@@ -95,19 +110,15 @@ const CreateOrder = () => {
             </thead>
             <tbody>
             <tr>
-              {Array.from({length: 6}, (_, index) => (
-                <td key={index}>
-                  <Form.Control type="number" size="sm"/>
-                </td>
-              ))}
+              {addTableInput('text', 1)}
+              {addTableInput('number', 5, 2)}
             </tr>
             </tbody>
           </Table>
           <h4 className="text-end">Total: 200</h4>
         </Row>
-        <Row className="m-0">
-          <h3 className="text-end">Spre plata: 2000</h3>
-        </Row>
+
+        <h3 className="text-end m-0">Spre plata: 2000</h3>
       </Container>
     </section>
   );

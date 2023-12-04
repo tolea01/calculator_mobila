@@ -24,6 +24,10 @@
   cursor: pointer;
 }
 
+.active {
+  border-left: 3px solid var(--primary-color);
+}
+
 .menu-item:hover, .active {
   background-color: #3c3c3c;
   color: var(--primary-color);

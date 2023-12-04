@@ -50,30 +50,6 @@ const Main = () => {
               <FaUserEdit className="order-edit" size={20}/>
             </td>
           </tr>
-          <tr>
-            <td>2</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td className="text-center">
-              <FaUserEdit className="order-edit" size={20}/>
-            </td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td>Table cell</td>
-            <td className="text-center">
-              <FaUserEdit className="order-edit" size={20}/>
-            </td>
-          </tr>
           </tbody>
         </Table>
         <Pagination className="d-flex justify-content-end">

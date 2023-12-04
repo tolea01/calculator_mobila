@@ -1,20 +1,34 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import MenuStyles from './Menu.css'
 import {Offcanvas} from 'react-bootstrap';
 import {AiOutlineMenuUnfold, AiOutlineClose} from "react-icons/ai";
 import {FaDatabase, FaEdit, FaCog} from "react-icons/fa";
-import {Link} from 'react-router-dom'
+import {Link, useLocation} from 'react-router-dom'
 
 const Menu = () => {
   const [show, setShow] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(1)
+  const [selectedItem, setSelectedItem] = useState(1);
+  const location = useLocation();
+
+  useEffect(() => {
+    switch (location.pathname) {
+      case '/':
+        setSelectedItem(1);
+        break;
+      case '/create-order':
+        setSelectedItem(2);
+        break;
+      case '/edit':
+        setSelectedItem(3);
+        break;
+      default:
+        setSelectedItem(1);
+        break;
+    }
+  }, [location.pathname]);
 
   const handleClose = () => setShow(false);
   const toggleShow = () => setShow((show) => !show);
-  const handleItemClick = (index) => {
-    setSelectedItem(index)
-    handleClose();
-  }
 
   return (
     <section>
@@ -30,18 +44,21 @@ const Menu = () => {
         <Offcanvas.Body className="p-0">
           <nav className="menu">
             <ul className="menu-list p-0">
-              <Link to="/" className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 1 ? 'active' : ''}`}
-                  onClick={() => handleItemClick(1)}>
+              <Link to="/"
+                    className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 1 ? 'active' : ''}`}
+                    onClick={() => handleClose()}>
                 <FaDatabase className="me-3"/>
                 Baza de comenzi
               </Link>
-              <Link to="create-order" className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 2 ? 'active' : ''}`}
-                  onClick={() => handleItemClick(2)}>
+              <Link to="create-order"
+                    className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 2 ? 'active' : ''}`}
+                    onClick={() => handleClose()}>
                 <FaEdit className="me-3"/>
                 Crează comanda
               </Link>
-              <Link to="edit" className={`menu-item p-3 d-flex align-items-center ${selectedItem === 3 ? 'active' : ''}`}
-                  onClick={() => handleItemClick(3)}>
+              <Link to="edit"
+                    className={`menu-item p-3 d-flex align-items-center ${selectedItem === 3 ? 'active' : ''}`}
+                    onClick={() => handleClose()}>
                 <FaCog className="me-3"/>
                 Editează materiale
               </Link>
