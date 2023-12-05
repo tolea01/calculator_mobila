@@ -1,7 +1,6 @@
 .table-input {
-    width: 100px;
-    /*border: 0;*/
-    /*outline: 0;*/
+    width: 100%;
+    min-width: 50px;
 }
 
 .add-row-icon {
@@ -10,4 +9,10 @@
 
 .add-row-icon:hover {
     color: var(--primary-color)
+}
+
+.order-input {
+    @media (max-width: 768px) {
+        margin-bottom: 1rem;
+    }
 }

@@ -17,8 +17,18 @@ body {
 
 .menu-bar {
     width: 45px;
-    height: 100vh;
+    min-height: 100vh;
     background-color: #303030;
+    position: sticky;
+    top: 0;
+}
+
+.search-input {
+    width: 100%;
+}
+
+.search-button {
+    width: 25%;
 }
 
 .main, .create-order {

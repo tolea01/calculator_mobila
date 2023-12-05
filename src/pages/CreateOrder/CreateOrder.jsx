@@ -1,34 +1,49 @@
-import React from 'react';
+import React, {Fragment, useRef, useState} from 'react';
 import CreateOrderStyles from './CreateOrder.css';
-import {Button, Container, Form, Row, Table} from "react-bootstrap";
-import {MdAddBox} from "react-icons/md";
-import {FaDownload} from "react-icons/fa";
-import {FaSave} from "react-icons/fa";
-import { FaTrash } from "react-icons/fa";
+import {Button, Container, Form, Row, Table} from 'react-bootstrap';
+import {MdAddBox} from 'react-icons/md';
+import {FaDownload} from 'react-icons/fa';
+import {FaSave} from 'react-icons/fa';
+import {FaTrash} from 'react-icons/fa';
 
 const CreateOrder = () => {
+
+  const handleClick = () => {
+    // const clickedElement = event.target;
+    // const row = clickedElement.closest('tr');
+  };
+
+
   const addTableInput = (inputType, length, lastColumnsReadonly) => {
     return Array.from({length: length}, (_, index) => (
-      <>
-        <td className="text-center" key={index}>
-          <input
-            type={inputType}
-            min={inputType === 'number' ? 0 : undefined}
-            className="table-input text-center"
-            readOnly={lastColumnsReadonly ? index >= length - lastColumnsReadonly : null}
-          />
-        </td>
-      </>
+      <td className="text-center" key={index}>
+        <input
+          type={inputType}
+          min={inputType === 'number' ? 0 : undefined}
+          defaultValue={inputType === 'number' ? 0 : ''}
+          className="table-input text-center"
+          readOnly={lastColumnsReadonly ? index >= length - lastColumnsReadonly : null}
+        />
+      </td>
     ));
-  }
+  };
+
   return (
     <section className="create-order">
-      <Container fluid='xl'>
+      <Container fluid="xl">
         <h2 className="mb-3">Crează comanda</h2>
 
-        <div className="d-flex gap-3 mb-4">
-          <Form.Control type="text" placeholder="Client"/>
-          <Form.Control type="text" placeholder="Telefon"/>
+        <div className="d-md-flex d-sm-block gap-3 mb-4">
+          <Form.Control
+            className="order-input mb-md-0"
+            type="text"
+            placeholder="Client"
+          />
+          <Form.Control
+            className="order-input mb-md-0"
+            type="text"
+            placeholder="Telefon"
+          />
           <Form.Control type="text" placeholder="Adresa"/>
         </div>
 
@@ -39,7 +54,9 @@ const CreateOrder = () => {
             className="me-2"
             aria-label="Search"
           />
-          <Button className="search-button" variant="primary">Adaugă</Button>
+          <Button className="search-button" variant="primary">
+            Adaugă
+          </Button>
         </Form>
 
         <h2 className="mb-3 text-center">Produs1</h2>
@@ -65,10 +82,14 @@ const CreateOrder = () => {
             <tbody>
             <tr>
               <td>
-                <MdAddBox className="add-row-icon" size={20}/>
+                <MdAddBox
+                  className="add-row-icon"
+                  size={23}
+                  onClick={(event) => handleClick(event)}
+                />
               </td>
               {addTableInput('text', 2)}
-              {addTableInput('number', 8, 2)}
+              {addTableInput('number', 8, 3)}
             </tr>
             </tbody>
           </Table>
@@ -95,10 +116,10 @@ const CreateOrder = () => {
             <tbody>
             <tr>
               <td>
-                <MdAddBox className="add-row-icon" size={20}/>
+                <MdAddBox className="add-row-icon" size={23}/>
               </td>
               {addTableInput('text', 2)}
-              {addTableInput('number', 7, 2)}
+              {addTableInput('number', 7, 3)}
             </tr>
             </tbody>
           </Table>
@@ -122,20 +143,18 @@ const CreateOrder = () => {
             <tbody>
             <tr>
               <td>
-                <MdAddBox className="add-row-icon" size={20}/>
+                <MdAddBox className="add-row-icon" size={23}/>
               </td>
               {addTableInput('text', 1)}
-              {addTableInput('number', 5, 2)}
+              {addTableInput('number', 5, 3)}
             </tr>
             </tbody>
           </Table>
           <h4 className="text-end">Total: 200</h4>
+          <h3 className="text-end m-0">Suma totală: 2000</h3>
         </Row>
 
-        <h3 className="text-end m-0">Spre plata: 2000</h3>
-
-        <div className="mt-3 d-flex justify-content-end">
-
+        <div className="mt-3 mb-3 d-flex justify-content-end">
           <Button variant="danger">
             <FaTrash/>
           </Button>
@@ -147,7 +166,6 @@ const CreateOrder = () => {
           <Button variant="primary">
             <FaDownload/>
           </Button>
-
         </div>
       </Container>
     </section>
