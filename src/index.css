@@ -31,7 +31,7 @@ body {
     width: 25%;
 }
 
-.main, .create-order {
+.main, .create-order, .edit, .add {
     width: calc(100% - 45px);
     height: 100%;
     margin-top: 3%;

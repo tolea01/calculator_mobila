@@ -88,8 +88,8 @@ const CreateOrder = () => {
                   onClick={(event) => handleClick(event)}
                 />
               </td>
-              {addTableInput('text', 2)}
-              {addTableInput('number', 8, 3)}
+              {addTableInput('text', 3)}
+              {addTableInput('number', 7, 3)}
             </tr>
             </tbody>
           </Table>

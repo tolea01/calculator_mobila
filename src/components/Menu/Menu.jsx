@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import MenuStyles from './Menu.css'
 import {Offcanvas} from 'react-bootstrap';
 import {AiOutlineMenuUnfold, AiOutlineClose} from "react-icons/ai";
-import {FaDatabase, FaEdit, FaCog} from "react-icons/fa";
+import {FaDatabase, FaEdit, FaCog, FaPlus} from "react-icons/fa";
 import {Link, useLocation} from 'react-router-dom'
 
 const Menu = () => {
@@ -20,6 +20,9 @@ const Menu = () => {
         break;
       case '/edit':
         setSelectedItem(3);
+        break;
+      case '/add':
+        setSelectedItem(4);
         break;
       default:
         setSelectedItem(1);
@@ -57,10 +60,16 @@ const Menu = () => {
                 Crează comanda
               </Link>
               <Link to="edit"
-                    className={`menu-item p-3 d-flex align-items-center ${selectedItem === 3 ? 'active' : ''}`}
+                    className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 3 ? 'active' : ''}`}
                     onClick={() => handleClose()}>
                 <FaCog className="me-3"/>
-                Editează materiale
+                Editează produse
+              </Link>
+              <Link to="add"
+                    className={`mb-4 menu-item p-3 d-flex align-items-center ${selectedItem === 4 ? 'active' : ''}`}
+                    onClick={() => handleClose()}>
+                <FaPlus className="me-3"/>
+                Adaugă produse
               </Link>
             </ul>
           </nav>

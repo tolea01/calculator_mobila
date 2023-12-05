@@ -6,7 +6,7 @@ import {FaUserEdit} from "react-icons/fa";
 const Main = () => {
   return (
     <section className="main">
-      <Container>
+      <Container fluid="xl">
         <h2 className="mb-3">Baza de comenzi</h2>
         <div className="search mb-4 d-sm-block d-md-flex">
           <Form.Select className="me-2 mb-md-0 search-select" aria-label="Default select example">
