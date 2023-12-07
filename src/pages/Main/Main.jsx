@@ -4,6 +4,7 @@ import { Container, Pagination, Row, Col } from 'react-bootstrap';
 import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
 import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
 import CustomTable from '../../components/CustomTable/CustomTable';
+import CustomPagination from '../../components/CustomPagination/CustomPagination';
 
 const Main = () => {
   const tableColumns = [
@@ -55,10 +56,9 @@ const Main = () => {
         <Row>
           <CustomTable rows={tableRows} cols={tableColumns} />
         </Row>
-        <Pagination className='d-flex justify-content-end'>
-          <Pagination.Prev />
-          <Pagination.Next />
-        </Pagination>
+        <Row className='m-0'>
+          <CustomPagination />
+        </Row>
       </Container>
     </section>
   );
