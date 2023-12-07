@@ -1,0 +1,15 @@
+td:nth-last-child(-n+4), td:nth-child(1) {
+    text-align: center;
+}
+
+.order-edit, .order-delete {
+    cursor: pointer;
+}
+
+.order-edit:hover {
+    color: var(--primary-color);
+}
+
+.order-delete:hover {
+    color: red;
+}

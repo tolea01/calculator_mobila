@@ -1,0 +1,35 @@
+import React from 'react';
+import TableStyles from './CustomTable.css';
+import { FaInfoCircle, FaTrash, FaUserEdit } from 'react-icons/fa';
+import { Table } from 'react-bootstrap';
+
+const CustomTable = (props) => {
+  return (
+    <Table responsive='md' className='table table-bordered table-hover'>
+      <thead className='text-center table-primary'>
+        <tr>
+          {props.cols.map((col, index) => (
+            <th key={index}>{col}</th>
+          ))}
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {props.rows.map((rowData, rowIndex) => (
+          <tr key={rowIndex}>
+            {props.cols.map((colData, colIndex) => (
+              <td key={colIndex}>{rowData[colData]}</td>
+            ))}
+            <td className='text-center'>
+              <FaUserEdit className='order-edit' size={21} />
+              <FaTrash className='order-delete mx-3' size={15} />
+              <FaInfoCircle className='order-edit' size={17} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </Table>
+  );
+};
+
+export default CustomTable;
