@@ -57,7 +57,7 @@ const Main = () => {
           <CustomTable rows={tableRows} cols={tableColumns} />
         </Row>
         <Row className='m-0'>
-          <CustomPagination />
+          <CustomPagination className='d-flex justify-content-end' />
         </Row>
       </Container>
     </section>

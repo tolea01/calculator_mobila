@@ -2,9 +2,9 @@ import React from 'react';
 import CustomPaginationStyle from './CustomPagination.css';
 import { Pagination } from 'react-bootstrap';
 
-const CustomPagination = () => {
+const CustomPagination = (props) => {
   return (
-    <Pagination className='d-flex justify-content-end'>
+    <Pagination className={props.className}>
       <Pagination.Prev />
       <Pagination.Next />
     </Pagination>

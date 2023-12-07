@@ -5,7 +5,12 @@ import { Form } from 'react-bootstrap';
 const SearchInput = (props) => {
   return (
     <Form>
-      <Form.Control type='search' placeholder={props.placeholder} aria-label='Search' />
+      <Form.Control
+        className={props.className}
+        type='search'
+        placeholder={props.placeholder}
+        aria-label='Search'
+      />
     </Form>
   );
 };
