@@ -1,18 +1,18 @@
-.table-input {
-    width: 100%;
-    min-width: 50px;
-}
+/*.table-input {*/
+/*    width: 100%;*/
+/*    min-width: 50px;*/
+/*}*/
 
-.add-row-icon {
-    cursor: pointer;
-}
+/*.add-row-icon {*/
+/*    cursor: pointer;*/
+/*}*/
 
-.add-row-icon:hover {
-    color: var(--primary-color)
-}
+/*.add-row-icon:hover {*/
+/*    color: var(--primary-color)*/
+/*}*/
 
-.order-input {
-    @media (max-width: 768px) {
-        margin-bottom: 1rem;
-    }
-}
+/*.order-input {*/
+/*    @media (max-width: 768px) {*/
+/*        margin-bottom: 1rem;*/
+/*    }*/
+/*}*/
