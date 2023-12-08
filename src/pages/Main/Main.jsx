@@ -43,13 +43,10 @@ const Main = () => {
       <Container fluid='xl'>
         <h2 className='mb-3'>Baza de comenzi</h2>
         <Row className='mb-4 g-3'>
-          <Col sm={12} md={5}>
-            <SearchInput placeholder='Caută după client' />
+          <Col className='p-0' sm={10} md={7}>
+            <SearchInput placeholder='Caută...' />
           </Col>
-          <Col sm={12} md={5}>
-            <SearchInput placeholder='Caută după telefon' />
-          </Col>
-          <Col>
+          <Col sm={2}>
             <SearchButton />
           </Col>
         </Row>
