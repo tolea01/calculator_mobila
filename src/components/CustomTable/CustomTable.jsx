@@ -1,6 +1,6 @@
 import React from 'react';
 import TableStyles from './CustomTable.css';
-import { FaInfoCircle, FaTrash, FaUserEdit } from 'react-icons/fa';
+import { FaInfoCircle, FaTrash, FaEdit } from 'react-icons/fa';
 import { Table } from 'react-bootstrap';
 
 const CustomTable = (props) => {
@@ -21,7 +21,7 @@ const CustomTable = (props) => {
               <td key={colIndex}>{rowData[colData]}</td>
             ))}
             <td className='text-center'>
-              <FaUserEdit className='order-edit' size={21} />
+              <FaEdit className='order-edit' size={18} />
               <FaTrash className='order-delete mx-3' size={15} />
               <FaInfoCircle
                 className={`order-edit ${props.infoIcon ? '' : 'hidden'}`}
