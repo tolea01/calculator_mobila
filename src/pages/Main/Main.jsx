@@ -42,16 +42,16 @@ const Main = () => {
     <section className='main'>
       <Container fluid='xl'>
         <h2 className='mb-3'>Baza de comenzi</h2>
-        <Row className='mb-4 g-3'>
-          <Col className='p-0' sm={10} md={7}>
+        <Row className='mb-4 g-2'>
+          <Col xs={8} sm={10}>
             <SearchInput placeholder='Caută...' />
           </Col>
-          <Col sm={2}>
+          <Col xs={4} sm={2}>
             <SearchButton />
           </Col>
         </Row>
         <Row>
-          <CustomTable rows={tableRows} cols={tableColumns} />
+          <CustomTable rows={tableRows} cols={tableColumns} infoIcon={true} />
         </Row>
         <Row className='m-0'>
           <CustomPagination className='d-flex justify-content-end' />

@@ -4,14 +4,15 @@ import { Form } from 'react-bootstrap';
 
 const SearchInput = (props) => {
   return (
-    <Form>
-      <Form.Control
-        className={props.className}
-        type='search'
-        placeholder={props.placeholder}
-        aria-label='Search'
-      />
-    </Form>
+    <Form.Control
+      className={props.className}
+      type='search'
+      placeholder={props.placeholder}
+      aria-label='Search'
+      onInput={props.onInput}
+      onChange={props.onChange}
+      onKeyPress={props.onKeyPress}
+    />
   );
 };
 

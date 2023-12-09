@@ -13,3 +13,7 @@ td:nth-last-child(-n+4), td:nth-child(1) {
 .order-delete:hover {
     color: red;
 }
+
+.hidden {
+    display: none;
+}

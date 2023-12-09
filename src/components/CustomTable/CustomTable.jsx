@@ -23,7 +23,10 @@ const CustomTable = (props) => {
             <td className='text-center'>
               <FaUserEdit className='order-edit' size={21} />
               <FaTrash className='order-delete mx-3' size={15} />
-              <FaInfoCircle className='order-edit' size={17} />
+              <FaInfoCircle
+                className={`order-edit ${props.infoIcon ? '' : 'hidden'}`}
+                size={17}
+              />
             </td>
           </tr>
         ))}

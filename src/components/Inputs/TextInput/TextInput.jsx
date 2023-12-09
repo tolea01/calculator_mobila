@@ -7,6 +7,7 @@ const TextInput = (props) => {
       className={props.className}
       type='text'
       placeholder={props.placeholder}
+      readOnly={props.readOnly}
     />
   );
 };
