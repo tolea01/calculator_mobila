@@ -7,7 +7,7 @@ const Details = () => {
   return (
     <section className='edit'>
       <Container fluid='xl'>
-        <h2 className='mb-3'>Editează produse</h2>
+        <h2 className='mb-3'>Detalii / Materiale</h2>
 
         <div className='mb-4'>
           <Form.Select

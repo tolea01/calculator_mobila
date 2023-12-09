@@ -22,14 +22,11 @@ const Menu = () => {
       case '/details':
         setSelectedItem(3);
         break;
-      case '/materials':
+      case '/services':
         setSelectedItem(4);
         break;
-      case '/services':
-        setSelectedItem(5);
-        break;
       case '/costs':
-        setSelectedItem(6);
+        setSelectedItem(5);
         break;
       default:
         setSelectedItem(1);
@@ -90,24 +87,13 @@ const Menu = () => {
                 onClick={handleClose}
               >
                 <FaTools className='me-3' />
-                Detalii
-              </Link>
-
-              <Link
-                to='materials'
-                className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 4 ? 'active' : ''
-                }`}
-                onClick={handleClose}
-              >
-                <FaToolbox className='me-3' />
-                Materiale
+                Detalii / Materiale
               </Link>
 
               <Link
                 to='services'
                 className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 5 ? 'active' : ''
+                  selectedItem === 4 ? 'active' : ''
                 }`}
                 onClick={handleClose}
               >
@@ -118,7 +104,7 @@ const Menu = () => {
               <Link
                 to='costs'
                 className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 6 ? 'active' : ''
+                  selectedItem === 5 ? 'active' : ''
                 }`}
                 onClick={handleClose}
               >

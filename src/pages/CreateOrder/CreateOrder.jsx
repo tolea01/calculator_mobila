@@ -63,8 +63,8 @@ const CreateOrder = () => {
 
         {products.length !== 0 && (
           <div className='mt-3 mb-3 d-flex justify-content-end'>
-            <Button variant='danger'>
-              <FaTrash onClick={() => window.location.reload()} />
+            <Button variant='danger' onClick={() => window.location.reload()}>
+              <FaTrash />
             </Button>
 
             <Button className='mx-3' variant='success'>
