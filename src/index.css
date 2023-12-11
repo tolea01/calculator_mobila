@@ -23,7 +23,7 @@ body {
     top: 0;
 }
 
-.main, .create-order, .edit, .add, .services, .costs {
+.main, .create-order, .services, .costs, .detail, .materials {
     width: calc(100% - 45px);
     height: 100%;
     margin-top: 3%;

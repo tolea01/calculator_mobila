@@ -21,7 +21,7 @@ const CustomTable = (props) => {
               <td key={colIndex}>{rowData[colData]}</td>
             ))}
             <td className='text-center'>
-              <FaEdit className='order-edit' size={18} />
+              <FaEdit className='order-edit' size={18} onClick={props.editButton} />
               <FaTrash className='order-delete mx-3' size={15} />
               <FaInfoCircle
                 className={`order-edit ${props.infoIcon ? '' : 'hidden'}`}

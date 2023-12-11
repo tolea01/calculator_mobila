@@ -1,52 +1,55 @@
 import React from 'react';
 import DetailsPageStyles from './Details.css';
-import { Button, Container, Form, Row } from 'react-bootstrap';
+import { Button, Col, Container, Form, Row } from 'react-bootstrap';
 import { FaSave } from 'react-icons/fa';
+import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
+import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
+import CustomTable from '../../components/CustomTable/CustomTable';
+import CustomPagination from '../../components/CustomPagination/CustomPagination';
 
 const Details = () => {
+  const tableColumns = ['nr', 'Detaliu', 'Un.m', 'Preț(1)'];
+
+  const tableRows = [
+    {
+      nr: '1',
+      Detaliu: 'Carcas',
+      'Un.m': 'bucata',
+      'Preț(1)': '20 lei',
+    },
+  ];
+
   return (
-    <section className='edit'>
+    <section className='detail'>
       <Container fluid='xl'>
-        <h2 className='mb-3'>Detalii / Materiale</h2>
+        <h2 className='mb-3'>Detalii</h2>
 
-        <div className='mb-4'>
-          <Form.Select
-            className='me-2 mb-md-0 search-select'
-            aria-label='Default select example'
-          >
-            <option>Selectează categoria</option>
-            <option value='Materiale'>Material</option>
-            <option value='Detaliu'>Detaliu</option>
-            <option value='Lucrare'>Lucrare</option>
-            <option value='Cheltuieli'>Cheltuieli</option>
-          </Form.Select>
-        </div>
+        <Row className='g-2 mb-4'>
+          <Col xs={10}>
+            <SearchInput placeholder={'Caută...'} />
+          </Col>
+          <Col>
+            <SearchButton />
+          </Col>
+        </Row>
 
-        <div className='mb-4'>
-          <Form className='d-flex search-input'>
-            <Form.Control
-              type='search'
-              placeholder='Caută...'
-              className='me-2'
-              aria-label='Search'
-            />
-            <Button className='search-button' variant='primary'>
-              Caută
-            </Button>
-          </Form>
-        </div>
+        <Row>
+          <CustomTable
+            rows={tableRows}
+            cols={tableColumns}
+            editButton={() => console.log('dasdas')}
+          />
+        </Row>
 
-        <div className='d-flex gap-3 mb-5'>
-          <Form.Control className='' type='text' placeholder='Denumirea' />
+        <Row className='m-0'>
+          <CustomPagination className='d-flex justify-content-end' />
+        </Row>
 
-          <Form.Control type='number' placeholder='Preț' min='0' />
-        </div>
-
-        <div className='d-flex justify-content-center'>
+        {/* <div className='d-flex justify-content-center'>
           <Button className='d-flex align-items-center' variant='success'>
             Salvează <FaSave className='ms-2' />
           </Button>
-        </div>
+        </div> */}
       </Container>
     </section>
   );

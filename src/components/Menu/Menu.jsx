@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import MenuPageStyles from './Menu.css';
 import { Offcanvas } from 'react-bootstrap';
 import { AiOutlineMenuUnfold, AiOutlineClose } from 'react-icons/ai';
-import { FaDatabase, FaEdit, FaPlus, FaTools, FaToolbox, FaWallet } from 'react-icons/fa';
+import { FaDatabase, FaEdit, FaTools, FaToolbox, FaWallet } from 'react-icons/fa';
 import { MdOutlineMiscellaneousServices } from 'react-icons/md';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -19,14 +19,17 @@ const Menu = () => {
       case '/create-order':
         setSelectedItem(2);
         break;
-      case '/details':
+      case '/materials':
         setSelectedItem(3);
         break;
-      case '/services':
+      case '/details':
         setSelectedItem(4);
         break;
-      case '/costs':
+      case '/services':
         setSelectedItem(5);
+        break;
+      case '/costs':
+        setSelectedItem(6);
         break;
       default:
         setSelectedItem(1);
@@ -80,20 +83,31 @@ const Menu = () => {
               </Link>
 
               <Link
-                to='details'
+                to='materials'
                 className={`mb-4 menu-item p-3 d-flex align-items-center ${
                   selectedItem === 3 ? 'active' : ''
                 }`}
                 onClick={handleClose}
               >
+                <FaToolbox className='me-3' />
+                Materiale
+              </Link>
+
+              <Link
+                to='details'
+                className={`mb-4 menu-item p-3 d-flex align-items-center ${
+                  selectedItem === 4 ? 'active' : ''
+                }`}
+                onClick={handleClose}
+              >
                 <FaTools className='me-3' />
-                Detalii / Materiale
+                Detalii
               </Link>
 
               <Link
                 to='services'
                 className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 4 ? 'active' : ''
+                  selectedItem === 5 ? 'active' : ''
                 }`}
                 onClick={handleClose}
               >
@@ -104,7 +118,7 @@ const Menu = () => {
               <Link
                 to='costs'
                 className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 5 ? 'active' : ''
+                  selectedItem === 6 ? 'active' : ''
                 }`}
                 onClick={handleClose}
               >
