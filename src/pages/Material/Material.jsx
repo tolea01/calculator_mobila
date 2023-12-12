@@ -7,13 +7,13 @@ import CustomTable from '../../components/CustomTable/CustomTable';
 import CustomPagination from '../../components/CustomPagination/CustomPagination';
 
 const Material = () => {
-  const tableColumns = ['nr', 'Detaliu', 'Material', 'Un.m', 'Preț(1)'];
+  const tableColumns = ['nr', 'Material', 'Detaliu', 'Un.m', 'Preț(1)'];
 
   const tableRows = [
     {
       nr: '1',
-      Detaliu: 'Carcas',
       Material: 'PAL',
+      Detaliu: 'Carcas',
       'Un.m': 'litru',
       'Preț(1)': '20 lei',
     },

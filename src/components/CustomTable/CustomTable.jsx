@@ -2,7 +2,6 @@ import React from 'react';
 import TableStyles from './CustomTable.css';
 import { FaInfoCircle, FaTrash, FaEdit } from 'react-icons/fa';
 import { Table, Button } from 'react-bootstrap';
-import AddButton from '../Buttons/AddButton/AddButton';
 
 const CustomTable = (props) => {
   return (
