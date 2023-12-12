@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orderrs",
+  "info": {
+    "singularName": "orderr",
+    "pluralName": "orderrs",
+    "displayName": "Orderr"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "customer_name": {
+      "type": "string",
+      "required": true,
+      "minLength": 3
+    },
+    "customer_address": {
+      "type": "string",
+      "required": true
+    },
+    "customer_telephone": {
+      "type": "biginteger",
+      "required": true
+    },
+    "calculated_amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "reduce": {
+      "type": "integer",
+      "required": false
+    },
+    "for_payment": {
+      "type": "decimal",
+      "required": true
+    },
+    "product": {
+      "type": "json",
+      "required": true
+    }
+  }
+}
