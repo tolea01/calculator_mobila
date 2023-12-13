@@ -1,13 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import TableStyles from './CustomTable.css';
 import { FaInfoCircle, FaTrash, FaEdit } from 'react-icons/fa';
 import { Table, Button } from 'react-bootstrap';
+import ModalWindow from '../ModalWindow/ModalWindow';
+import { useNavigate } from 'react-router-dom';
 
 const CustomTable = (props) => {
+  const [showModal, setShowModal] = useState(false);
+  const navigate = useNavigate();
+
+  const handleCloseModal = () => setShowModal(false);
+  const handleShowModal = () => setShowModal(true);
+
+  const handleCreateButton = () => {
+    if (props.modal) {
+      handleShowModal();
+    } else {
+      navigate('/create-order');
+    }
+  };
+
+  const handleEditButton = () => {
+    handleShowModal();
+  };
+
   return (
     <>
       <div className='mb-3'>
-        <Button variant='primary'>Crează</Button>
+        <Button variant='primary' onClick={handleCreateButton}>
+          Crează
+        </Button>
       </div>
       <Table responsive='md' className='table table-bordered table-hover'>
         <thead className='text-center table-primary'>
@@ -25,7 +47,7 @@ const CustomTable = (props) => {
                 <td key={colIndex}>{rowData[colData]}</td>
               ))}
               <td className='text-center'>
-                <FaEdit className='order-edit' size={18} onClick={props.editButton} />
+                <FaEdit className='order-edit' size={18} onClick={handleEditButton} />
                 <FaTrash className='order-delete mx-3' size={15} />
                 <FaInfoCircle
                   className={`order-edit ${props.infoIcon ? '' : 'hidden'}`}
@@ -36,6 +58,12 @@ const CustomTable = (props) => {
           ))}
         </tbody>
       </Table>
+      <ModalWindow
+        show={showModal}
+        handleClose={handleCloseModal}
+        inputs={props.inputs}
+        name={'Materiale'}
+      />
     </>
   );
 };

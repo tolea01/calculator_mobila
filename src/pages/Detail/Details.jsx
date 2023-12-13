@@ -11,13 +11,15 @@ const Details = () => {
   const tableColumns = ['nr', 'Detaliu', 'Un.m', 'Preț(1)'];
 
   const tableRows = [
-    {
-      nr: '1',
-      Detaliu: 'Carcas',
-      'Un.m': 'bucata',
-      'Preț(1)': '20 lei',
-    },
+    // {
+    //   nr: '1',
+    //   Detaliu: 'Carcas',
+    //   'Un.m': 'bucata',
+    //   'Preț(1)': '20 lei',
+    // },
   ];
+
+  const inputs = [];
 
   return (
     <section className='detail'>
@@ -25,10 +27,10 @@ const Details = () => {
         <h2 className='mb-3'>Detalii</h2>
 
         <Row className='g-2 mb-4'>
-          <Col xs={10}>
+          <Col xs={8} md={10}>
             <SearchInput placeholder={'Caută...'} />
           </Col>
-          <Col>
+          <Col xs={4} md={2}>
             <SearchButton />
           </Col>
         </Row>
@@ -37,19 +39,14 @@ const Details = () => {
           <CustomTable
             rows={tableRows}
             cols={tableColumns}
-            editButton={() => console.log('dasdas')}
+            modal={true}
+            inputs={inputs}
           />
         </Row>
 
         <Row className='m-0'>
           <CustomPagination className='d-flex justify-content-end' />
         </Row>
-
-        {/* <div className='d-flex justify-content-center'>
-          <Button className='d-flex align-items-center' variant='success'>
-            Salvează <FaSave className='ms-2' />
-          </Button>
-        </div> */}
       </Container>
     </section>
   );

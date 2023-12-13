@@ -10,13 +10,15 @@ const Services = () => {
   const tableColumns = ['nr', 'Serviciu', 'Un.m', 'Pret(1)'];
 
   const tableRows = [
-    {
-      nr: '1',
-      Serviciu: 'Vopsire',
-      'Un.m': 'bucata',
-      'Pret(1)': '20lei',
-    },
+    // {
+    //   nr: '1',
+    //   Serviciu: 'Vopsire',
+    //   'Un.m': 'bucata',
+    //   'Pret(1)': '20lei',
+    // },
   ];
+
+  const inputs = [];
 
   return (
     <section className='services'>
@@ -24,10 +26,10 @@ const Services = () => {
         <h2 className='mb-3'>Servicii</h2>
 
         <Row className='g-2 mb-4'>
-          <Col xs={10}>
+          <Col xs={8} md={10}>
             <SearchInput placeholder={'Caută...'} />
           </Col>
-          <Col>
+          <Col xs={4} md={2}>
             <SearchButton />
           </Col>
         </Row>
@@ -36,7 +38,8 @@ const Services = () => {
           <CustomTable
             rows={tableRows}
             cols={tableColumns}
-            editButton={() => console.log('dasdas')}
+            modal={true}
+            inputs={inputs}
           />
         </Row>
 

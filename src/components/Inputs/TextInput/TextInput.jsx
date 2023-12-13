@@ -7,6 +7,9 @@ const TextInput = (props) => {
       className={props.className}
       type='text'
       placeholder={props.placeholder}
+      onInput={props.onInput}
+      onChange={props.onChange}
+      onKeyPress={props.onKeyPress}
       readOnly={props.readOnly}
     />
   );

@@ -5,18 +5,28 @@ import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
 import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
 import CustomTable from '../../components/CustomTable/CustomTable';
 import CustomPagination from '../../components/CustomPagination/CustomPagination';
+import TextInput from '../../components/Inputs/TextInput/TextInput';
+import SelectInput from '../../components/Inputs/SelectInput/SelectInput';
+import NumberInput from '../../components/Inputs/NumberInput/NumberInput';
 
 const Material = () => {
   const tableColumns = ['nr', 'Material', 'Detaliu', 'Un.m', 'Preț(1)'];
 
   const tableRows = [
-    {
-      nr: '1',
-      Material: 'PAL',
-      Detaliu: 'Carcas',
-      'Un.m': 'litru',
-      'Preț(1)': '20 lei',
-    },
+    // {
+    //   nr: '1',
+    //   Material: 'PAL',
+    //   Detaliu: 'Carcas',
+    //   'Un.m': 'litru',
+    //   'Preț(1)': '20 lei',
+    // },
+  ];
+
+  const inputs = [
+    <TextInput placeholder={'Material'} />,
+    <TextInput placeholder={'Detaliu'} />,
+    <SelectInput measureUnit={true} placeholder={'Un.m'} />,
+    <NumberInput placeholder={'Preț(1)'} />,
   ];
 
   return (
@@ -25,10 +35,10 @@ const Material = () => {
         <h2 className='mb-3'>Materiale</h2>
 
         <Row className='g-2 mb-4'>
-          <Col xs={10}>
+          <Col xs={8} md={10}>
             <SearchInput placeholder={'Caută...'} />
           </Col>
-          <Col>
+          <Col xs={4} md={2}>
             <SearchButton />
           </Col>
         </Row>
@@ -37,19 +47,14 @@ const Material = () => {
           <CustomTable
             rows={tableRows}
             cols={tableColumns}
-            editButton={() => console.log('dasdas')}
+            modal={true}
+            inputs={inputs}
           />
         </Row>
 
         <Row className='m-0'>
           <CustomPagination className='d-flex justify-content-end' />
         </Row>
-
-        {/* <div className='d-flex justify-content-center'>
-          <Button className='d-flex align-items-center' variant='success'>
-            Salvează <FaSave className='ms-2' />
-          </Button>
-        </div> */}
       </Container>
     </section>
   );

@@ -45,9 +45,8 @@ const CreateOrder = () => {
 
         <Row className='g-2 mb-4'>
           <Col xs={8} md={10}>
-            <SearchInput
-              placeholder={'Caută produs...'}
-              value={searchProduct}
+            <TextInput
+              placeholder={'Denumire produs'}
               onChange={handleSearchProductChange}
               onKeyPress={handleKeyPress}
             />
