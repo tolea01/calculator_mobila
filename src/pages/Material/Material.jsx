@@ -8,9 +8,10 @@ import CustomPagination from '../../components/CustomPagination/CustomPagination
 import TextInput from '../../components/Inputs/TextInput/TextInput';
 import SelectInput from '../../components/Inputs/SelectInput/SelectInput';
 import NumberInput from '../../components/Inputs/NumberInput/NumberInput';
+import { useForm } from 'react-hook-form';
 
 const Material = () => {
-  const tableColumns = ['nr', 'Material', 'Detaliu', 'Un.m', 'Preț(1)'];
+  const tableColumns = ['nr', 'Material', 'Un.m', 'Preț(1)'];
 
   const tableRows = [
     // {
@@ -23,7 +24,7 @@ const Material = () => {
   ];
 
   const inputs = [
-    <TextInput placeholder={'Material'} />,
+    <TextInput placeholder={'Material'} value={'dsaadsaddas'} />,
     <TextInput placeholder={'Detaliu'} />,
     <SelectInput measureUnit={true} placeholder={'Un.m'} />,
     <NumberInput placeholder={'Preț(1)'} />,

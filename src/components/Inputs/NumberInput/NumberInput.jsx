@@ -9,6 +9,7 @@ const NumberInput = (props) => {
       placeholder={props.placeholder}
       readOnly={props.readOnly}
       min={0}
+      value={props.value}
     />
   );
 };

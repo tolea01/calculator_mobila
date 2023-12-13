@@ -12,6 +12,7 @@ const SearchInput = (props) => {
       onInput={props.onInput}
       onChange={props.onChange}
       onKeyPress={props.onKeyPress}
+      value={props.value}
     />
   );
 };

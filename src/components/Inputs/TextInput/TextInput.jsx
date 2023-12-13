@@ -11,6 +11,7 @@ const TextInput = (props) => {
       onChange={props.onChange}
       onKeyPress={props.onKeyPress}
       readOnly={props.readOnly}
+      value={props.value}
     />
   );
 };
