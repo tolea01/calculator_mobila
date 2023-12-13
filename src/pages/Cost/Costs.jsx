@@ -1,10 +1,10 @@
 import React from 'react';
 import CostsPageStyles from './Costs.css';
 import { Container, Row, Col } from 'react-bootstrap';
-import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
-import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
-import CustomPagination from '../../components/CustomPagination/CustomPagination';
-import CustomTable from '../../components/CustomTable/CustomTable';
+import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
+import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
+import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
+import CustomTable from '../../components/modules/CustomTable/CustomTable';
 
 const Costs = () => {
   const tableColumns = ['nr', 'Cost', 'Un.m', 'Preț(1)'];
@@ -42,16 +42,6 @@ const Costs = () => {
             inputs={inputs}
           />
         </Row>
-
-        <Row className='m-0'>
-          <CustomPagination className='d-flex justify-content-end' />
-        </Row>
-
-        {/* <div className='d-flex justify-content-center'>
-          <Button className='d-flex align-items-center' variant='success'>
-            Salvează <FaSave className='ms-2' />
-          </Button>
-        </div> */}
       </Container>
     </section>
   );

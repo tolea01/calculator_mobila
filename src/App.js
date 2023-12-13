@@ -1,10 +1,10 @@
 import Login from './pages/Login/Login';
-import Menu from './components/Menu/Menu';
+import Menu from './components/modules/Menu/Menu';
 import { Route, Routes } from 'react-router-dom';
 import Main from './pages/Main/Main';
 import CreateOrder from './pages/CreateOrder/CreateOrder';
 import Details from './pages/Detail/Details';
-import Services from './pages/Services/Services';
+import Service from './pages/Services/Service';
 import Costs from './pages/Cost/Costs';
 import Material from './pages/Material/Material';
 
@@ -17,7 +17,7 @@ function App() {
         <Route path='/create-order' element={<CreateOrder />} />
         <Route path='/materials' element={<Material />} />
         <Route path='/details' element={<Details />} />
-        <Route path='/services' element={<Services />} />
+        <Route path='/services' element={<Service />} />
         <Route path='/costs' element={<Costs />} />
       </Routes>
     </main>

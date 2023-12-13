@@ -4,6 +4,7 @@ import { FaInfoCircle, FaTrash, FaEdit } from 'react-icons/fa';
 import { Table, Button } from 'react-bootstrap';
 import ModalWindow from '../ModalWindow/ModalWindow';
 import { useNavigate } from 'react-router-dom';
+import CustomPagination from '../../common/CustomPagination/CustomPagination';
 
 const CustomTable = (props) => {
   const [showModal, setShowModal] = useState(false);
@@ -31,6 +32,7 @@ const CustomTable = (props) => {
           Crează
         </Button>
       </div>
+
       <Table responsive='md' className='table table-bordered table-hover'>
         <thead className='text-center table-primary'>
           <tr>
@@ -58,6 +60,11 @@ const CustomTable = (props) => {
           ))}
         </tbody>
       </Table>
+
+      <div className='d-flex justify-content-end'>
+        <CustomPagination />
+      </div>
+
       <ModalWindow
         show={showModal}
         handleClose={handleCloseModal}

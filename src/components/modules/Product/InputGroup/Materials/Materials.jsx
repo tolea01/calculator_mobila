@@ -1,14 +1,27 @@
 import React from 'react';
 import { Col, Row } from 'react-bootstrap';
-import SelectInput from '../../Inputs/SelectInput/SelectInput';
-import NumberInput from '../../Inputs/NumberInput/NumberInput';
+import SelectInput from '../../../../common/Inputs/SelectInput/SelectInput';
+import NumberInput from '../../../../common/Inputs/NumberInput/NumberInput';
+import MaterialsInputStyles from './Materials.css';
 
-const Costs = (props) => {
+const Materials = () => {
   const measureUnitSelect = ['m3', 'm2', 'bucată', 'litri'];
   return (
     <Row className='mb-3 g-2'>
       <Col xs={6} md={4} lg={2}>
-        <SelectInput options={measureUnitSelect} defaultValue={'Cheltuieli'} />
+        <SelectInput options={measureUnitSelect} defaultValue={'Detaliu'} />
+      </Col>
+      <Col xs={6} md={4} lg={2}>
+        <SelectInput options={measureUnitSelect} defaultValue={'Material'} />
+      </Col>
+      <Col xs={6} md={4} lg={2}>
+        <SelectInput options={measureUnitSelect} defaultValue={'Un.m'} />
+      </Col>
+      <Col xs={6} md={4} lg={2}>
+        <NumberInput placeholder={'L'} />
+      </Col>
+      <Col xs={6} md={4} lg={2}>
+        <NumberInput placeholder={'H'} />
       </Col>
       <Col xs={6} md={4} lg={2}>
         <NumberInput placeholder={'Unități'} />
@@ -29,4 +42,4 @@ const Costs = (props) => {
   );
 };
 
-export default Costs;
+export default Materials;

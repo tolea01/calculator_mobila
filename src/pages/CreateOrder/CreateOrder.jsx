@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Button, Col, Container, Row } from 'react-bootstrap';
 import { FaDownload, FaSave, FaTrash } from 'react-icons/fa';
-import TextInput from '../../components/Inputs/TextInput/TextInput';
-import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
-import AddButton from '../../components/Buttons/AddButton/AddButton';
-import Product from '../../components/Product/Product';
+import TextInput from '../../components/common/Inputs/TextInput/TextInput';
+import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
+import AddButton from '../../components/common/Buttons/AddButton/AddButton';
+import Product from '../../components/modules/Product/Product';
 
 const CreateOrder = () => {
   const [searchProduct, setSearchProduct] = useState('');

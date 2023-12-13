@@ -2,10 +2,10 @@ import React from 'react';
 import DetailsPageStyles from './Details.css';
 import { Button, Col, Container, Form, Row } from 'react-bootstrap';
 import { FaSave } from 'react-icons/fa';
-import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
-import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
-import CustomTable from '../../components/CustomTable/CustomTable';
-import CustomPagination from '../../components/CustomPagination/CustomPagination';
+import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
+import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
+import CustomTable from '../../components/modules/CustomTable/CustomTable';
+import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
 
 const Details = () => {
   const tableColumns = ['nr', 'Detaliu', 'Un.m', 'Preț(1)'];
@@ -42,10 +42,6 @@ const Details = () => {
             modal={true}
             inputs={inputs}
           />
-        </Row>
-
-        <Row className='m-0'>
-          <CustomPagination className='d-flex justify-content-end' />
         </Row>
       </Container>
     </section>

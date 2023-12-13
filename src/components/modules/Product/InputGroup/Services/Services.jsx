@@ -1,8 +1,8 @@
 import React from 'react';
 import ServicesInputStyles from './Services.css';
 import { Col, Row } from 'react-bootstrap';
-import SelectInput from '../../Inputs/SelectInput/SelectInput';
-import NumberInput from '../../Inputs/NumberInput/NumberInput';
+import SelectInput from '../../../../common/Inputs/SelectInput/SelectInput';
+import NumberInput from '../../../../common/Inputs/NumberInput/NumberInput';
 
 const Services = (props) => {
   const measureUnitSelect = ['m3', 'm2', 'bucată', 'litri'];

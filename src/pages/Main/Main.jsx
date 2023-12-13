@@ -1,10 +1,10 @@
 import React from 'react';
 import MainPageStyles from './Main.css';
 import { Container, Pagination, Row, Col } from 'react-bootstrap';
-import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
-import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
-import CustomTable from '../../components/CustomTable/CustomTable';
-import CustomPagination from '../../components/CustomPagination/CustomPagination';
+import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
+import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
+import CustomTable from '../../components/modules/CustomTable/CustomTable';
+import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
 
 const Main = () => {
   const tableColumns = [
@@ -38,10 +38,13 @@ const Main = () => {
     },
   ];
 
+  const inputs = [];
+
   return (
     <section className='main'>
       <Container fluid='xl'>
         <h2 className='mb-3'>Baza de comenzi</h2>
+
         <Row className='mb-4 g-2'>
           <Col xs={8} sm={10}>
             <SearchInput placeholder='Caută...' />
@@ -50,11 +53,14 @@ const Main = () => {
             <SearchButton />
           </Col>
         </Row>
+
         <Row>
-          <CustomTable rows={tableRows} cols={tableColumns} infoIcon={true} />
-        </Row>
-        <Row className='m-0'>
-          <CustomPagination className='d-flex justify-content-end' />
+          <CustomTable
+            rows={tableRows}
+            cols={tableColumns}
+            infoIcon={true}
+            inputs={inputs}
+          />
         </Row>
       </Container>
     </section>

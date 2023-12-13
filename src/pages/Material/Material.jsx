@@ -1,13 +1,13 @@
 import React from 'react';
 import MaterialPageStyles from './Material.css';
 import { Col, Container, Row } from 'react-bootstrap';
-import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
-import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
-import CustomTable from '../../components/CustomTable/CustomTable';
-import CustomPagination from '../../components/CustomPagination/CustomPagination';
-import TextInput from '../../components/Inputs/TextInput/TextInput';
-import SelectInput from '../../components/Inputs/SelectInput/SelectInput';
-import NumberInput from '../../components/Inputs/NumberInput/NumberInput';
+import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
+import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
+import CustomTable from '../../components/modules/CustomTable/CustomTable';
+import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
+import TextInput from '../../components/common/Inputs/TextInput/TextInput';
+import SelectInput from '../../components/common/Inputs/SelectInput/SelectInput';
+import NumberInput from '../../components/common/Inputs/NumberInput/NumberInput';
 import { useForm } from 'react-hook-form';
 
 const Material = () => {
@@ -17,7 +17,6 @@ const Material = () => {
     // {
     //   nr: '1',
     //   Material: 'PAL',
-    //   Detaliu: 'Carcas',
     //   'Un.m': 'litru',
     //   'Preț(1)': '20 lei',
     // },
@@ -51,10 +50,6 @@ const Material = () => {
             modal={true}
             inputs={inputs}
           />
-        </Row>
-
-        <Row className='m-0'>
-          <CustomPagination className='d-flex justify-content-end' />
         </Row>
       </Container>
     </section>

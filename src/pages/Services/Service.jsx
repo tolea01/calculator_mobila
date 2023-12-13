@@ -1,12 +1,12 @@
 import React from 'react';
-import ServicesPageStyles from './Services.css';
+import ServicesPageStyles from './Service.css';
 import { Container, Row, Col } from 'react-bootstrap';
-import SearchButton from '../../components/Buttons/SearchButton/SearchButton';
-import SearchInput from '../../components/Inputs/SearchInput/SearchInput';
-import CustomTable from '../../components/CustomTable/CustomTable';
-import CustomPagination from '../../components/CustomPagination/CustomPagination';
+import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
+import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
+import CustomTable from '../../components/modules/CustomTable/CustomTable';
+import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
 
-const Services = () => {
+const Service = () => {
   const tableColumns = ['nr', 'Serviciu', 'Un.m', 'Pret(1)'];
 
   const tableRows = [
@@ -42,19 +42,9 @@ const Services = () => {
             inputs={inputs}
           />
         </Row>
-
-        <Row className='m-0'>
-          <CustomPagination className='d-flex justify-content-end' />
-        </Row>
-
-        {/* <div className='d-flex justify-content-center'>
-          <Button className='d-flex align-items-center' variant='success'>
-            Salvează <FaSave className='ms-2' />
-          </Button>
-        </div> */}
       </Container>
     </section>
   );
 };
 
-export default Services;
+export default Service;
