@@ -4,7 +4,7 @@ import { Form } from 'react-bootstrap';
 const SelectInput = (props) => {
   const measureUnitOptions = ['m2', 'm3', 'l', 'bucată'];
   return (
-    <Form.Select>
+    <Form.Select className={props.className}>
       {props.defaultValue && (
         <option value={props.defaultValue}>{props.defaultValue}</option>
       )}

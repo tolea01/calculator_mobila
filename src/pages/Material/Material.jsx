@@ -1,14 +1,12 @@
 import React from 'react';
-import MaterialPageStyles from './Material.css';
 import { Col, Container, Row } from 'react-bootstrap';
 import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
 import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
 import CustomTable from '../../components/modules/CustomTable/CustomTable';
-import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
 import TextInput from '../../components/common/Inputs/TextInput/TextInput';
 import SelectInput from '../../components/common/Inputs/SelectInput/SelectInput';
 import NumberInput from '../../components/common/Inputs/NumberInput/NumberInput';
-import { useForm } from 'react-hook-form';
+import MaterialFormInputs from './MaterialFormInputs/MaterialFormInputs';
 
 const Material = () => {
   const tableColumns = ['nr', 'Material', 'Un.m', 'Preț(1)'];
@@ -49,6 +47,8 @@ const Material = () => {
             cols={tableColumns}
             modal={true}
             inputs={inputs}
+            form={<MaterialFormInputs />}
+            name={'Materiale'}
           />
         </Row>
       </Container>

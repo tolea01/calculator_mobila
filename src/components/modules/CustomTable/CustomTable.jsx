@@ -69,7 +69,9 @@ const CustomTable = (props) => {
         show={showModal}
         handleClose={handleCloseModal}
         inputs={props.inputs}
-        name={'Materiale'}
+        form={props.form}
+        name={props.name}
+        message={props.message}
       />
     </>
   );

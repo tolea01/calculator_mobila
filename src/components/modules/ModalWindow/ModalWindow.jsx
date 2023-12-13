@@ -1,8 +1,6 @@
+import React, { cloneElement } from 'react';
 import Button from 'react-bootstrap/Button';
-import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
-import ModalWindowStyles from './ModalWindow.css';
-import { FaSave } from 'react-icons/fa';
 
 function ModalWindow(props) {
   return (
@@ -12,22 +10,19 @@ function ModalWindow(props) {
           <Modal.Title>{props.name}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Form>
-            {props.inputs.map((input, index) => (
-              <div className='mb-3' key={index}>
-                {input}
-              </div>
-            ))}
-          </Form>
+          {props.message ? <div>{props.message}</div> : cloneElement(props.form)}
         </Modal.Body>
-        <Modal.Footer>
-          <Button variant='secondary' onClick={props.handleClose}>
-            Închide
-          </Button>
-          <Button variant='success' onClick={props.handleClose}>
-            Salvează <FaSave className='ms-1' />
-          </Button>
-        </Modal.Footer>
+        {
+          props.message &&
+          <Modal.Footer>
+            <Button variant='secondary' onClick={props.handleClose}>
+              Închide
+            </Button>
+            <Button className='d-flex align-items-center' variant='success' onClick={props.handleClose}>
+              Da, sunt sigur />
+            </Button>
+          </Modal.Footer>
+        }
       </Modal>
     </>
   );
