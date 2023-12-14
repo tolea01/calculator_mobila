@@ -10,7 +10,7 @@ const MaterialFormInputs = (props) => {
   const { register, handleSubmit, formState: { errors } } = useForm();
 
   const onSubmit = (data) => {
-    alert(`Material: ${data.material}`);
+    console.log('dsadsa');
   };
 
   return (
@@ -19,14 +19,37 @@ const MaterialFormInputs = (props) => {
       <TextInput
         className={'mb-3'}
         placeholder={'Material'}
-        registerConfig={register('material', { required: true, minLength: 3 })}
+        registerConfig={
+          register('material',
+            {
+              required: true,
+              pattern: {
+                value: /^[a-zA-Z]{2}/,
+              },
+              minLength: 3,
+            },
+          )}
 
       />
-      <SelectInput className={'mb-3'} measureUnit={true} />
+      <SelectInput
+        className={'mb-3'}
+        measureUnit={true}
+        registerConfig={
+          register('measure_unit',
+            {
+              maxLength: 8,
+            },
+          )}
+      />
       <NumberInput
         className={'mb-3'}
         placeholder={'Preț(1)'}
-        registerConfig={register('price', { required: true, min: { value: 1 } })}
+        registerConfig={
+          register('price',
+            {
+              required: true,
+              min: { value: 1 },
+            })}
       />
 
       {Object.keys(errors).length > 0 &&

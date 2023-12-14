@@ -7,5 +7,7 @@
   "semi": true,
   "bracketSpacing": true,
   "arrowParens": "always",
-  "jsxSingleQuote": true
+  "jsxSingleQuote": true,
+  "jsxBracketSameLine": false,
+  "wrap_attributes": "force-aligned"
 }
