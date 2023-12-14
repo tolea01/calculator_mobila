@@ -12,12 +12,6 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "detail_name": {
-      "type": "string",
-      "required": true,
-      "unique": true,
-      "minLength": 3
-    },
     "material_name": {
       "type": "string",
       "required": true,

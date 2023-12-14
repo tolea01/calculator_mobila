@@ -701,12 +701,6 @@ export interface ApiMaterialMaterial extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    detail_name: Attribute.String &
-      Attribute.Required &
-      Attribute.Unique &
-      Attribute.SetMinMaxLength<{
-        minLength: 3;
-      }>;
     material_name: Attribute.String &
       Attribute.Required &
       Attribute.Unique &
