@@ -10,6 +10,7 @@ const NumberInput = (props) => {
       readOnly={props.readOnly}
       min={0}
       value={props.value}
+      {...props.registerConfig}
     />
   );
 };

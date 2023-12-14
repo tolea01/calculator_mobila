@@ -12,6 +12,8 @@ const TextInput = (props) => {
       onKeyPress={props.onKeyPress}
       readOnly={props.readOnly}
       value={props.value}
+      {...props.registerConfig}
+      autoComplete='off'
     />
   );
 };
