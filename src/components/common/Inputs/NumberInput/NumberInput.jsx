@@ -5,12 +5,12 @@ const NumberInput = (props) => {
   return (
     <Form.Control
       className={props.className}
-      type='number'
+      type='text'
       placeholder={props.placeholder}
       readOnly={props.readOnly}
-      min={0}
       value={props.value}
       {...props.registerConfig}
+      autoComplete='of'
     />
   );
 };

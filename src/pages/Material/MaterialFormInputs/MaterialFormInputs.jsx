@@ -27,6 +27,7 @@ const MaterialFormInputs = (props) => {
     if (!isLoading && !error) {
       setSuccessFetch(true);
       reset();
+      // window.location.reload();
     } else {
       setSuccessFetch(false);
     }
@@ -70,6 +71,9 @@ const MaterialFormInputs = (props) => {
             {
               required: true,
               min: { value: 1 },
+              pattern: {
+                value: /^\d+\.\d{2}$/
+              }
             })}
       />
 
