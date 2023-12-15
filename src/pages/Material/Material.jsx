@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
-import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
 import CustomTable from '../../components/modules/CustomTable/CustomTable';
 import MaterialFormInputs from './MaterialFormInputs/MaterialFormInputs';
 import useAxios from '../../utils/hooks/useAxios';
@@ -9,6 +8,7 @@ import useAxios from '../../utils/hooks/useAxios';
 const Material = (props) => {
   const { error, isLoading, response, fetchData } = useAxios();
   const [refreshData, setRefreshData] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
 
   useEffect(() => {
     if (!response?.data || refreshData) {
@@ -19,8 +19,11 @@ const Material = (props) => {
 
   const loadData = () => setRefreshData(true);
 
+  const filteredRows = response?.data.filter(data =>
+    data.attributes.material_name.toLowerCase().includes(searchValue.toLowerCase()),
+  ) || [];
+
   const tableColumns = ['Nr', 'Material', 'Un.m', 'Preț(1)'];
-  const tableRows = response?.data || [];
 
   return (
     <section className='materials'>
@@ -28,17 +31,18 @@ const Material = (props) => {
         <h2 className='mb-3'>Materiale</h2>
 
         <Row className='g-2 mb-4'>
-          <Col xs={8} md={10}>
-            <SearchInput placeholder={'Caută...'} />
-          </Col>
-          <Col xs={4} md={2}>
-            <SearchButton />
+          <Col xs={12}>
+            <SearchInput
+              placeholder={'Caută...'}
+              onChange={(e) => setSearchValue(e.target.value)}
+              value={searchValue}
+            />
           </Col>
         </Row>
 
         <Row>
           <CustomTable
-            rows={tableRows}
+            rows={filteredRows}
             cols={tableColumns}
             modal={true}
             form={<MaterialFormInputs setRefreshData={setRefreshData} />}
