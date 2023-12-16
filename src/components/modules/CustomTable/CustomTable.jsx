@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import CustomTableStyles from './CustomTable.css'
+import CustomTableStyles from './CustomTable.css';
 import { FaEdit, FaInfoCircle, FaTrash } from 'react-icons/fa';
 import { Button, Table } from 'react-bootstrap';
 import ModalWindow from '../ModalWindow/ModalWindow';
@@ -22,9 +22,13 @@ const CustomTable = (props) => {
     }
   };
 
-  const handleEditButton = () => {
+  const handleEditButton = (e) => {
     handleShowModal();
+    const trElement = e.target.closest('tr');
+    const id = trElement.getElementsByTagName('td')[0].textContent;
+    navigate(`/materials/${id}`)
   };
+
 
   return (
     <>
@@ -34,7 +38,7 @@ const CustomTable = (props) => {
             Crează
           </Button>
         </div>
-          <FaArrowsRotate className='mt-2 ms-3 order-edit' size={20} onClick={props.load} />
+        <FaArrowsRotate className='mt-2 ms-3 order-edit' size={20} onClick={props.load} />
       </div>
 
       <Table responsive='md' className='table table-bordered table-hover'>

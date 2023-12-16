@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Form, Spinner } from 'react-bootstrap';
 import TextInput from '../../../components/common/Inputs/TextInput/TextInput';
 import SelectInput from '../../../components/common/Inputs/SelectInput/SelectInput';
@@ -6,11 +6,20 @@ import NumberInput from '../../../components/common/Inputs/NumberInput/NumberInp
 import { useForm } from 'react-hook-form';
 import { FaSave } from 'react-icons/fa';
 import useAxios from '../../../utils/hooks/useAxios';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const MaterialFormInputs = (props) => {
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
-  const { error, isLoading, fetchData } = useAxios();
+  const { error, response, isLoading, fetchData } = useAxios();
+  const { id } = useParams();
+  const navigate = useNavigate();
   const [successFetch, setSuccessFetch] = useState(false);
+
+  // useEffect(() => {
+  //   fetchData(`http://localhost:1337/api/materials/${id}`, 'get')
+  // }, [id]);
+
+  // console.log(response?.data);
 
   const handleInputChange = () => setSuccessFetch(false);
 
@@ -27,7 +36,7 @@ const MaterialFormInputs = (props) => {
     if (!isLoading && !error) {
       setSuccessFetch(true);
       reset();
-      // window.location.reload();
+      navigate('/materials')
     } else {
       setSuccessFetch(false);
     }
@@ -72,8 +81,8 @@ const MaterialFormInputs = (props) => {
               required: true,
               min: { value: 1 },
               pattern: {
-                value: /^\d+\.\d{2}$/
-              }
+                value: /^\d+\.\d{2}$/,
+              },
             })}
       />
 

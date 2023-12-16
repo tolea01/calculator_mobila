@@ -1,9 +1,6 @@
 import React from 'react';
-import CostsPageStyles from './Costs.css';
-import { Container, Row, Col } from 'react-bootstrap';
-import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
+import { Col, Container, Row } from 'react-bootstrap';
 import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
-import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
 import CustomTable from '../../components/modules/CustomTable/CustomTable';
 
 const Costs = () => {
@@ -26,11 +23,8 @@ const Costs = () => {
         <h2 className='mb-3'>Cheltuieli</h2>
 
         <Row className='g-2 mb-4'>
-          <Col xs={8} md={10}>
+          <Col xs={12}>
             <SearchInput placeholder={'Caută...'} />
-          </Col>
-          <Col xs={4} md={2}>
-            <SearchButton />
           </Col>
         </Row>
 
@@ -39,7 +33,7 @@ const Costs = () => {
             rows={tableRows}
             cols={tableColumns}
             modal={true}
-            inputs={inputs}
+            form={<input type='text' />}
           />
         </Row>
       </Container>

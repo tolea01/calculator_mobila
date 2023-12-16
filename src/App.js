@@ -1,4 +1,3 @@
-import Login from './pages/Login/Login';
 import Menu from './components/modules/Menu/Menu';
 import { Route, Routes } from 'react-router-dom';
 import Main from './pages/Main/Main';
@@ -15,7 +14,8 @@ function App() {
       <Routes>
         <Route path='/' element={<Main />} />
         <Route path='/create-order' element={<CreateOrder />} />
-        <Route path='/materials' element={<Material />} />
+        <Route path='/materials/' element={<Material />} />
+        <Route path='/materials/:id' element={<Material />} />
         <Route path='/details' element={<Details />} />
         <Route path='/services' element={<Service />} />
         <Route path='/costs' element={<Costs />} />

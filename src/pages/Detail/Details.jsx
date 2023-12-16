@@ -27,11 +27,8 @@ const Details = () => {
         <h2 className='mb-3'>Detalii</h2>
 
         <Row className='g-2 mb-4'>
-          <Col xs={8} md={10}>
+          <Col xs={12}>
             <SearchInput placeholder={'Caută...'} />
-          </Col>
-          <Col xs={4} md={2}>
-            <SearchButton />
           </Col>
         </Row>
 
@@ -40,7 +37,7 @@ const Details = () => {
             rows={tableRows}
             cols={tableColumns}
             modal={true}
-            inputs={inputs}
+            form={<input type='text' />}
           />
         </Row>
       </Container>
