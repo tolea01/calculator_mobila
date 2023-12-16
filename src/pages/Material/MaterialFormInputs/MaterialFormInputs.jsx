@@ -36,6 +36,7 @@ const MaterialFormInputs = (props) => {
     if (!isLoading && !error) {
       setSuccessFetch(true);
       reset();
+      props.setRefreshData(true);
       navigate('/materials')
     } else {
       setSuccessFetch(false);

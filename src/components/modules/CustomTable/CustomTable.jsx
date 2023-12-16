@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import CustomTableStyles from './CustomTable.css';
 import { FaEdit, FaInfoCircle, FaTrash } from 'react-icons/fa';
 import { Button, Table } from 'react-bootstrap';
 import ModalWindow from '../ModalWindow/ModalWindow';
 import { useNavigate } from 'react-router-dom';
 import CustomPagination from '../../common/CustomPagination/CustomPagination';
-import { FaArrowsRotate } from 'react-icons/fa6';
+import CustomPageStyles from './CustomTable.css';
 
 const CustomTable = (props) => {
   const [showModal, setShowModal] = useState(false);
@@ -26,19 +25,16 @@ const CustomTable = (props) => {
     handleShowModal();
     const trElement = e.target.closest('tr');
     const id = trElement.getElementsByTagName('td')[0].textContent;
-    navigate(`/materials/${id}`)
+    navigate(`/materials/${id}`);
   };
 
 
   return (
     <>
-      <div className='d-flex'>
-        <div className='mb-3'>
-          <Button variant='primary' onClick={handleCreateButton}>
-            Crează
-          </Button>
-        </div>
-        <FaArrowsRotate className='mt-2 ms-3 order-edit' size={20} onClick={props.load} />
+      <div className='mb-3'>
+        <Button variant='primary' onClick={handleCreateButton}>
+          Crează
+        </Button>
       </div>
 
       <Table responsive='md' className='table table-bordered table-hover'>

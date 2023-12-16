@@ -17,8 +17,6 @@ const Material = (props) => {
     }
   }, [response?.data, refreshData]);
 
-  const loadData = () => setRefreshData(true);
-
   const filteredRows = response?.data.filter(data =>
     data.attributes.material_name.toLowerCase().includes(searchValue.toLowerCase()),
   ) || [];
@@ -47,7 +45,6 @@ const Material = (props) => {
             modal={true}
             form={<MaterialFormInputs setRefreshData={setRefreshData} />}
             name={'Materiale'}
-            load={loadData}
           />
         </Row>
         {error && <div className='text-danger text-center'>Eroare la primirea datelor!!!</div>}
