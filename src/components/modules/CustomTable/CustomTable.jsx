@@ -2,15 +2,22 @@ import React, { useState } from 'react';
 import { FaEdit, FaInfoCircle, FaTrash } from 'react-icons/fa';
 import { Button, Table } from 'react-bootstrap';
 import ModalWindow from '../ModalWindow/ModalWindow';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import CustomPagination from '../../common/CustomPagination/CustomPagination';
-import CustomPageStyles from './CustomTable.css';
+import CustomPageStyles from './CustomTable.css'
 
 const CustomTable = (props) => {
   const [showModal, setShowModal] = useState(false);
   const navigate = useNavigate();
+  const params = useParams();
 
-  const handleCloseModal = () => setShowModal(false);
+  const handleCloseModal = () => {
+    if (Object.keys(params).length > 0) {
+      navigate(-1);
+    }
+    setShowModal(false);
+  };
+
   const handleShowModal = () => setShowModal(true);
 
   const handleCreateButton = () => {
@@ -25,7 +32,7 @@ const CustomTable = (props) => {
     handleShowModal();
     const trElement = e.target.closest('tr');
     const id = trElement.getElementsByTagName('td')[0].textContent;
-    navigate(`/materials/${id}`);
+    navigate(`/materials/edit/${id}`);
   };
 
 

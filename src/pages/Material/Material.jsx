@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
 import CustomTable from '../../components/modules/CustomTable/CustomTable';
-import MaterialFormInputs from './MaterialFormInputs/MaterialFormInputs';
+import DataHandler from './MaterialForm/DataHandler';
 import useAxios from '../../utils/hooks/useAxios';
 
 const Material = (props) => {
@@ -43,7 +43,7 @@ const Material = (props) => {
             rows={filteredRows}
             cols={tableColumns}
             modal={true}
-            form={<MaterialFormInputs setRefreshData={setRefreshData} />}
+            form={<DataHandler setRefreshData={setRefreshData} />}
             name={'Materiale'}
           />
         </Row>

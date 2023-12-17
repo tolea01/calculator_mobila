@@ -1,30 +1,36 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Form, Spinner } from 'react-bootstrap';
-import TextInput from '../../../components/common/Inputs/TextInput/TextInput';
-import SelectInput from '../../../components/common/Inputs/SelectInput/SelectInput';
-import NumberInput from '../../../components/common/Inputs/NumberInput/NumberInput';
 import { useForm } from 'react-hook-form';
 import { FaSave } from 'react-icons/fa';
 import useAxios from '../../../utils/hooks/useAxios';
 import { useNavigate, useParams } from 'react-router-dom';
+import InputValidation from './InputValidation';
 
-const MaterialFormInputs = (props) => {
-  const { register, handleSubmit, reset, formState: { errors } } = useForm();
+const DataHandler = (props) => {
+  const { register, handleSubmit, reset, setValue, formState: { errors } } = useForm();
   const { error, response, isLoading, fetchData } = useAxios();
-  const { id } = useParams();
+  const params = useParams();
   const navigate = useNavigate();
   const [successFetch, setSuccessFetch] = useState(false);
 
   // useEffect(() => {
-  //   fetchData(`http://localhost:1337/api/materials/${id}`, 'get')
-  // }, [id]);
+  //   if (urlId) {
+  //     fetchData(`http://localhost:1337/api/materials/${urlId}`, 'get');
+  //   }
+  // }, [urlId]);
 
-  // console.log(response?.data);
+  // useEffect(() => {
+  //   if (response && response.data && response.data.attributes) {
+  //     setValue('material', response.data.attributes.material_name);
+  //   }
+  // }, [response]);
+
+  console.log(params.id);
 
   const handleInputChange = () => setSuccessFetch(false);
 
   const onSubmit = (formData) => {
-    fetchData('http://localhost:1337/api/materials', 'post', {
+    fetchData(`http://localhost:1337/api/materials`, 'post', {
       data: {
         'material_name': formData.material,
         'measure_unit': formData.measure_unit,
@@ -37,7 +43,7 @@ const MaterialFormInputs = (props) => {
       setSuccessFetch(true);
       reset();
       props.setRefreshData(true);
-      navigate('/materials')
+      navigate(-1);
     } else {
       setSuccessFetch(false);
     }
@@ -45,47 +51,8 @@ const MaterialFormInputs = (props) => {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)} className='position-relative'>
-      <h1>{props.test}</h1>
-      <TextInput
-        className={'mb-3'}
-        placeholder={'Material'}
-        onChange={handleInputChange}
-        onInput={handleInputChange}
-        registerConfig={
-          register('material',
-            {
-              required: true,
-              pattern: {
-                value: /^[a-zA-Z]{2}/,
-              },
-              minLength: 3,
-            },
-          )}
 
-      />
-      <SelectInput
-        className={'mb-3'}
-        measureUnit={true}
-        registerConfig={
-          register('measure_unit',
-            {
-              maxLength: 8,
-            },
-          )}
-      />
-      <NumberInput
-        className={'mb-3'}
-        placeholder={'Preț(1)'}
-        registerConfig={
-          register('price',
-            {
-              required: true,
-              min: { value: 1 },
-              pattern: {
-                value: /^\d+\.\d{2}$/,
-              },
-            })}
-      />
+      <InputValidation register={register} handleInputChange={handleInputChange} />
 
       {Object.keys(errors).length > 0 &&
         <div
@@ -122,4 +89,4 @@ const MaterialFormInputs = (props) => {
   );
 };
 
-export default MaterialFormInputs;
+export default DataHandler;

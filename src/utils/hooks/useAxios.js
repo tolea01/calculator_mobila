@@ -20,6 +20,9 @@ const useAxios = () => {
         case 'put':
           result = await axios.put(url, data);
           break;
+        case 'delete':
+          result = await axios.delete(url);
+          break;
         default:
           throw new Error('The specified HTTP method is not supported');
       }
