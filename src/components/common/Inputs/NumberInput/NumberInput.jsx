@@ -10,7 +10,7 @@ const NumberInput = (props) => {
       readOnly={props.readOnly}
       value={props.value}
       {...props.registerConfig}
-      autoComplete='of'
+      autoComplete='off'
     />
   );
 };

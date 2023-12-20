@@ -9,28 +9,30 @@ import InputValidation from './InputValidation';
 const DataHandler = (props) => {
   const { register, handleSubmit, reset, setValue, formState: { errors } } = useForm();
   const { error, response, isLoading, fetchData } = useAxios();
-  const params = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
   const [successFetch, setSuccessFetch] = useState(false);
+  const currentPath = window.location.pathname;
+  const action = currentPath.split('/')[2];
 
-  // useEffect(() => {
-  //   if (urlId) {
-  //     fetchData(`http://localhost:1337/api/materials/${urlId}`, 'get');
-  //   }
-  // }, [urlId]);
+  useEffect(() => {
+    if (id) {
+      fetchData(`http://localhost:1337/api/materials/${id}`, 'get');
+    }
+  }, [id]);
 
-  // useEffect(() => {
-  //   if (response && response.data && response.data.attributes) {
-  //     setValue('material', response.data.attributes.material_name);
-  //   }
-  // }, [response]);
-
-  console.log(params.id);
+  useEffect(() => {
+    if (action === 'edit') {
+      setValue('material', response?.data.attributes.material_name);
+      setValue('measure_unit', response?.data.attributes.measure_unit);
+      setValue('price', response?.data.attributes.unit_price);
+    }
+  }, [response]);
 
   const handleInputChange = () => setSuccessFetch(false);
 
   const onSubmit = (formData) => {
-    fetchData(`http://localhost:1337/api/materials`, 'post', {
+    fetchData(`http://localhost:1337/api/materials/${action === 'edit' ? id : ''}`, `${action === 'edit' ? 'put' : 'post'}`, {
       data: {
         'material_name': formData.material,
         'measure_unit': formData.measure_unit,
@@ -43,7 +45,7 @@ const DataHandler = (props) => {
       setSuccessFetch(true);
       reset();
       props.setRefreshData(true);
-      navigate(-1);
+      navigate(currentPath);
     } else {
       setSuccessFetch(false);
     }

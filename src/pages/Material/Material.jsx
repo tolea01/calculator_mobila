@@ -45,6 +45,7 @@ const Material = (props) => {
             modal={true}
             form={<DataHandler setRefreshData={setRefreshData} />}
             name={'Materiale'}
+            setRefreshData={setRefreshData}
           />
         </Row>
         {error && <div className='text-danger text-center'>Eroare la primirea datelor!!!</div>}

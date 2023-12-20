@@ -14,7 +14,9 @@ function App() {
       <Routes>
         <Route path='/' element={<Main />} />
         <Route path='/create-order' element={<CreateOrder />} />
-        <Route path='/materials/*/:id?' element={<Material />} />
+        <Route path='/materials' element={<Material />} />
+        <Route path='/materials/edit/:id' element={<Material />} />
+        <Route path='/materials' element={<Material />} />
         <Route path='/details' element={<Details />} />
         <Route path='/services' element={<Service />} />
         <Route path='/costs' element={<Costs />} />
