@@ -5,11 +5,12 @@ import { Button } from 'react-bootstrap';
 const AddButton = (props) => {
   return (
     <Button
-      className='search-button d-flex justify-content-center align-items-center'
+      className={props.className}
       variant='primary'
       onClick={props.onClick}
+      size={props.size}
     >
-      <FaPlus className='me-2' /> Adaugă
+      <FaPlus className={props.iconClassName} /> {props.name}
     </Button>
   );
 };

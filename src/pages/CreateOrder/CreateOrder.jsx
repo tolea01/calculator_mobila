@@ -6,7 +6,7 @@ import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput'
 import AddButton from '../../components/common/Buttons/AddButton/AddButton';
 import Product from '../../components/modules/Product/Product';
 
-const CreateOrder = () => {
+const CreateOrder = (props) => {
   const [searchProduct, setSearchProduct] = useState('');
   const [products, setProducts] = useState([]);
 
@@ -25,6 +25,10 @@ const CreateOrder = () => {
       handleAddProduct();
     }
   };
+
+  const handleSubmitData = (data) => {
+    console.log(data);
+  }
 
   return (
     <section className='create-order'>
@@ -52,12 +56,17 @@ const CreateOrder = () => {
             />
           </Col>
           <Col xs={4} md={2}>
-            <AddButton onClick={handleAddProduct} />
+            <AddButton
+              className='search-button d-flex justify-content-center align-items-center'
+              iconClassName='me-1'
+              name='Adaugă'
+              onClick={handleAddProduct}
+            />
           </Col>
         </Row>
 
         {products.map((product, index) => (
-          <Product key={index} name={product} />
+          <Product key={index} name={product} onSubmit={handleSubmitData} />
         ))}
 
         {products.length !== 0 && (
