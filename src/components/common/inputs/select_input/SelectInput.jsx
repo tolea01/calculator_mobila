@@ -1,24 +1,36 @@
 import React from 'react';
 import { Form } from 'react-bootstrap';
+import { Controller } from 'react-hook-form';
 
-const SelectInput = (props) => {
+const SelectInput = ({
+  control,
+  name,
+  className,
+  defaultValue,
+  measureUnit,
+  options,
+}) => {
   const measureUnitOptions = ['Selectați unitatea de măsură', 'm2', 'm3', 'l', 'bucată'];
   return (
-    <Form.Select
-      className={props.className}
-      {...props.registerConfig}
-      onChange={props.onChange}
-    >
-      {props.defaultValue && (
-        <option value={props.defaultValue}>{props.defaultValue}</option>
-      )}
+    <Controller
+      control={control}
+      name={name}
+      rules={{
+        required: true,
+        maxLength: 8,
+      }}
+      render={({ field: { onChange, onBlur, value } }) => (
+        <Form.Select className={className} onChange={onChange}>
+          {defaultValue && <option value={defaultValue}>{defaultValue}</option>}
 
-      {(props.measureUnit ? measureUnitOptions : props.options).map((value, index) => (
-        <option key={index} value={value}>
-          {value}
-        </option>
-      ))}
-    </Form.Select>
+          {(measureUnit ? measureUnitOptions : options).map((value, index) => (
+            <option key={index} value={value}>
+              {value}
+            </option>
+          ))}
+        </Form.Select>
+      )}
+    />
   );
 };
 

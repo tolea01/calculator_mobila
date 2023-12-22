@@ -23,11 +23,7 @@ const CustomTable = (props) => {
   const handleShowModal = () => setShowModal(true);
 
   const handleCreateButton = () => {
-    if (props.modal) {
-      handleShowModal();
-    } else {
-      navigate('/create-order');
-    }
+    navigate('/create-order');
   };
 
   const handleEditButton = (e) => {
