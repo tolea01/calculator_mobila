@@ -91,7 +91,7 @@ const Materials = (props) => {
         ))}
 
         <h4 className='mt-4 text-end'>Total: 0</h4>
-        {/* <button type='submit'>click me</button> */}
+        <button type='submit'>click me</button>
       </Row>
     </Form>
   );

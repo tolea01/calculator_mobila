@@ -7,7 +7,13 @@ import { useNavigate, useParams } from 'react-router-dom';
 import InputValidation from './InputValidation';
 
 const DataHandler = (props) => {
-  const { register, handleSubmit, reset, setValue, formState: { errors } } = useForm();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    formState: { errors },
+  } = useForm();
   const { error, response, isLoading, fetchData } = useAxios();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -32,14 +38,17 @@ const DataHandler = (props) => {
   const handleInputChange = () => setSuccessFetch(false);
 
   const onSubmit = (formData) => {
-    fetchData(`http://localhost:1337/api/materials/${action === 'edit' ? id : ''}`, `${action === 'edit' ? 'put' : 'post'}`, {
-      data: {
-        'material_name': formData.material,
-        'measure_unit': formData.measure_unit,
-        'unit_price': formData.price,
-
+    fetchData(
+      `http://localhost:1337/api/materials/${action === 'edit' ? id : ''}`,
+      `${action === 'edit' ? 'put' : 'post'}`,
+      {
+        data: {
+          material_name: formData.material,
+          measure_unit: formData.measure_unit,
+          unit_price: formData.price,
+        },
       },
-    });
+    );
 
     if (!isLoading && !error) {
       setSuccessFetch(true);
@@ -53,40 +62,32 @@ const DataHandler = (props) => {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)} className='position-relative'>
-
       <InputValidation register={register} handleInputChange={handleInputChange} />
 
-      {Object.keys(errors).length > 0 &&
-        <div
-          className='mb-3 text-danger'>
+      {Object.keys(errors).length > 0 && (
+        <div className='mb-3 text-danger'>
           Verificați corectitudinea datelor introduse
         </div>
-      }
-      {error && (
-        <div className='text-danger'>Eroare!!!</div>
       )}
+      {error && <div className='text-danger'>Eroare!!!</div>}
 
-      {successFetch && !error && (
-        <div className='text-success'>Succes!!!</div>
-      )}
+      {successFetch && !error && <div className='text-success'>Succes!!!</div>}
 
       <Button
         type='submit'
         className='d-flex align-items-center mx-auto'
         variant='success'
-        onClick={props.handleClose}>
-        Salvează <FaSave className='ms-1'
-      />
+        onClick={props.handleClose}
+      >
+        Salvează
+        <FaSave className='ms-1' />
       </Button>
 
       {isLoading && (
         <div className='spiner-container'>
-          <Spinner
-            variant='primary'
-            animation='border'
-            className='spiner'
-          />
-        </div>)}
+          <Spinner variant='primary' animation='border' className='spiner' />
+        </div>
+      )}
     </Form>
   );
 };

@@ -10,20 +10,8 @@ function ModalWindow(props) {
           <Modal.Title>{props.name}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {props.message ?
-            <div>{props.message}</div> : cloneElement(props.form)}
+          {props.message ? <div>{props.message}</div> : cloneElement(props.form)}
         </Modal.Body>
-        {
-          props.message &&
-          <Modal.Footer>
-            <Button variant='secondary' onClick={props.handleClose}>
-              Închide
-            </Button>
-            <Button className='d-flex align-items-center' variant='success' onClick={props.handleClose}>
-              Da, sunt sigur />
-            </Button>
-          </Modal.Footer>
-        }
       </Modal>
     </>
   );
