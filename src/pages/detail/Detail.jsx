@@ -1,13 +1,13 @@
 import React from 'react';
-import DetailsPageStyles from './Details.css';
+import DetailsPageStyles from './Detail.css';
 import { Button, Col, Container, Form, Row } from 'react-bootstrap';
 import { FaSave } from 'react-icons/fa';
-import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
-import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
-import CustomTable from '../../components/modules/CustomTable/CustomTable';
-import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
+import SearchInput from '../../components/common/inputs/search_input/SearchInput';
+import SearchButton from '../../components/common/buttons/search_button/SearchButton';
+import CustomTable from '../../components/common/custom_table/CustomTable';
+import CustomPagination from '../../components/common/custom_pagination/CustomPagination';
 
-const Details = () => {
+const Detail = () => {
   const tableColumns = ['nr', 'Detaliu', 'Un.m', 'Preț(1)'];
 
   const tableRows = [
@@ -45,4 +45,4 @@ const Details = () => {
   );
 };
 
-export default Details;
+export default Detail;

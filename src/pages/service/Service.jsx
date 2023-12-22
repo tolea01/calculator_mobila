@@ -1,10 +1,10 @@
 import React from 'react';
 import ServicesPageStyles from './Service.css';
 import { Container, Row, Col } from 'react-bootstrap';
-import SearchButton from '../../components/common/Buttons/SearchButton/SearchButton';
-import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
-import CustomTable from '../../components/modules/CustomTable/CustomTable';
-import CustomPagination from '../../components/common/CustomPagination/CustomPagination';
+import SearchButton from '../../components/common/buttons/search_button/SearchButton';
+import SearchInput from '../../components/common/inputs/search_input/SearchInput';
+import CustomTable from '../../components/common/custom_table/CustomTable';
+import CustomPagination from '../../components/common/custom_pagination/CustomPagination';
 
 const Service = () => {
   const tableColumns = ['nr', 'Serviciu', 'Un.m', 'Pret(1)'];

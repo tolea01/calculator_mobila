@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { FaEdit, FaInfoCircle, FaTrash } from 'react-icons/fa';
 import { Button, Table } from 'react-bootstrap';
-import ModalWindow from '../ModalWindow/ModalWindow';
+import ModalWindow from '../modal_window/ModalWindow';
 import { useNavigate, useParams } from 'react-router-dom';
-import CustomPagination from '../../common/CustomPagination/CustomPagination';
+import CustomPagination from '../custom_pagination/CustomPagination';
 import useAxios from '../../../utils/hooks/useAxios';
 import CustomPageStyles from './CustomTable.css';
 

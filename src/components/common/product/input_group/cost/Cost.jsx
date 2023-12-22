@@ -1,12 +1,12 @@
 import React from 'react';
 import { Col, Row, Form } from 'react-bootstrap';
-import SelectInput from '../../../../common/Inputs/SelectInput/SelectInput';
-import NumberInput from '../../../../common/Inputs/NumberInput/NumberInput';
+import SelectInput from '../../../inputs/select_input/SelectInput';
+import NumberInput from '../../../inputs/number_input/NumberInput';
 import { useFieldArray, useForm } from 'react-hook-form';
-import AddButton from '../../../../common/Buttons/AddButton/AddButton';
-import RemoveButton from '../../../../common/Buttons/RemoveButton/RemoveButton';
+import AddButton from '../../../buttons/add_button/AddButton';
+import RemoveButton from '../../../buttons/remove_button/RemoveButton';
 
-const Costs = (props) => {
+const Cost = (props) => {
   const measureUnitSelect = ['m3', 'm2', 'bucată', 'litri'];
   const { register, handleSubmit, control } = useForm();
   const { fields, append, remove } = useFieldArray({
@@ -65,4 +65,4 @@ const Costs = (props) => {
   );
 };
 
-export default Costs;
+export default Cost;

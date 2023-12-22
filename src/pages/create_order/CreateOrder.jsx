@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Button, Col, Container, Row } from 'react-bootstrap';
 import { FaDownload, FaSave, FaTrash } from 'react-icons/fa';
-import TextInput from '../../components/common/Inputs/TextInput/TextInput';
-import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
-import AddButton from '../../components/common/Buttons/AddButton/AddButton';
-import Product from '../../components/modules/Product/Product';
+import TextInput from '../../components/common/inputs/text_input/TextInput';
+import SearchInput from '../../components/common/inputs/search_input/SearchInput';
+import AddButton from '../../components/common/buttons/add_button/AddButton';
+import Product from '../../components/common/product/Product';
 
 const CreateOrder = (props) => {
   const [searchProduct, setSearchProduct] = useState('');
@@ -28,7 +28,7 @@ const CreateOrder = (props) => {
 
   const handleSubmitData = (data) => {
     console.log(data);
-  }
+  };
 
   return (
     <section className='create-order'>

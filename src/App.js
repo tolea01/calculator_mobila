@@ -1,11 +1,11 @@
-import Menu from './components/modules/Menu/Menu';
+import Menu from './components/modules/menu/Menu';
 import { Route, Routes } from 'react-router-dom';
-import Main from './pages/Main/Main';
-import CreateOrder from './pages/CreateOrder/CreateOrder';
-import Details from './pages/Detail/Details';
-import Service from './pages/Services/Service';
-import Costs from './pages/Cost/Costs';
-import Material from './pages/Material/Material';
+import Main from './pages/main/Main';
+import CreateOrder from './pages/create_order/CreateOrder';
+import Detail from './pages/detail/Detail';
+import Service from './pages/service/Service';
+import Costs from './pages/cost/Costs';
+import Material from './pages/material';
 
 function App() {
   return (
@@ -17,7 +17,7 @@ function App() {
         <Route path='/materials' element={<Material />} />
         <Route path='/materials/edit/:id' element={<Material />} />
         <Route path='/materials' element={<Material />} />
-        <Route path='/details' element={<Details />} />
+        <Route path='/details' element={<Detail />} />
         <Route path='/services' element={<Service />} />
         <Route path='/costs' element={<Costs />} />
       </Routes>

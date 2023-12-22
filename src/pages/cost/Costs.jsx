@@ -1,15 +1,15 @@
 import React from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
-import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
-import CustomTable from '../../components/modules/CustomTable/CustomTable';
+import SearchInput from '../../components/common/inputs/search_input/SearchInput';
+import CustomTable from '../../components/common/custom_table/CustomTable';
 
 const Costs = () => {
-  const tableColumns = ['nr', 'Cost', 'Un.m', 'Preț(1)'];
+  const tableColumns = ['nr', 'cost', 'Un.m', 'Preț(1)'];
 
   const tableRows = [
     // {
     //   nr: '1',
-    //   Cost: 'Vopsire',
+    //   cost: 'Vopsire',
     //   'Un.m': 'bucata',
     //   'Preț(1)': '20 lei',
     // },

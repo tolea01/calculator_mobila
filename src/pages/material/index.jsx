@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
-import SearchInput from '../../components/common/Inputs/SearchInput/SearchInput';
-import CustomTable from '../../components/modules/CustomTable/CustomTable';
+import SearchInput from '../../components/common/inputs/search_input/SearchInput';
+import CustomTable from '../../components/common/custom_table/CustomTable';
 import DataHandler from './MaterialForm/DataHandler';
 import useAxios from '../../utils/hooks/useAxios';
 
-const Material = (props) => {
+const Index = (props) => {
   const { error, isLoading, response, fetchData } = useAxios();
   const [refreshData, setRefreshData] = useState(false);
   const [searchValue, setSearchValue] = useState('');
@@ -17,11 +17,12 @@ const Material = (props) => {
     }
   }, [response?.data, refreshData]);
 
-  const filteredRows = response?.data.filter(data =>
-    data.attributes.material_name.toLowerCase().includes(searchValue.toLowerCase()),
-  ) || [];
+  const filteredRows =
+    response?.data.filter((data) =>
+      data.attributes.material_name.toLowerCase().includes(searchValue.toLowerCase()),
+    ) || [];
 
-  const tableColumns = ['Nr', 'Material', 'Un.m', 'Preț(1)'];
+  const tableColumns = ['Nr', 'Index', 'Un.m', 'Preț(1)'];
 
   return (
     <section className='materials'>
@@ -48,10 +49,12 @@ const Material = (props) => {
             setRefreshData={setRefreshData}
           />
         </Row>
-        {error && <div className='text-danger text-center'>Eroare la primirea datelor!!!</div>}
+        {error && (
+          <div className='text-danger text-center'>Eroare la primirea datelor!!!</div>
+        )}
       </Container>
     </section>
   );
 };
 
-export default Material;
+export default Index;

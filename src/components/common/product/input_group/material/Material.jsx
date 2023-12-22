@@ -1,25 +1,29 @@
 import React from 'react';
-import ServicesInputStyles from './Services.css';
 import { Col, Row, Form } from 'react-bootstrap';
+import SelectInput from '../../../inputs/select_input/SelectInput';
+import NumberInput from '../../../inputs/number_input/NumberInput';
+import MaterialsInputStyles from './Material.css';
 import { useFieldArray, useForm } from 'react-hook-form';
-import SelectInput from '../../../../common/Inputs/SelectInput/SelectInput';
-import NumberInput from '../../../../common/Inputs/NumberInput/NumberInput';
-import AddButton from '../../../../common/Buttons/AddButton/AddButton';
-import RemoveButton from '../../../../common/Buttons/RemoveButton/RemoveButton';
+import AddButton from '../../../buttons/add_button/AddButton';
+import RemoveButton from '../../../buttons/remove_button/RemoveButton';
 
-const Services = (props) => {
+const Material = (props) => {
   const measureUnitSelect = ['m3', 'm2', 'bucată', 'litri'];
   const { register, handleSubmit, control } = useForm();
   const { fields, append, remove } = useFieldArray({
     control: control,
-    name: 'services',
+    name: 'materials',
   });
 
+  const handleOnSubmit = (data) => {
+    console.log(data);
+  };
+
   return (
-    <Form>
+    <Form onSubmit={handleSubmit(handleOnSubmit)}>
       <Row className='mb-3 g-2  border border-primary p-3 mt-4'>
         <div className='d-flex align-items-center mb-3 text-muted fs-4'>
-          Servicii
+          Materiale
           <AddButton className='ms-2' size='sm' onClick={() => append({})} />
           <RemoveButton className='ms-2' size='sm' onClick={() => remove(0)} />
         </div>
@@ -29,67 +33,68 @@ const Services = (props) => {
             <Col xs={6} md={4} lg={2}>
               <SelectInput
                 options={measureUnitSelect}
-                defaultValue={'Serviciu'}
-                registerConfig={register(`services[${index}].service`)}
+                defaultValue={'Material'}
+                registerConfig={register(`materials[${index}].material`)}
+              />
+            </Col>
+            <Col xs={6} md={4} lg={2}>
+              <SelectInput
+                options={measureUnitSelect}
+                defaultValue={'Detaliu'}
+                registerConfig={register(`materials[${index}].detail`)}
               />
             </Col>
             <Col xs={6} md={4} lg={2}>
               <SelectInput
                 options={measureUnitSelect}
                 defaultValue={'Un.m'}
-                registerConfig={register(`services[${index}].measure_unit`)}
+                registerConfig={register(`materials[${index}].measure_unit`)}
               />
             </Col>
             <Col xs={6} md={4} lg={2}>
               <NumberInput
                 placeholder={'L'}
-                registerConfig={register(`services[${index}].L`)}
+                registerConfig={register(`materials[${index}].L`)}
               />
             </Col>
             <Col xs={6} md={4} lg={2}>
               <NumberInput
                 placeholder={'H'}
-                registerConfig={register(`services[${index}].H`)}
+                registerConfig={register(`materials[${index}].H`)}
               />
             </Col>
             <Col xs={6} md={4} lg={2}>
               <NumberInput
                 placeholder={'Unități'}
-                registerConfig={register(`services[${index}].units`)}
+                registerConfig={register(`materials[${index}].units`)}
               />
             </Col>
             <Col xs={6} md={4} lg={2}>
               <NumberInput
                 placeholder={'Cantitate(1)'}
-                registerConfig={register(`services[${index}].quantity(1)`)}
+                registerConfig={register(`materials[${index}].quantity_1`)}
               />
             </Col>
             <Col xs={6} md={4} lg={2}>
               <NumberInput
                 placeholder={'Cantitate(total)'}
-                registerConfig={register(`services[${index}].quantity(total)`)}
+                registerConfig={register(`materials[${index}].quantity_total`)}
               />
             </Col>
             <Col xs={6} md={4} lg={2}>
-              <NumberInput
-                readOnly={true}
-                placeholder={'Preț'}
-                registerConfig={register(`services[${index}].price`)}
-              />
+              <NumberInput readOnly={true} placeholder={'Preț'} />
             </Col>
             <Col xs={6} md={4} lg={2}>
-              <NumberInput
-                readOnly={true}
-                placeholder={'Suma'}
-                registerConfig={register(`services[${index}].amount`)}
-              />
+              <NumberInput readOnly={true} placeholder={'Suma'} />
             </Col>
           </Row>
         ))}
+
         <h4 className='mt-4 text-end'>Total: 0</h4>
+        {/* <button type='submit'>click me</button> */}
       </Row>
     </Form>
   );
 };
 
-export default Services;
+export default Material;
