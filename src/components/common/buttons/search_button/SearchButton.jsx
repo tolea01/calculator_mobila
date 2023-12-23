@@ -10,7 +10,8 @@ const SearchButton = (props) => {
       variant='primary'
       onClick={props.onClick}
     >
-      Caută <FaSearch className='ms-2' size={14} />
+      Caută
+      <FaSearch className='ms-2' size={14} />
     </Button>
   );
 };

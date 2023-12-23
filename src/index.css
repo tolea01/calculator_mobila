@@ -23,7 +23,13 @@ body {
     top: 0;
 }
 
-.main, .create-order, .services, .costs, .detail, .materials {
+.main,
+.create-order,
+.services,
+.costs,
+.detail,
+.materials,
+.create-material {
     width: calc(100% - 45px);
     height: 100%;
     margin-top: 3%;
@@ -37,7 +43,7 @@ body {
     margin-top: 13%;
 }
 
-.spiner-container{
+.spiner-container {
     display: flex;
     justify-content: center;
     width: 100%;

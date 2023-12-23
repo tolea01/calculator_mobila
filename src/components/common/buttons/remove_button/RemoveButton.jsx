@@ -10,7 +10,8 @@ const RemoveButton = (props) => {
       onClick={props.onClick}
       size={props.size}
     >
-      <FaMinus className={props.iconClassName} /> {props.name}
+      <FaMinus className={props.iconClassName} />
+      {props.name}
     </Button>
   );
 };

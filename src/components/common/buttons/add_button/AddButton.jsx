@@ -10,7 +10,8 @@ const AddButton = (props) => {
       onClick={props.onClick}
       size={props.size}
     >
-      <FaPlus className={props.iconClassName} /> {props.name}
+      <FaPlus className={props.iconClassName} />
+      {props.name}
     </Button>
   );
 };
