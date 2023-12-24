@@ -26,13 +26,15 @@ const useAxios = () => {
         default:
           throw new Error('The specified HTTP method is not supported');
       }
-      setResponse(result.data);
+      setResponse(result);
       setError(null);
+      setIsLoading(false);
     } catch (error) {
       setError(error);
       setResponse(null);
+      setIsLoading(false);
     }
-    setIsLoading(false);
+    // setIsLoading(false);
   };
 
   return { response, error, isLoading, fetchData };

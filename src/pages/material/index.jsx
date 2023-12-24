@@ -11,14 +11,14 @@ const Index = (props) => {
   const [searchValue, setSearchValue] = useState('');
 
   useEffect(() => {
-    if (!response?.data || refreshData) {
+    if (!response?.data.data || refreshData) {
       fetchData('http://localhost:1337/api/materials', 'get');
       setRefreshData(false);
     }
   }, [response?.data, refreshData]);
 
   const filteredRows =
-    response?.data.filter((data) =>
+    response?.data.data.filter((data) =>
       data.attributes.material_name.toLowerCase().includes(searchValue.toLowerCase()),
     ) || [];
 
