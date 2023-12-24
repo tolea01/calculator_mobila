@@ -7,6 +7,7 @@ import Service from './pages/service/Service';
 import Costs from './pages/cost/Costs';
 import Material from './pages/material';
 import CreateMaterial from './pages/material/Create';
+import UpdateMaterial from './pages/material/Update';
 
 function App() {
   return (
@@ -17,7 +18,7 @@ function App() {
         <Route path='/create-order' element={<CreateOrder />} />
         <Route path='/materials' element={<Material />} />
         <Route path='/materials/create' element={<CreateMaterial />} />
-        <Route path='/materials/edit/:id' element={<Material />} />
+        <Route path='/materials/edit/:id' element={<UpdateMaterial />} />
         <Route path='/materials' element={<Material />} />
         <Route path='/details' element={<Detail />} />
         <Route path='/services' element={<Service />} />
