@@ -12,33 +12,49 @@ const Menu = () => {
   const location = useLocation();
 
   useEffect(() => {
-    switch (location.pathname) {
-      case '/':
-        setSelectedItem(1);
-        break;
-      case '/create-order':
-        setSelectedItem(2);
-        break;
-      case '/materials':
-        setSelectedItem(3);
-        break;
-      case '/details':
-        setSelectedItem(4);
-        break;
-      case '/services':
-        setSelectedItem(5);
-        break;
-      case '/costs':
-        setSelectedItem(6);
-        break;
-      default:
-        setSelectedItem(1);
-        break;
+    const path = location.pathname;
+    if (path.startsWith('/materials')) {
+      setSelectedItem(3);
+    } else {
+      switch (path) {
+        case '/':
+          setSelectedItem(1);
+          break;
+        case '/create-order':
+          setSelectedItem(2);
+          break;
+        case '/details':
+          setSelectedItem(4);
+          break;
+        case '/services':
+          setSelectedItem(5);
+          break;
+        case '/costs':
+          setSelectedItem(6);
+          break;
+        default:
+          setSelectedItem(1);
+          break;
+      }
     }
   }, [location.pathname]);
 
   const handleClose = () => setShow(false);
   const toggleShow = () => setShow((show) => !show);
+
+  const generateMenuItem = (toPath, icon, text, index) => (
+    <Link
+      to={toPath}
+      key={index}
+      className={`mb-4 menu-item p-3 d-flex align-items-center ${
+        selectedItem === index ? 'active' : ''
+      }`}
+      onClick={handleClose}
+    >
+      {icon && <span className='me-3'>{icon}</span>}
+      {text}
+    </Link>
+  );
 
   return (
     <section>
@@ -60,71 +76,17 @@ const Menu = () => {
         <Offcanvas.Body className='p-0'>
           <nav className='menu'>
             <ul className='menu-list p-0'>
-              <Link
-                to='/'
-                className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 1 ? 'active' : ''
-                }`}
-                onClick={handleClose}
-              >
-                <FaDatabase className='me-3' />
-                Baza de comenzi
-              </Link>
-
-              <Link
-                to='create-order'
-                className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 2 ? 'active' : ''
-                }`}
-                onClick={handleClose}
-              >
-                <FaEdit className='me-3' />
-                Crează comanda
-              </Link>
-
-              <Link
-                to='materials'
-                className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 3 ? 'active' : ''
-                }`}
-                onClick={handleClose}
-              >
-                <FaToolbox className='me-3' />
-                Materiale
-              </Link>
-
-              <Link
-                to='details'
-                className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 4 ? 'active' : ''
-                }`}
-                onClick={handleClose}
-              >
-                <FaTools className='me-3' />
-                Detalii
-              </Link>
-
-              <Link
-                to='services'
-                className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 5 ? 'active' : ''
-                }`}
-                onClick={handleClose}
-              >
-                <MdOutlineMiscellaneousServices className='me-3' />
-                Servicii
-              </Link>
-
-              <Link
-                to='costs'
-                className={`mb-4 menu-item p-3 d-flex align-items-center ${
-                  selectedItem === 6 ? 'active' : ''
-                }`}
-                onClick={handleClose}
-              >
-                <FaWallet className='me-3' />
-                Cheltuieli
-              </Link>
+              {generateMenuItem('/', <FaDatabase />, 'Baza de comenzi', 1)}
+              {generateMenuItem('/create-order', <FaEdit />, 'Crează comanda', 2)}
+              {generateMenuItem('/materials', <FaToolbox />, 'Materiale', 3)}
+              {generateMenuItem('/details', <FaTools />, 'Detalii', 4)}
+              {generateMenuItem(
+                '/services',
+                <MdOutlineMiscellaneousServices />,
+                'Servicii',
+                5,
+              )}
+              {generateMenuItem('/costs', <FaWallet />, 'Cheltuieli', 6)}
             </ul>
           </nav>
         </Offcanvas.Body>
