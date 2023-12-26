@@ -7,20 +7,6 @@ import CustomTable from '../../components/common/custom_table/CustomTable';
 import CustomPagination from '../../components/common/custom_pagination/CustomPagination';
 
 const Main = () => {
-  const tableColumns = [
-    'nr',
-    'Client',
-    'Telefon',
-    'Adresa',
-    'Suma calculată',
-    'Reducere',
-    'Spre achitare',
-  ];
-
-  const tableRows = [];
-
-  const inputs = [];
-
   return (
     <section className='main'>
       <Container fluid='xl'>
@@ -34,10 +20,22 @@ const Main = () => {
 
         <Row>
           <CustomTable
-            rows={tableRows}
-            cols={tableColumns}
+            cols={[
+              'nr',
+              'Client',
+              'Telefon',
+              'Adresa',
+              'Suma calculată',
+              'Reducere',
+              'Spre achitare',
+            ]}
+            rows={[]}
+            renderRow={[]}
+            name={'Comenzi'}
+            pathToCreate={''}
+            pathToEdit={''}
+            // DeleteComponent={}
             infoIcon={true}
-            form={<input type='text' />}
           />
         </Row>
       </Container>
