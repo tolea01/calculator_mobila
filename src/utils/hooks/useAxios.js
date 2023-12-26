@@ -2,7 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 
 const useAxios = () => {
-  const [response, setResponse] = useState(null);
+  const [dataFromResponse, setDataFromResponse] = useState(null);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -26,18 +26,19 @@ const useAxios = () => {
         default:
           throw new Error('The specified HTTP method is not supported');
       }
-      setResponse(result);
+      setDataFromResponse(result.data);
       setError(null);
       setIsLoading(false);
+      return result;
     } catch (error) {
       setError(error);
-      setResponse(null);
+      setDataFromResponse(null);
       setIsLoading(false);
+      setTimeout(() => setError(null), 3000);
     }
-    // setIsLoading(false);
   };
 
-  return { response, error, isLoading, fetchData };
+  return { dataFromResponse, error, isLoading, fetchData };
 };
 
 export default useAxios;

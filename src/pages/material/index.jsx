@@ -2,27 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import SearchInput from '../../components/common/inputs/search_input/SearchInput';
 import CustomTable from '../../components/common/custom_table/CustomTable';
-import DataHandler from './MaterialForm/DataHandler';
 import useAxios from '../../utils/hooks/useAxios';
 
-const Index = (props) => {
-  const { error, isLoading, response, fetchData } = useAxios();
-  const [refreshData, setRefreshData] = useState(false);
+const Material = () => {
+  const { error, dataFromResponse, fetchData } = useAxios();
   const [searchValue, setSearchValue] = useState('');
+  const tableColumns = ['Nr', 'Material', 'Un.m', 'Preț(1)'];
 
   useEffect(() => {
-    if (!response?.data.data || refreshData) {
-      fetchData('http://localhost:1337/api/materials', 'get');
-      setRefreshData(false);
-    }
-  }, [response?.data, refreshData]);
+    fetchData('http://localhost:1337/api/materials', 'get');
+  }, []);
 
   const filteredRows =
-    response?.data.data.filter((data) =>
+    dataFromResponse?.data.filter((data) =>
       data.attributes.material_name.toLowerCase().includes(searchValue.toLowerCase()),
     ) || [];
-
-  const tableColumns = ['Nr', 'Index', 'Un.m', 'Preț(1)'];
 
   return (
     <section className='materials'>
@@ -43,12 +37,12 @@ const Index = (props) => {
           <CustomTable
             rows={filteredRows}
             cols={tableColumns}
-            modal={true}
-            form={<DataHandler setRefreshData={setRefreshData} />}
             name={'Materiale'}
-            setRefreshData={setRefreshData}
+            pathToCreate={'/materials/create'}
+            pathToEdit={'/materials/edit'}
           />
         </Row>
+
         {error && (
           <div className='text-danger text-center'>Eroare la primirea datelor!!!</div>
         )}
@@ -57,4 +51,4 @@ const Index = (props) => {
   );
 };
 
-export default Index;
+export default Material;

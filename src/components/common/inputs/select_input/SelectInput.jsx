@@ -11,6 +11,7 @@ const SelectInput = ({ control, name, className, options, defaultValue, label })
       defaultValue={defaultValue}
       rules={{
         required: true,
+        validate: (value) => value !== defaultValue,
       }}
       render={({ field: { onChange, onBlur, value, ref } }) => (
         <Form.Group>
@@ -22,6 +23,7 @@ const SelectInput = ({ control, name, className, options, defaultValue, label })
             onBlur={onBlur}
             ref={ref}
           >
+            <option value={defaultValue}>{defaultValue}</option>
             {(options ? options : measureUnitOptions).map((value, index) => (
               <option key={index} value={value}>
                 {value}

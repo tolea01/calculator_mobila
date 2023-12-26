@@ -1,48 +1,37 @@
 import React, { useState } from 'react';
 import { FaEdit, FaInfoCircle, FaTrash } from 'react-icons/fa';
 import { Button, Table } from 'react-bootstrap';
-import ModalWindow from '../modal_window/ModalWindow';
-import { useNavigate, useParams } from 'react-router-dom';
-import CustomPagination from '../custom_pagination/CustomPagination';
-import useAxios from '../../../utils/hooks/useAxios';
+import { useNavigate } from 'react-router-dom';
+import Delete from '../../../pages/material/Delete';
 import CustomPageStyles from './CustomTable.css';
 
-const CustomTable = (props) => {
+const CustomTable = ({ cols, rows, infoIcon, pathToCreate, pathToEdit }) => {
   const [showModal, setShowModal] = useState(false);
+  const [deletedElementId, setDeletedElementId] = useState(null);
   const navigate = useNavigate();
-  const params = useParams();
-  const { fetchData } = useAxios();
 
-  const handleCloseModal = () => {
-    if (Object.keys(params).length > 0) {
-      navigate(-1);
-    }
-    setShowModal(false);
+  const getElementId = (e) => {
+    const trElement = e.target.closest('tr');
+    return trElement.getElementsByTagName('td')[0].textContent;
   };
 
+  const handleCloseModal = () => setShowModal(false);
   const handleShowModal = () => setShowModal(true);
 
   const handleCreateButton = () => {
-    navigate('/materials/create');
+    navigate(pathToCreate);
   };
 
   const handleEditButton = (e) => {
     handleShowModal();
-    const trElement = e.target.closest('tr');
-    const id = trElement.getElementsByTagName('td')[0].textContent;
-    navigate(`/materials/edit/${id}`);
+    const id = getElementId(e);
+    navigate(`${pathToEdit}/${id}`);
   };
 
   const handleRemoveButton = (e) => {
-    const trElement = e.target.closest('tr');
-    const id = trElement.getElementsByTagName('td')[0].textContent;
-    const confirm = window.confirm('Sunteți sigur?');
-    if (confirm === true) {
-      fetchData(`http://localhost:1337/api/materials/${id}`, 'delete');
-      props.setRefreshData(true);
-    } else {
-      return null;
-    }
+    const id = getElementId(e);
+    setDeletedElementId(id);
+    handleShowModal();
   };
 
   return (
@@ -56,14 +45,14 @@ const CustomTable = (props) => {
       <Table responsive='md' className='table table-bordered table-hover'>
         <thead className='text-center table-primary'>
           <tr>
-            {props.cols.map((col, index) => (
+            {cols.map((col, index) => (
               <th key={index}>{col}</th>
             ))}
             <th></th>
           </tr>
         </thead>
         <tbody>
-          {props.rows.map((rowData, rowIndex) => (
+          {rows.map((rowData, rowIndex) => (
             <tr key={rowIndex}>
               <td>{rowData.id}</td>
               <td>{rowData.attributes.material_name}</td>
@@ -77,7 +66,7 @@ const CustomTable = (props) => {
                   onClick={handleRemoveButton}
                 />
                 <FaInfoCircle
-                  className={`order-edit ${props.infoIcon ? '' : 'hidden'}`}
+                  className={`order-edit ${infoIcon ? '' : 'hidden'}`}
                   size={17}
                 />
               </td>
@@ -86,20 +75,7 @@ const CustomTable = (props) => {
         </tbody>
       </Table>
 
-      <div className='d-flex justify-content-end'>
-        <CustomPagination
-          handlePrevPage={props.handlePrevPage}
-          handleNextPage={props.handleNextPage}
-        />
-      </div>
-
-      <ModalWindow
-        show={showModal}
-        handleClose={handleCloseModal}
-        form={props.form}
-        name={props.name}
-        message={props.message}
-      />
+      <Delete id={deletedElementId} show={showModal} handleClose={handleCloseModal} />
     </>
   );
 };

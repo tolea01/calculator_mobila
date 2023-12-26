@@ -10,21 +10,21 @@ const InputTemplate = ({ control }) => {
       <TextInput
         control={control}
         name='material'
-        placeholder='denumirea materialului'
+        placeholder='Denumirea materialului'
         defaultValue=''
-        label='Introuceți denumirea materialului'
+        label='Introduceți denumirea materialului'
       />
       <SelectInput
         control={control}
         name='measure_unit'
-        defaultValue=''
+        defaultValue='Alege unitatea de măsură'
         options={selectInputOptions}
         label='Selectați unitatea de măsură'
       />
       <NumberInput
         control={control}
         name='price'
-        placeholder='prețul materialului'
+        placeholder='Prețul materialului'
         defaultValue=''
         label='Introduceți prețul materialului'
       />
