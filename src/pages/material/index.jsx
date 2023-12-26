@@ -3,20 +3,31 @@ import { Col, Container, Row } from 'react-bootstrap';
 import SearchInput from '../../components/common/inputs/search_input/SearchInput';
 import CustomTable from '../../components/common/custom_table/CustomTable';
 import useAxios from '../../utils/hooks/useAxios';
+import CustomPagination from '../../components/common/custom_pagination/CustomPagination';
 
 const Material = () => {
+  const tableColumns = ['Nr', 'Material', 'Un.m', 'Preț(1)'];
   const { error, dataFromResponse, fetchData } = useAxios();
   const [searchValue, setSearchValue] = useState('');
-  const tableColumns = ['Nr', 'Material', 'Un.m', 'Preț(1)'];
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(5);
 
   useEffect(() => {
     fetchData('http://localhost:1337/api/materials', 'get');
   }, []);
 
   const filteredRows =
-    dataFromResponse?.data.filter((data) =>
+    dataFromResponse?.data?.filter((data) =>
       data.attributes.material_name.toLowerCase().includes(searchValue.toLowerCase()),
     ) || [];
+
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = filteredRows.slice(indexOfFirstItem, indexOfLastItem);
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
 
   return (
     <section className='materials'>
@@ -35,13 +46,21 @@ const Material = () => {
 
         <Row>
           <CustomTable
-            rows={filteredRows}
+            rows={currentItems}
             cols={tableColumns}
             name={'Materiale'}
             pathToCreate={'/materials/create'}
             pathToEdit={'/materials/edit'}
           />
         </Row>
+
+        <CustomPagination
+          data={filteredRows}
+          itemsPerPage={itemsPerPage}
+          currentPage={currentPage}
+          handlePageChange={handlePageChange}
+          className={'d-flex justify-content-end'}
+        />
 
         {error && (
           <div className='text-danger text-center'>Eroare la primirea datelor!!!</div>
