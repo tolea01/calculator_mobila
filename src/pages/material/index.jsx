@@ -4,9 +4,9 @@ import SearchInput from '../../components/common/inputs/search_input/SearchInput
 import CustomTable from '../../components/common/custom_table/CustomTable';
 import useAxios from '../../utils/hooks/useAxios';
 import CustomPagination from '../../components/common/custom_pagination/CustomPagination';
+import Delete from './Delete';
 
 const Material = () => {
-  const tableColumns = ['Nr', 'Material', 'Un.m', 'Preț(1)'];
   const { error, dataFromResponse, fetchData } = useAxios();
   const [searchValue, setSearchValue] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -46,11 +46,18 @@ const Material = () => {
 
         <Row>
           <CustomTable
+            cols={['Nr', 'Material', 'Un.m', 'Preț(1)']}
             rows={currentItems}
-            cols={tableColumns}
+            renderRow={(rowData) => [
+              rowData.id,
+              rowData.attributes.material_name,
+              rowData.attributes.measure_unit,
+              `${rowData.attributes.unit_price} lei`,
+            ]}
             name={'Materiale'}
             pathToCreate={'/materials/create'}
             pathToEdit={'/materials/edit'}
+            DeleteComponent={Delete}
           />
         </Row>
 

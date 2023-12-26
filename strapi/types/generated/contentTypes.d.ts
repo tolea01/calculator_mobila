@@ -689,6 +689,31 @@ export interface ApiCustomerCustomer extends Schema.CollectionType {
   };
 }
 
+export interface ApiDetailDetail extends Schema.CollectionType {
+  collectionName: 'details';
+  info: {
+    singularName: 'detail';
+    pluralName: 'details';
+    displayName: 'Detail';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    detail_name: Attribute.String;
+    measure_unit: Attribute.String;
+    unit_price: Attribute.Decimal;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<'api::detail.detail', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<'api::detail.detail', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+  };
+}
+
 export interface ApiMaterialMaterial extends Schema.CollectionType {
   collectionName: 'materials';
   info: {
@@ -827,6 +852,7 @@ declare module '@strapi/types' {
       'plugin::i18n.locale': PluginI18NLocale;
       'api::cost.cost': ApiCostCost;
       'api::customer.customer': ApiCustomerCustomer;
+      'api::detail.detail': ApiDetailDetail;
       'api::material.material': ApiMaterialMaterial;
       'api::order.order': ApiOrderOrder;
       'api::orderr.orderr': ApiOrderrOrderr;

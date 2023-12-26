@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "details",
+  "info": {
+    "singularName": "detail",
+    "pluralName": "details",
+    "displayName": "Detail",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "detail_name": {
+      "type": "string"
+    },
+    "measure_unit": {
+      "type": "string"
+    },
+    "unit_price": {
+      "type": "decimal"
+    }
+  }
+}

@@ -13,8 +13,15 @@ const Menu = () => {
 
   useEffect(() => {
     const path = location.pathname;
+
     if (path.startsWith('/materials')) {
       setSelectedItem(3);
+    } else if (path.startsWith('/details')) {
+      setSelectedItem(4);
+    } else if (path.startsWith('/services')) {
+      setSelectedItem(5);
+    } else if (path.startsWith('/costs')) {
+      setSelectedItem(6);
     } else {
       switch (path) {
         case '/':
@@ -22,15 +29,6 @@ const Menu = () => {
           break;
         case '/create-order':
           setSelectedItem(2);
-          break;
-        case '/details':
-          setSelectedItem(4);
-          break;
-        case '/services':
-          setSelectedItem(5);
-          break;
-        case '/costs':
-          setSelectedItem(6);
           break;
         default:
           setSelectedItem(1);

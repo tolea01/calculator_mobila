@@ -2,18 +2,20 @@ import React, { useState } from 'react';
 import { FaEdit, FaInfoCircle, FaTrash } from 'react-icons/fa';
 import { Button, Table } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import Delete from '../../../pages/material/Delete';
 import CustomPageStyles from './CustomTable.css';
 
-const CustomTable = ({ cols, rows, infoIcon, pathToCreate, pathToEdit }) => {
+const CustomTable = ({
+  cols,
+  rows,
+  renderRow,
+  infoIcon,
+  pathToCreate,
+  pathToEdit,
+  DeleteComponent,
+}) => {
   const [showModal, setShowModal] = useState(false);
   const [deletedElementId, setDeletedElementId] = useState(null);
   const navigate = useNavigate();
-
-  const getElementId = (e) => {
-    const trElement = e.target.closest('tr');
-    return trElement.getElementsByTagName('td')[0].textContent;
-  };
 
   const handleCloseModal = () => setShowModal(false);
   const handleShowModal = () => setShowModal(true);
@@ -22,14 +24,12 @@ const CustomTable = ({ cols, rows, infoIcon, pathToCreate, pathToEdit }) => {
     navigate(pathToCreate);
   };
 
-  const handleEditButton = (e) => {
+  const handleEditButton = (e, id) => {
     handleShowModal();
-    const id = getElementId(e);
     navigate(`${pathToEdit}/${id}`);
   };
 
-  const handleRemoveButton = (e) => {
-    const id = getElementId(e);
+  const handleRemoveButton = (id) => {
     setDeletedElementId(id);
     handleShowModal();
   };
@@ -54,16 +54,19 @@ const CustomTable = ({ cols, rows, infoIcon, pathToCreate, pathToEdit }) => {
         <tbody>
           {rows.map((rowData, rowIndex) => (
             <tr key={rowIndex}>
-              <td>{rowData.id}</td>
-              <td>{rowData.attributes.material_name}</td>
-              <td>{rowData.attributes.measure_unit}</td>
-              <td>{rowData.attributes.unit_price} lei</td>
+              {renderRow(rowData).map((cellData, cellIndex) => (
+                <td key={cellIndex}>{cellData}</td>
+              ))}
               <td className='text-center'>
-                <FaEdit className='order-edit' size={18} onClick={handleEditButton} />
+                <FaEdit
+                  className='order-edit'
+                  size={18}
+                  onClick={(e) => handleEditButton(e, rowData.id)}
+                />
                 <FaTrash
                   className='order-delete mx-3'
                   size={15}
-                  onClick={handleRemoveButton}
+                  onClick={() => handleRemoveButton(rowData.id)}
                 />
                 <FaInfoCircle
                   className={`order-edit ${infoIcon ? '' : 'hidden'}`}
@@ -75,7 +78,11 @@ const CustomTable = ({ cols, rows, infoIcon, pathToCreate, pathToEdit }) => {
         </tbody>
       </Table>
 
-      <Delete id={deletedElementId} show={showModal} handleClose={handleCloseModal} />
+      <DeleteComponent
+        id={deletedElementId}
+        show={showModal}
+        handleClose={handleCloseModal}
+      />
     </>
   );
 };

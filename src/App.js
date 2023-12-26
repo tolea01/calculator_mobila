@@ -2,12 +2,14 @@ import Menu from './components/modules/menu/Menu';
 import { Route, Routes } from 'react-router-dom';
 import Main from './pages/main/Main';
 import CreateOrder from './pages/create_order/CreateOrder';
-import Detail from './pages/detail/Detail';
+import Detail from './pages/detail';
 import Service from './pages/service/Service';
 import Costs from './pages/cost/Costs';
 import Material from './pages/material';
 import CreateMaterial from './pages/material/Create';
 import UpdateMaterial from './pages/material/Update';
+import CreateDetail from './pages/detail/Create';
+import UpdateDetail from './pages/detail/Update';
 
 function App() {
   return (
@@ -19,8 +21,9 @@ function App() {
         <Route path='/materials' element={<Material />} />
         <Route path='/materials/create' element={<CreateMaterial />} />
         <Route path='/materials/edit/:id' element={<UpdateMaterial />} />
-        <Route path='/materials' element={<Material />} />
         <Route path='/details' element={<Detail />} />
+        <Route path='/details/create' element={<CreateDetail />} />
+        <Route path='/details/edit/:id' element={<UpdateDetail />} />
         <Route path='/services' element={<Service />} />
         <Route path='/costs' element={<Costs />} />
       </Routes>
