@@ -4,7 +4,7 @@ import Main from './pages/main/Main';
 import CreateOrder from './pages/create_order/CreateOrder';
 import Detail from './pages/detail';
 import Service from './pages/service';
-import Costs from './pages/cost/Costs';
+import Cost from './pages/cost';
 import Material from './pages/material';
 import CreateMaterial from './pages/material/Create';
 import UpdateMaterial from './pages/material/Update';
@@ -12,6 +12,8 @@ import CreateDetail from './pages/detail/Create';
 import UpdateDetail from './pages/detail/Update';
 import CreateService from './pages/service/Create';
 import UpdateService from './pages/service/Update';
+import CreateCost from './pages/cost/Create';
+import UpdateCost from './pages/cost/Update';
 
 function App() {
   return (
@@ -29,7 +31,9 @@ function App() {
         <Route path='/services' element={<Service />} />
         <Route path='/services/create' element={<CreateService />} />
         <Route path='/services/edit/:id' element={<UpdateService />} />
-        <Route path='/costs' element={<Costs />} />
+        <Route path='/costs' element={<Cost />} />
+        <Route path='/costs/create' element={<CreateCost />} />
+        <Route path='/costs/edit/:id' element={<UpdateCost />} />
       </Routes>
     </main>
   );

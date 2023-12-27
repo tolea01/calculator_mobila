@@ -628,12 +628,13 @@ export interface ApiCostCost extends Schema.CollectionType {
     singularName: 'cost';
     pluralName: 'costs';
     displayName: 'Cost';
+    description: '';
   };
   options: {
     draftAndPublish: true;
   };
   attributes: {
-    name: Attribute.String &
+    cost_name: Attribute.String &
       Attribute.Required &
       Attribute.Unique &
       Attribute.SetMinMaxLength<{

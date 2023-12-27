@@ -1,0 +1,51 @@
+import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import InputTemplate from './input_template/InputTemplate';
+import useAxios from '../../utils/hooks/useAxios';
+import FormTemplate from '../templates/FormTemplate/FormTemplate';
+
+const Create = () => {
+  const form = useForm();
+  const { error, isLoading, fetchData } = useAxios();
+  const [successFetch, setSuccessFetch] = useState(false);
+  const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+
+  const onSubmit = async (data) => {
+    const result = await fetchData(`${SERVER_URL}/costs`, 'post', {
+      data: {
+        cost_name: data.cost,
+        measure_unit: data.measure_unit,
+        unit_price: data.price,
+      },
+    });
+
+    if (!error && result?.status === 200) {
+      setSuccessFetch(true);
+      form.reset();
+      setTimeout(() => setSuccessFetch(false), 3500);
+    } else {
+      console.error(error);
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      form.handleSubmit(onSubmit);
+    }
+  };
+
+  return (
+    <FormTemplate
+      name={'Crează'}
+      useForm={form}
+      onSubmit={onSubmit}
+      error={error}
+      handleKeyPress={handleKeyPress}
+      inputTemplate={<InputTemplate control={form.control} />}
+      isLoading={isLoading}
+      successFetch={successFetch}
+    />
+  );
+};
+
+export default Create;
