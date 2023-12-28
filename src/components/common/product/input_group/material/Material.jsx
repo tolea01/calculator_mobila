@@ -1,99 +1,115 @@
 import React from 'react';
-import { Col, Row, Form } from 'react-bootstrap';
+import { Button, Col, Row } from 'react-bootstrap';
 import SelectInput from '../../../inputs/select_input/SelectInput';
 import NumberInput from '../../../inputs/number_input/NumberInput';
 import MaterialsInputStyles from './Material.css';
-import { useFieldArray, useForm } from 'react-hook-form';
-import AddButton from '../../../buttons/add_button/AddButton';
-import RemoveButton from '../../../buttons/remove_button/RemoveButton';
+import { useFieldArray } from 'react-hook-form';
+import { FaMinus, FaPlus } from 'react-icons/fa';
 
-const Material = (props) => {
-  const measureUnitSelect = ['m3', 'm2', 'bucată', 'litri'];
-  const { register, handleSubmit, control } = useForm();
+const Material = ({ control }) => {
   const { fields, append, remove } = useFieldArray({
     control: control,
     name: 'materials',
   });
 
-  const handleOnSubmit = (data) => {
-    console.log(data);
-  };
-
   return (
-    <Form onSubmit={handleSubmit(handleOnSubmit)}>
-      <Row className='mb-3 g-2  border border-primary p-3 mt-4'>
-        <div className='d-flex align-items-center mb-3 text-muted fs-4'>
-          Materiale
-          <AddButton className='ms-2' size='sm' onClick={() => append({})} />
-          <RemoveButton className='ms-2' size='sm' onClick={() => remove(0)} />
-        </div>
+    <Row className='mb-3 g-2  border border-primary p-3 mt-4'>
+      <div className='d-flex align-items-center mb-3 text-muted fs-4'>
+        Materiale
+        <Button className='ms-2' variant='primary' onClick={() => append({})} size='sm'>
+          <FaPlus />
+        </Button>
+        <Button className='ms-2' variant='danger' onClick={() => remove(0)} size='sm'>
+          <FaMinus />
+        </Button>
+      </div>
 
-        {fields.map((field, index) => (
-          <Row key={field.id} className='g-2'>
-            <Col xs={6} md={4} lg={2}>
-              <SelectInput
-                options={measureUnitSelect}
-                defaultValue={'Material'}
-                registerConfig={register(`materials[${index}].material`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <SelectInput
-                options={measureUnitSelect}
-                defaultValue={'Detaliu'}
-                registerConfig={register(`materials[${index}].detail`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <SelectInput
-                options={measureUnitSelect}
-                defaultValue={'Un.m'}
-                registerConfig={register(`materials[${index}].measure_unit`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <NumberInput
-                placeholder={'L'}
-                registerConfig={register(`materials[${index}].L`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <NumberInput
-                placeholder={'H'}
-                registerConfig={register(`materials[${index}].H`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <NumberInput
-                placeholder={'Unități'}
-                registerConfig={register(`materials[${index}].units`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <NumberInput
-                placeholder={'Cantitate(1)'}
-                registerConfig={register(`materials[${index}].quantity_1`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <NumberInput
-                placeholder={'Cantitate(total)'}
-                registerConfig={register(`materials[${index}].quantity_total`)}
-              />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <NumberInput readOnly={true} placeholder={'Preț'} />
-            </Col>
-            <Col xs={6} md={4} lg={2}>
-              <NumberInput readOnly={true} placeholder={'Suma'} />
-            </Col>
-          </Row>
-        ))}
-
-        <h4 className='mt-4 text-end'>Total: 0</h4>
-        {/* <button type='submit'>click me</button> */}
-      </Row>
-    </Form>
+      {fields.map((field, index) => (
+        <Row key={field.id} className='g-3'>
+          <Col xs={6} md={4} lg={2}>
+            <SelectInput
+              control={control}
+              defaultValue={'Material'}
+              name={`materials[${index}].material`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <SelectInput
+              control={control}
+              defaultValue={'Detaliu'}
+              name={`materials[${index}].detail`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <SelectInput
+              control={control}
+              defaultValue={'Un.m'}
+              name={`materials[${index}].measure_unit`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={control}
+              placeholder={'L'}
+              defaultValue={''}
+              name={`materials[${index}].L`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={control}
+              placeholder={'H'}
+              defaultValue={''}
+              name={`materials[${index}].H`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={control}
+              placeholder={'Unități'}
+              defaultValue={''}
+              name={`materials[${index}].units`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={control}
+              placeholder={'Cantitate(1)'}
+              defaultValue={''}
+              name={`materials[${index}].quantity_1`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={control}
+              placeholder={'Cantitate(total)'}
+              defaultValue={0}
+              name={`materials[${index}].total_quantity`}
+              readOnly={true}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={control}
+              readOnly={true}
+              placeholder={'Preț'}
+              defaultValue={0}
+              name={`materials[${index}].price`}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={control}
+              readOnly={true}
+              placeholder={'Suma'}
+              defaultValue={0}
+              name={`materials[${index}].sum`}
+            />
+          </Col>
+        </Row>
+      ))}
+      <h4 className='mt-4 text-end'>Total: 0</h4>
+    </Row>
   );
 };
 

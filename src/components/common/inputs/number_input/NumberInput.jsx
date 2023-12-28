@@ -11,6 +11,7 @@ const NumberInput = ({
   readOnly,
   defaultValue,
   label,
+  disabled,
 }) => {
   return (
     <Controller
@@ -19,7 +20,7 @@ const NumberInput = ({
       defaultValue={defaultValue}
       rules={{
         required: true,
-        min: { value: 1 },
+        min: { value: 0 },
       }}
       render={({ field: { onChange, onBlur, value, ref } }) => (
         <Form.Group>
@@ -35,6 +36,7 @@ const NumberInput = ({
             readOnly={readOnly}
             autoComplete='off'
             ref={ref}
+            disabled={disabled}
           />
         </Form.Group>
       )}
