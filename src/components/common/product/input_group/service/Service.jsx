@@ -1,16 +1,29 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import ServicesInputStyles from './Service.css';
 import { Button, Col, Row } from 'react-bootstrap';
 import { useFieldArray } from 'react-hook-form';
 import SelectInput from '../../../inputs/select_input/SelectInput';
 import NumberInput from '../../../inputs/number_input/NumberInput';
 import { FaMinus, FaPlus } from 'react-icons/fa';
+import useAxios from '../../../../../utils/hooks/useAxios';
 
 const Service = ({ control }) => {
+  const { fetchData, error, dataFromResponse } = useAxios();
+  const SERVER_URL = process.env.REACT_APP_SERVER_URL;
   const { fields, append, remove } = useFieldArray({
     control: control,
     name: 'services',
   });
+
+  // useEffect(() => {
+  //   fetchData(`${SERVER_URL}/materials`);
+  // }, []);
+  //
+  // console.log(dataFromResponse?.data);
+  //
+  // if (error) {
+  //   return <div className='text-danger'>Eroare la primirea datelor!</div>;
+  // }
 
   return (
     <Row className='mb-3 g-2  border border-primary p-3 mt-4'>

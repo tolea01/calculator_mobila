@@ -1,16 +1,46 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
 import SelectInput from '../../../inputs/select_input/SelectInput';
 import NumberInput from '../../../inputs/number_input/NumberInput';
 import MaterialsInputStyles from './Material.css';
-import { useFieldArray } from 'react-hook-form';
+import { useFieldArray, useFormContext } from 'react-hook-form';
 import { FaMinus, FaPlus } from 'react-icons/fa';
+import useAxios from '../../../../../utils/hooks/useAxios';
 
 const Material = ({ control }) => {
+  const { fetchData, error } = useAxios();
+  const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+  const [materials, setMaterials] = useState([]);
+  const [details, setDetails] = useState([]);
+  const materialSelectOptions = materials.map((item) => item.attributes.material_name);
+  const detailSelectOption = details.map((item) => item.attributes.detail_name);
+  const [selectedMaterialPrice, setSelectedMaterialPrice] = useState(0);
   const { fields, append, remove } = useFieldArray({
     control: control,
     name: 'materials',
   });
+
+  useEffect(() => {
+    fetchData(`${SERVER_URL}/materials`).then((response) =>
+      setMaterials(response.data.data),
+    );
+
+    fetchData(`${SERVER_URL}/details`).then((response) => setDetails(response.data.data));
+  }, []);
+
+  const handleSelectMaterial = (selectedMaterial) => {
+    const selectedMaterialData = materials.find(
+      (item) => item.attributes.material_name === selectedMaterial,
+    );
+    const price = selectedMaterialData?.attributes.unit_price || 0;
+    setSelectedMaterialPrice(price);
+  };
+
+  console.log(control._formValues.materials);
+
+  if (error) {
+    return <div className='text-danger'>Eroare la primirea datelor!</div>;
+  }
 
   return (
     <Row className='mb-3 g-2  border border-primary p-3 mt-4'>
@@ -30,6 +60,7 @@ const Material = ({ control }) => {
             <SelectInput
               control={control}
               defaultValue={'Material'}
+              options={materialSelectOptions}
               name={`materials[${index}].material`}
             />
           </Col>
@@ -37,6 +68,7 @@ const Material = ({ control }) => {
             <SelectInput
               control={control}
               defaultValue={'Detaliu'}
+              options={detailSelectOption}
               name={`materials[${index}].detail`}
             />
           </Col>

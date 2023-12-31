@@ -19,7 +19,7 @@ const SelectInput = ({ control, name, className, options, defaultValue, label })
           <Form.Select
             className={className}
             value={value}
-            onChange={(e) => onChange(e.target.value)}
+            onChange={onChange}
             onBlur={onBlur}
             ref={ref}
           >
