@@ -1,33 +1,20 @@
-import React, { useState } from 'react';
-import { Button, Col, Container, Form, Row } from 'react-bootstrap';
+import React, { useEffect, useState } from 'react';
+import { Button, Col, Container, Form, Row, Alert } from 'react-bootstrap';
 import { FaDownload, FaPlus, FaSave, FaTrash } from 'react-icons/fa';
 import TextInput from '../../components/common/inputs/text_input/TextInput';
 import Product from '../../components/common/product/Product';
 import { useForm } from 'react-hook-form';
 
 const CreateOrder = () => {
-  const [searchProduct, setSearchProduct] = useState('');
-  const [products, setProducts] = useState([]);
   const form = useForm();
+  const errors = form.formState.errors;
+  const [products, setProducts] = useState([]);
 
-  const handleSearchProductChange = (event) => {
-    setSearchProduct(event.target.value);
-  };
-
-  const handleAddProduct = () => {
-    const productName = form.control._fields.product_name._f.value;
-    if (productName.trim() !== '') {
-      console.log('Produs adăugat:', productName);
+  const handleAddProduct = async () => {
+    const isValid = await form.trigger('product_name');
+    if (isValid) {
+      const productName = form.getValues('product_name');
       setProducts([...products, productName]);
-      setSearchProduct('');
-    } else {
-      console.log('Numele produsului este gol.');
-    }
-  };
-
-  const handleKeyPress = (event) => {
-    if (event.key === 'Enter') {
-      handleAddProduct();
     }
   };
 
@@ -73,8 +60,6 @@ const CreateOrder = () => {
               <TextInput
                 control={form.control}
                 placeholder={'Denumire produs'}
-                onChange={handleSearchProductChange}
-                onKeyPress={handleKeyPress}
                 name={'product_name'}
                 defaultValue={''}
               />
@@ -91,8 +76,14 @@ const CreateOrder = () => {
             </Col>
           </Row>
 
+          {Object.keys(errors).length !== 0 && (
+            <Alert className='text-danger' variant={'danger'}>
+              Verificați corectitudinea datelor introduse!
+            </Alert>
+          )}
+
           {products.map((product, index) => (
-            <Product key={index} name={product} control={form.control} />
+            <Product key={index} name={product} control={form.control} form={form} />
           ))}
 
           {products.length !== 0 && (

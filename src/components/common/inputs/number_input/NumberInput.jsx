@@ -12,6 +12,7 @@ const NumberInput = ({
   defaultValue,
   label,
   disabled,
+  onInputChange,
 }) => {
   return (
     <Controller
@@ -21,22 +22,29 @@ const NumberInput = ({
       rules={{
         required: true,
         min: { value: 0 },
+        pattern: {
+          value: /^\d+(\.\d{1,2})?$/,
+        },
       }}
-      render={({ field: { onChange, onBlur, value, ref } }) => (
+      render={({ field }) => (
         <Form.Group>
           {label && <Form.Label>{label}</Form.Label>}
           <Form.Control
             type='number'
             className={className}
             placeholder={placeholder}
-            onBlur={onBlur}
-            onChange={onChange}
-            value={value}
             onKeyPress={onKeyPress}
             readOnly={readOnly}
             autoComplete='off'
-            ref={ref}
             disabled={disabled}
+            min={0}
+            {...field}
+            onChange={(e) => {
+              field.onChange(e);
+              if (onInputChange) {
+                onInputChange(e);
+              }
+            }}
           />
         </Form.Group>
       )}

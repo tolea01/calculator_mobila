@@ -17,7 +17,11 @@ const FormTemplate = ({
       <Container fluid='xl'>
         <h2 className='text-center mb-3'>{name}</h2>
 
-        <Form onSubmit={useForm.handleSubmit(onSubmit)} onKeyPress={handleKeyPress}>
+        <Form
+          onSubmit={useForm.handleSubmit(onSubmit)}
+          onKeyPress={handleKeyPress}
+          noValidate={true}
+        >
           <Row className='g-3'>
             {inputTemplate}
 

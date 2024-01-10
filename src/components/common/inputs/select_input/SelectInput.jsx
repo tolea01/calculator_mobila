@@ -2,8 +2,18 @@ import React from 'react';
 import { Form } from 'react-bootstrap';
 import { Controller } from 'react-hook-form';
 
-const SelectInput = ({ control, name, className, options, defaultValue, label }) => {
+const SelectInput = ({
+  control,
+  name,
+  className,
+  options,
+  defaultValue,
+  label,
+  onSelectChange,
+  disabled,
+}) => {
   const measureUnitOptions = ['m2', 'm3', 'l', 'bucată'];
+
   return (
     <Controller
       control={control}
@@ -13,15 +23,19 @@ const SelectInput = ({ control, name, className, options, defaultValue, label })
         required: true,
         validate: (value) => value !== defaultValue,
       }}
-      render={({ field: { onChange, onBlur, value, ref } }) => (
+      render={({ field }) => (
         <Form.Group>
           {label && <Form.Label>{label}</Form.Label>}
           <Form.Select
             className={className}
-            value={value}
-            onChange={onChange}
-            onBlur={onBlur}
-            ref={ref}
+            {...field}
+            disabled={disabled}
+            onChange={(e) => {
+              field.onChange(e);
+              if (onSelectChange) {
+                onSelectChange(e);
+              }
+            }}
           >
             <option value={defaultValue}>{defaultValue}</option>
             {(options ? options : measureUnitOptions).map((value, index) => (
