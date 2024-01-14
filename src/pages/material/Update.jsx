@@ -20,31 +20,27 @@ const Update = () => {
 
   useEffect(() => {
     if (data) {
-      const fieldsToSet = {
+      form.reset({
         material: data.attributes.material_name || '',
         measure_unit: data.attributes.measure_unit || '',
         price: data.attributes.unit_price || '',
-      };
-
-      Object.keys(fieldsToSet).forEach((key) => {
-        form.setValue(key, fieldsToSet[key]);
       });
     }
   }, [data, form]);
 
   const onSubmit = async (data) => {
-    const result = await fetchData(`${SERVER_URL}/materials/${id}`, 'put', {
-      data: {
-        material_name: data.material,
-        measure_unit: data.measure_unit,
-        unit_price: data.price,
-      },
-    });
+    try {
+      await fetchData(`${SERVER_URL}/materials/${id}`, 'put', {
+        data: {
+          material_name: data.material,
+          measure_unit: data.measure_unit,
+          unit_price: data.price,
+        },
+      });
 
-    if (!error && result?.status === 200) {
       setSuccessFetch(true);
       setTimeout(() => navigate(-1), 1000);
-    } else {
+    } catch (e) {
       console.error(error);
     }
   };

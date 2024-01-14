@@ -4,6 +4,8 @@ import { FaDownload, FaPlus, FaSave, FaTrash } from 'react-icons/fa';
 import TextInput from '../../components/common/inputs/text_input/TextInput';
 import Product from '../../components/common/product/Product';
 import { useForm } from 'react-hook-form';
+import { PDFDownloadLink } from '@react-pdf/renderer';
+import PdfFile from '../../components/modules/pdf/PDFFile';
 
 const CreateOrder = () => {
   const form = useForm();
@@ -88,16 +90,18 @@ const CreateOrder = () => {
 
           {products.length !== 0 && (
             <div className='mt-3 mb-3 d-flex justify-content-end'>
-              <Button variant='danger' onClick={() => window.location.reload()}>
-                <FaTrash />
-              </Button>
-
-              <Button type='submit' className='mx-3' variant='success' onClick={onSubmit}>
+              <Button type='submit' variant='success' onClick={onSubmit}>
                 <FaSave />
               </Button>
 
-              <Button variant='primary'>
-                <FaDownload />
+              <PDFDownloadLink document={<PdfFile />} fileName='CEC'>
+                <Button className='mx-3' variant='primary'>
+                  <FaDownload />
+                </Button>
+              </PDFDownloadLink>
+
+              <Button variant='danger' onClick={() => window.location.reload()}>
+                <FaTrash />
               </Button>
             </div>
           )}

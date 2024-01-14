@@ -36,9 +36,9 @@ const NumberInput = ({
             onKeyPress={onKeyPress}
             readOnly={readOnly}
             autoComplete='off'
-            disabled={disabled}
             min={0}
             {...field}
+            disabled={disabled}
             onChange={(e) => {
               field.onChange(e);
               if (onInputChange) {

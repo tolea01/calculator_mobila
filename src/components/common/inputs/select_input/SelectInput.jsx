@@ -12,7 +12,7 @@ const SelectInput = ({
   onSelectChange,
   disabled,
 }) => {
-  const measureUnitOptions = ['m2', 'm3', 'l', 'bucată'];
+  const measureUnitOptions = ['m2', 'm3', 'l', 'bucată', 'm/l'];
 
   return (
     <Controller

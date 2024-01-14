@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
 import SelectInput from '../../../inputs/select_input/SelectInput';
 import NumberInput from '../../../inputs/number_input/NumberInput';
-import MaterialsInputStyles from './Material.css';
+import './Material.css';
 import { useFieldArray } from 'react-hook-form';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import useAxios from '../../../../../utils/hooks/useAxios';
@@ -11,66 +11,105 @@ const Material = ({ form }) => {
   const { fetchData, error } = useAxios();
   const SERVER_URL = process.env.REACT_APP_SERVER_URL;
   const [materialList, setMaterialList] = useState([]);
-  const [detailList, setDetailList] = useState([]);
+  const [disabledFields, setDisabledFields] = useState([]);
   const materialSelectOptions = materialList.map((item) => item.attributes.material_name);
-  const detailSelectOption = detailList.map((item) => item.attributes.detail_name);
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: 'materials',
   });
 
   useEffect(() => {
-    fetchData(`${SERVER_URL}/materials`).then((response) =>
-      setMaterialList(response.data.data),
-    );
-
-    fetchData(`${SERVER_URL}/details`).then((response) =>
-      setDetailList(response.data.data),
-    );
+    fetchData(`${SERVER_URL}/materials`)
+      .then((response) => {
+        if (response && response.data && response.data.data) {
+          setMaterialList(response.data.data);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   }, []);
 
   const calculateTotalMaterialPrice = () => {
-    let total = 0;
-    fields.forEach((field, index) => {
+    let total = fields.reduce((acc, field, index) => {
       const sumValue = parseFloat(form.getValues(`materials[${index}].sum`)) || 0;
-      total += sumValue;
-    });
-    form.setValue('materialTotalPrice', total);
+      return acc + sumValue;
+    }, 0);
+    form.setValue('materialTotalPrice', total.toFixed(2));
   };
 
   const calculateSum = (index) => {
     const materialValue = form.getValues(`materials[${index}].material`);
-    const detailValue = form.getValues(`materials[${index}].detail`);
-
     const selectedMaterial = materialList.find(
       (item) => item.attributes.material_name === materialValue,
     );
 
-    const selectedDetail = detailList.find(
-      (item) => item.attributes.detail_name === detailValue,
-    );
+    if (!selectedMaterial) return;
 
-    if (selectedMaterial && selectedDetail) {
-      const totalPrice =
-        selectedMaterial.attributes.unit_price + selectedDetail.attributes.unit_price;
-      const measureUnit = selectedMaterial.attributes.measure_unit;
-      form.setValue(`materials[${index}].price`, totalPrice);
-      form.setValue(`materials[${index}].measure_unit`, measureUnit);
+    const { unit_price: materialPrice, measure_unit: measureUnit } =
+      selectedMaterial.attributes;
 
-      const L = parseFloat(form.getValues(`materials[${index}].L`)) || 0;
-      const H = parseFloat(form.getValues(`materials[${index}].H`)) || 0;
-      const units = parseFloat(form.getValues(`materials[${index}].units`)) || 0;
-      const quantity1 = parseFloat(form.getValues(`materials[${index}].quantity_1`)) || 0;
+    form.setValue(`materials[${index}].price`, materialPrice);
+    form.setValue(`materials[${index}].measure_unit`, measureUnit);
 
-      const sum = totalPrice * (L + H) * units * quantity1;
-      form.setValue(`materials[${index}].sum`, sum);
+    const materialFieldValues = form.getValues(`materials[${index}]`) || {};
+
+    const getValue = (fieldName, defaultValue = undefined) => {
+      return parseFloat(materialFieldValues[fieldName]) || defaultValue;
+    };
+
+    const L = getValue('L');
+    const H = getValue('H');
+    const l = getValue('l');
+    const units = getValue('units', 0);
+    const quantity1 = getValue('quantity_1', 0);
+
+    let quantityTotal = 0;
+    let sum = 0;
+    let isDisabled = false;
+
+    switch (measureUnit) {
+      case 'm2':
+        if (typeof L === 'undefined' || typeof H === 'undefined') {
+          quantityTotal = quantity1 * units;
+        } else {
+          quantityTotal = L * H * units;
+          form.setValue(`materials[${index}].quantity_1`, L * H);
+        }
+        sum = materialPrice * quantityTotal;
+        break;
+      case 'm3':
+        if (
+          typeof L === 'undefined' ||
+          typeof H === 'undefined' ||
+          typeof l === 'undefined'
+        ) {
+          quantityTotal = quantity1 * units;
+        } else {
+          quantityTotal = L * H * l * units;
+          form.setValue(`materials[${index}].quantity_1`, (L * H * l).toFixed(1));
+        }
+        sum = materialPrice * quantityTotal;
+        break;
+      case 'l':
+      case 'bucată':
+      case 'm/l':
+        isDisabled = true;
+        sum = materialPrice * quantity1;
+        break;
+      default:
+        isDisabled = false;
+        break;
     }
 
-    calculateTotalMaterialPrice();
-  };
+    form.setValue(`materials[${index}].total_quantity`, quantityTotal.toFixed(2));
+    form.setValue(`materials[${index}].sum`, sum.toFixed(2));
 
-  const handleRemoveField = () => {
-    remove(0);
+    setDisabledFields((prevDisabledFields) => ({
+      ...prevDisabledFields,
+      [index]: isDisabled,
+    }));
+
     calculateTotalMaterialPrice();
   };
 
@@ -81,23 +120,36 @@ const Material = ({ form }) => {
         <Button className='ms-2' variant='primary' onClick={() => append({})} size='sm'>
           <FaPlus />
         </Button>
-        <Button className='ms-2' variant='danger' onClick={handleRemoveField} size='sm'>
-          <FaMinus />
-        </Button>
       </div>
 
+      {error && (
+        <div className='text-danger text-center'>Eroare la primirea materialelor!!!</div>
+      )}
+
       {fields.map((field, index) => (
-        <Row key={field.id} className='g-3'>
-          <Col xs={6} md={4} lg={2}>
-            <SelectInput
-              control={form.control}
-              defaultValue={'Detaliu'}
-              options={detailSelectOption}
-              name={`materials[${index}].detail`}
-              onSelectChange={() => calculateSum(index)}
-              label={'Detaliu'}
-            />
-          </Col>
+        <Row key={field.id} className='g-2'>
+          <hr />
+          <div className='d-flex align-items-center text-muted fs-4'>
+            <Button
+              className='ms-2'
+              variant='primary'
+              onClick={() => append({})}
+              size='sm'
+            >
+              <FaPlus />
+            </Button>
+            <Button
+              className='ms-2'
+              variant='danger'
+              onClick={() => {
+                remove(index);
+                calculateTotalMaterialPrice();
+              }}
+              size='sm'
+            >
+              <FaMinus />
+            </Button>
+          </div>
           <Col xs={6} md={4} lg={2}>
             <SelectInput
               control={form.control}
@@ -125,16 +177,7 @@ const Material = ({ form }) => {
               name={`materials[${index}].L`}
               onInputChange={() => calculateSum(index)}
               label={'Lungimea'}
-            />
-          </Col>
-          <Col xs={6} md={4} lg={2}>
-            <NumberInput
-              control={form.control}
-              placeholder={'l'}
-              defaultValue={0}
-              name={`materials[${index}].l`}
-              onInputChange={() => calculateSum(index)}
-              label={'Lățimea'}
+              disabled={disabledFields[index]}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -145,6 +188,17 @@ const Material = ({ form }) => {
               name={`materials[${index}].H`}
               onInputChange={() => calculateSum(index)}
               label={'Înălțimea'}
+              disabled={disabledFields[index]}
+            />
+          </Col>
+          <Col xs={6} md={4} lg={2}>
+            <NumberInput
+              control={form.control}
+              placeholder={'l'}
+              name={`materials[${index}].l`}
+              onInputChange={() => calculateSum(index)}
+              label={'Lățimea(grosimea)'}
+              disabled={disabledFields[index]}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -155,12 +209,13 @@ const Material = ({ form }) => {
               name={`materials[${index}].units`}
               onInputChange={() => calculateSum(index)}
               label={'Unități'}
+              disabled={disabledFields[index]}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
-              placeholder={'Cantitate(1)'}
+              placeholder={'Cantitatea'}
               defaultValue={''}
               name={`materials[${index}].quantity_1`}
               onInputChange={() => calculateSum(index)}
@@ -173,14 +228,14 @@ const Material = ({ form }) => {
               placeholder={'Cantitate(total)'}
               defaultValue={0}
               name={`materials[${index}].total_quantity`}
-              readOnly={true}
+              disabled={true}
               label={'Cantitate(total)'}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
-              readOnly={true}
+              disabled={true}
               placeholder={'Preț'}
               defaultValue={0}
               name={`materials[${index}].price`}
@@ -190,21 +245,21 @@ const Material = ({ form }) => {
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
-              readOnly={true}
+              disabled={true}
               placeholder={'Suma'}
               defaultValue={0}
               name={`materials[${index}].sum`}
               label={'Suma'}
             />
           </Col>
-          <hr />
+          <hr className='mt-4' />
         </Row>
       ))}
       <Row className='d-flex justify-content-end mt-2'>
         <Col xs={6} md={2}>
           <NumberInput
             control={form.control}
-            readOnly={true}
+            disabled={true}
             name={'materialTotalPrice'}
             label={'Total(lei)'}
             defaultValue={0}
