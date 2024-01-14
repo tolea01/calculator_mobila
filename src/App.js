@@ -1,4 +1,4 @@
-import Menu from './components/modules/menu/Menu';
+import Menu from './components/common/menu/Menu';
 import { Route, Routes } from 'react-router-dom';
 import Main from './pages/main/Main';
 import CreateOrder from './pages/create_order/CreateOrder';

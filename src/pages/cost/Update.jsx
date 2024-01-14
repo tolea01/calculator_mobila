@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import FormTemplate from '../templates/FormTemplate/FormTemplate';
+import FormTemplate from '../../components/templates/FormTemplate/FormTemplate';
 import { useForm } from 'react-hook-form';
 import useAxios from '../../utils/hooks/useAxios';
 import InputTemplate from './input_template/InputTemplate';

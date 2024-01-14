@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import InputTemplate from './input_template/InputTemplate';
 import useAxios from '../../utils/hooks/useAxios';
-import FormTemplate from '../templates/FormTemplate/FormTemplate';
+import FormTemplate from '../../components/templates/FormTemplate/FormTemplate';
 
 const Create = () => {
   const form = useForm();

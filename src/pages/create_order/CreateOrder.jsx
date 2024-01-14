@@ -5,7 +5,7 @@ import TextInput from '../../components/common/inputs/text_input/TextInput';
 import Product from '../../components/common/product/Product';
 import { useForm } from 'react-hook-form';
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import PdfFile from '../../components/modules/pdf/PDFFile';
+import PdfFile from '../../components/common/pdf/PDFFile';
 
 const CreateOrder = () => {
   const form = useForm();
