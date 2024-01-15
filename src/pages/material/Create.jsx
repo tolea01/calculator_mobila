@@ -11,20 +11,20 @@ const Create = () => {
   const SERVER_URL = process.env.REACT_APP_SERVER_URL;
 
   const onSubmit = async (data) => {
-    const result = await fetchData(`${SERVER_URL}/materials`, 'post', {
-      data: {
-        material_name: data.material,
-        measure_unit: data.measure_unit,
-        unit_price: data.price,
-      },
-    });
+    try {
+      await fetchData(`${SERVER_URL}/materials`, 'post', {
+        data: {
+          material_name: data.material,
+          measure_unit: data.measure_unit,
+          unit_price: data.price,
+        },
+      });
 
-    if (!error && result?.status === 200) {
       setSuccessFetch(true);
       form.reset();
-      setTimeout(() => setSuccessFetch(false), 3500);
-    } else {
-      console.error(error);
+      setTimeout(() => setSuccessFetch(false), 3000);
+    } catch (e) {
+      console.log(e);
     }
   };
 

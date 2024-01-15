@@ -46,7 +46,7 @@ const Material = () => {
 
         <Row>
           <CustomTable
-            cols={['Nr', 'Cost', 'Un.m', 'Preț(1)']}
+            cols={['Nr', 'Cost', 'Un.m', 'Preț(unitate)']}
             rows={currentItems}
             renderRow={(rowData) => [
               rowData.id,

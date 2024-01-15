@@ -41,7 +41,7 @@ const Update = () => {
       setSuccessFetch(true);
       setTimeout(() => navigate(-1), 1000);
     } catch (e) {
-      console.error(error);
+      console.error(e);
     }
   };
 

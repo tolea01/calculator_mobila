@@ -20,32 +20,28 @@ const Update = () => {
 
   useEffect(() => {
     if (data) {
-      const fieldsToSet = {
+      form.reset({
         service: data.attributes.service_name || '',
         measure_unit: data.attributes.measure_unit || '',
         price: data.attributes.unit_price || '',
-      };
-
-      Object.keys(fieldsToSet).forEach((key) => {
-        form.setValue(key, fieldsToSet[key]);
       });
     }
   }, [data, form]);
 
   const onSubmit = async (data) => {
-    const result = await fetchData(`${SERVER_URL}/services/${id}`, 'put', {
-      data: {
-        service_name: data.service,
-        measure_unit: data.measure_unit,
-        unit_price: data.price,
-      },
-    });
+    try {
+      await fetchData(`${SERVER_URL}/services/${id}`, 'put', {
+        data: {
+          service_name: data.service,
+          measure_unit: data.measure_unit,
+          unit_price: data.price,
+        },
+      });
 
-    if (!error && result?.status === 200) {
       setSuccessFetch(true);
       setTimeout(() => navigate(-1), 1000);
-    } else {
-      console.error(error);
+    } catch (e) {
+      console.error(e);
     }
   };
 
