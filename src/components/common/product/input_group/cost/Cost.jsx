@@ -1,15 +1,78 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
 import SelectInput from '../../../inputs/select_input/SelectInput';
 import NumberInput from '../../../inputs/number_input/NumberInput';
 import { useFieldArray } from 'react-hook-form';
 import { FaMinus, FaPlus } from 'react-icons/fa';
+import useAxios from '../../../../../utils/hooks/useAxios';
 
-const Cost = ({ control }) => {
+const Cost = ({ form }) => {
+  const { fetchData, error } = useAxios();
+  const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+  const [costList, setCostList] = useState([]);
+  const costSelectOptions = costList.map((item) => item.attributes.cost_name);
   const { fields, append, remove } = useFieldArray({
-    control: control,
+    control: form.control,
     name: 'costs',
   });
+
+  useEffect(() => {
+    fetchData(`${SERVER_URL}/costs`)
+      .then((response) => {
+        if (response && response.data && response.data.data) {
+          setCostList(response.data.data);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }, []);
+
+  const calculateTotalCostPrice = () => {
+    let total = fields.reduce((acc, field, index) => {
+      const sumValue = parseFloat(form.getValues(`costs[${index}].sum`)) || 0;
+      return acc + sumValue;
+    }, 0);
+    form.setValue('costTotalPrice', total.toFixed(2));
+  };
+
+  const calculateSum = (index) => {
+    const costValue = form.getValues(`costs[${index}].cost`);
+    const selectedCost = costList.find((item) => item.attributes.cost_name === costValue);
+
+    if (!selectedCost) return;
+
+    const { unit_price: costPrice, measure_unit: measureUnit } = selectedCost.attributes;
+
+    form.setValue(`costs[${index}].price`, costPrice);
+    form.setValue(`costs[${index}].measure_unit`, measureUnit);
+
+    const costFieldValues = form.getValues(`costs[${index}]`) || {};
+
+    const getValue = (fieldName, defaultValue = undefined) => {
+      return parseFloat(costFieldValues[fieldName]) || defaultValue;
+    };
+
+    const quantity1 = getValue('quantity_1', 0);
+
+    let quantityTotal = 0;
+    let sum = 0;
+
+    switch (measureUnit) {
+      case 'l':
+      case 'bucată':
+      case 'm/l':
+        sum = costPrice * quantity1;
+        break;
+      default:
+        break;
+    }
+
+    form.setValue(`costs[${index}].total_quantity`, quantityTotal.toFixed(2));
+    form.setValue(`costs[${index}].sum`, sum.toFixed(2));
+
+    calculateTotalCostPrice();
+  };
 
   return (
     <Row className='mb-3 g-2  border border-primary p-3 mt-4'>
@@ -18,66 +81,109 @@ const Cost = ({ control }) => {
         <Button className='ms-2' variant='primary' onClick={() => append({})} size='sm'>
           <FaPlus />
         </Button>
-        <Button className='ms-2' variant='danger' onClick={() => remove(0)} size='sm'>
-          <FaMinus />
-        </Button>
       </div>
 
+      {error && (
+        <div className='text-danger text-center'>Eroare la primirea cheltuielilor!!!</div>
+      )}
+
       {fields.map((field, index) => (
-        <Row key={field.id} className='g-3'>
+        <Row key={field.id} className='g-2'>
+          <hr />
+          <div className='d-flex align-items-center text-muted fs-4'>
+            <Button
+              className='ms-2'
+              variant='primary'
+              onClick={() => append({})}
+              size='sm'
+            >
+              <FaPlus />
+            </Button>
+            <Button
+              className='ms-2'
+              variant='danger'
+              onClick={() => {
+                remove(index);
+                calculateTotalCostPrice();
+              }}
+              size='sm'
+            >
+              <FaMinus />
+            </Button>
+          </div>
           <Col xs={6} md={4} lg={2}>
             <SelectInput
-              control={control}
+              control={form.control}
               defaultValue={'Cheltuieli'}
+              options={costSelectOptions}
+              onSelectChange={() => calculateSum(index)}
+              label={'Cheltuieli'}
               name={`costs[${index}].cost`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
-            <NumberInput
-              control={control}
-              placeholder={'Unități'}
-              defaultValue={''}
-              name={`costs[${index}].units`}
+            <SelectInput
+              control={form.control}
+              defaultValue={'Un.m'}
+              label={'Unitate măsură'}
+              disabled={true}
+              name={`costs[${index}].measure_unit`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
-              control={control}
-              placeholder={'Cantitate(1)'}
+              control={form.control}
+              placeholder={'Cantitatea'}
               defaultValue={''}
+              onInputChange={() => calculateSum(index)}
+              label={'Cantitate(bucată)'}
               name={`costs[${index}].quantity_1`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
-              control={control}
+              control={form.control}
               placeholder={'Cantitate(total)'}
               defaultValue={0}
-              name={`costs[${index}].quantity_total`}
-              readOnly={true}
+              disabled={true}
+              label={'Cantitate(total)'}
+              name={`costs[${index}].total_quantity`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
-              control={control}
+              control={form.control}
               placeholder={'Preț'}
               defaultValue={0}
+              disabled={true}
+              label={'Preț'}
               name={`costs[${index}].price`}
-              readOnly={true}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
-              control={control}
-              readOnly={true}
+              control={form.control}
+              disabled={true}
               placeholder={'Suma'}
               defaultValue={0}
+              label={'Suma'}
               name={`costs[${index}].sum`}
             />
           </Col>
+          <hr className='mt-4' />
         </Row>
       ))}
-      <h4 className='mt-4 text-end'>Total: 0</h4>
+      <Row className='d-flex justify-content-end mt-2'>
+        <Col xs={6} md={2}>
+          <NumberInput
+            control={form.control}
+            disabled={true}
+            label={'Total(lei)'}
+            defaultValue={0}
+            name={'costTotalPrice'}
+          />
+        </Col>
+      </Row>
     </Row>
   );
 };
