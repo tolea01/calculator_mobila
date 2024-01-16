@@ -679,7 +679,6 @@ export interface ApiCustomerCustomer extends Schema.CollectionType {
       Attribute.SetMinMaxLength<{
         minLength: 3;
       }>;
-    orders: Attribute.Relation<'api::customer.customer', 'oneToMany', 'api::order.order'>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -741,35 +740,6 @@ export interface ApiMaterialMaterial extends Schema.CollectionType {
     createdBy: Attribute.Relation<'api::material.material', 'oneToOne', 'admin::user'> &
       Attribute.Private;
     updatedBy: Attribute.Relation<'api::material.material', 'oneToOne', 'admin::user'> &
-      Attribute.Private;
-  };
-}
-
-export interface ApiOrderOrder extends Schema.CollectionType {
-  collectionName: 'orders';
-  info: {
-    singularName: 'order';
-    pluralName: 'orders';
-    displayName: 'Order';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    calculated_amount: Attribute.Decimal & Attribute.Required;
-    reduce: Attribute.Integer;
-    total_amount: Attribute.Decimal & Attribute.Required;
-    customer: Attribute.Relation<
-      'api::order.order',
-      'manyToOne',
-      'api::customer.customer'
-    >;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<'api::order.order', 'oneToOne', 'admin::user'> &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<'api::order.order', 'oneToOne', 'admin::user'> &
       Attribute.Private;
   };
 }
@@ -856,7 +826,6 @@ declare module '@strapi/types' {
       'api::customer.customer': ApiCustomerCustomer;
       'api::detail.detail': ApiDetailDetail;
       'api::material.material': ApiMaterialMaterial;
-      'api::order.order': ApiOrderOrder;
       'api::orderr.orderr': ApiOrderrOrderr;
       'api::service.service': ApiServiceService;
     }

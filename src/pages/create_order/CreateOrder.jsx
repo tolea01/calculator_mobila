@@ -11,6 +11,17 @@ const CreateOrder = () => {
   const form = useForm();
   const errors = form.formState.errors;
   const [products, setProducts] = useState([]);
+  const [totalAmount, setTotalAmount] = useState(0);
+
+  useEffect(() => {
+    const values = form.getValues([
+      'materialTotalPrice',
+      'serviceTotalPrice',
+      'costTotalPrice',
+    ]);
+    const totalAmount = values.reduce((total, sum) => total + parseFloat(sum || 0), 0);
+    setTotalAmount(parseFloat(totalAmount).toFixed(2));
+  }, [form.watch(['materialTotalPrice', 'serviceTotalPrice', 'costTotalPrice'])]);
 
   const handleAddProduct = async () => {
     const isValid = await form.trigger('product_name');
@@ -89,21 +100,26 @@ const CreateOrder = () => {
           ))}
 
           {products.length !== 0 && (
-            <div className='mt-3 mb-3 d-flex justify-content-end'>
-              <Button type='submit' variant='success' onClick={onSubmit}>
-                <FaSave />
-              </Button>
-
-              <PDFDownloadLink document={<PdfFile />} fileName='CEC'>
-                <Button className='mx-3' variant='primary'>
-                  <FaDownload />
+            <>
+              <h3 className='d-flex justify-content-end'>
+                Spre achitare: {totalAmount} lei
+              </h3>
+              <div className='mt-3 mb-3 d-flex justify-content-end'>
+                <Button type='submit' variant='success' onClick={onSubmit}>
+                  <FaSave />
                 </Button>
-              </PDFDownloadLink>
 
-              <Button variant='danger' onClick={() => window.location.reload()}>
-                <FaTrash />
-              </Button>
-            </div>
+                <PDFDownloadLink document={<PdfFile />} fileName='CEC'>
+                  <Button className='mx-3' variant='primary'>
+                    <FaDownload />
+                  </Button>
+                </PDFDownloadLink>
+
+                <Button variant='danger' onClick={() => window.location.reload()}>
+                  <FaTrash />
+                </Button>
+              </div>
+            </>
           )}
         </Form>
       </Container>
