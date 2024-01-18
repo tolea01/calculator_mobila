@@ -21,22 +21,20 @@ const NumberInput = ({
       defaultValue={defaultValue}
       rules={{
         required: true,
-        min: { value: 0 },
         pattern: {
-          value: /^\d+(\.\d{1,2})?$/,
+          value: /^[\d+]*(\.\d+)?$/,
         },
       }}
       render={({ field }) => (
         <Form.Group>
-          {label && <Form.Label>{label}</Form.Label>}
+          <Form.Label>{label}</Form.Label>
           <Form.Control
-            type='number'
+            type='text'
             className={className}
             placeholder={placeholder}
             onKeyPress={onKeyPress}
             readOnly={readOnly}
             autoComplete='off'
-            min={0}
             {...field}
             disabled={disabled}
             onChange={(e) => {

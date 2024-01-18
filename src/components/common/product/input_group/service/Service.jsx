@@ -7,7 +7,7 @@ import NumberInput from '../../../inputs/number_input/NumberInput';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import useAxios from '../../../../../utils/hooks/useAxios';
 
-const Service = ({ form }) => {
+const Service = ({ form, name }) => {
   const { fetchData, error } = useAxios();
   const SERVER_URL = process.env.REACT_APP_SERVER_URL;
   const [serviceList, setServiceList] = useState([]);
@@ -15,7 +15,7 @@ const Service = ({ form }) => {
   const serviceSelectOptions = serviceList.map((item) => item.attributes.service_name);
   const { fields, append, remove } = useFieldArray({
     control: form.control,
-    name: 'services',
+    name,
   });
 
   useEffect(() => {
@@ -32,21 +32,21 @@ const Service = ({ form }) => {
 
   const calculateTotalServicePrice = () => {
     let total = fields.reduce((acc, field, index) => {
-      const sumValue = parseFloat(form.getValues(`services[${index}].sum`)) || 0;
+      const sumValue = parseFloat(form.getValues(`${name}[${index}].sum`)) || 0;
       return acc + sumValue;
     }, 0);
 
     const reductionPercentage =
-      parseFloat(form.getValues('serviceTotalPriceReduction')) || 0;
+      parseFloat(form.getValues(`${name}.serviceTotalPriceReduction`)) || 0;
 
     const reductionAmount = (total * reductionPercentage) / 100;
     total -= reductionAmount;
 
-    form.setValue('serviceTotalPrice', total.toFixed(2));
+    form.setValue(`${name}.serviceTotalPrice`, total.toFixed(2));
   };
 
   const calculateSum = (index) => {
-    const serviceValue = form.getValues(`services[${index}].service`);
+    const serviceValue = form.getValues(`${name}[${index}].service`);
     const selectedService = serviceList.find(
       (item) => item.attributes.service_name === serviceValue,
     );
@@ -56,20 +56,21 @@ const Service = ({ form }) => {
     const { unit_price: servicePrice, measure_unit: measureUnit } =
       selectedService.attributes;
 
-    form.setValue(`services[${index}].price`, servicePrice);
-    form.setValue(`services[${index}].measure_unit`, measureUnit);
+    form.setValue(`${name}[${index}].price`, servicePrice);
+    form.setValue(`${name}[${index}].measure_unit`, measureUnit);
 
-    const serviceFieldValues = form.getValues(`services[${index}]`) || {};
+    const serviceFieldValues = form.getValues(`${name}[${index}]`) || {};
 
-    const getValue = (fieldName, defaultValue = undefined) => {
-      return parseFloat(serviceFieldValues[fieldName]) || defaultValue;
+    const getValue = (fieldName) => {
+      const value = parseFloat(serviceFieldValues[fieldName]);
+      return isNaN(value) ? 0 : value;
     };
 
     const L = getValue('L');
     const H = getValue('H');
     const l = getValue('l');
-    const units = getValue('units', 0);
-    const quantity1 = getValue('quantity_1', 0);
+    const units = getValue('units');
+    const quantity1 = getValue('quantity_1');
 
     let quantityTotal = 0;
     let sum = 0;
@@ -77,24 +78,20 @@ const Service = ({ form }) => {
 
     switch (measureUnit) {
       case 'm2':
-        if (typeof L === 'undefined' || typeof H === 'undefined') {
+        if (L === 0 || H === 0) {
           quantityTotal = quantity1 * units;
         } else {
           quantityTotal = L * H * units;
-          form.setValue(`services[${index}].quantity_1`, L * H);
+          form.setValue(`${name}[${index}].quantity_1`, (L * H).toFixed(2));
         }
         sum = servicePrice * quantityTotal;
         break;
       case 'm3':
-        if (
-          typeof L === 'undefined' ||
-          typeof H === 'undefined' ||
-          typeof l === 'undefined'
-        ) {
+        if (L === 0 || H === 0 || l === 0) {
           quantityTotal = quantity1 * units;
         } else {
           quantityTotal = L * H * l * units;
-          form.setValue(`services[${index}].quantity_1`, (L * H * l).toFixed(1));
+          form.setValue(`${name}[${index}].quantity_1`, (L * H * l).toFixed(2));
         }
         sum = servicePrice * quantityTotal;
         break;
@@ -109,8 +106,8 @@ const Service = ({ form }) => {
         break;
     }
 
-    form.setValue(`services[${index}].total_quantity`, quantityTotal.toFixed(2));
-    form.setValue(`services[${index}].sum`, sum.toFixed(2));
+    form.setValue(`${name}[${index}].total_quantity`, quantityTotal.toFixed(2));
+    form.setValue(`${name}[${index}].sum`, sum.toFixed(2));
 
     setDisabledFields((prevDisabledFields) => ({
       ...prevDisabledFields,
@@ -164,7 +161,7 @@ const Service = ({ form }) => {
               options={serviceSelectOptions}
               onSelectChange={() => calculateSum(index)}
               label={'Serviciu'}
-              name={`services[${index}].service`}
+              name={`${name}[${index}].service`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -173,61 +170,61 @@ const Service = ({ form }) => {
               defaultValue={'Un.m'}
               label={'Unitate măsură'}
               disabled={true}
-              name={`services[${index}].measure_unit`}
+              name={`${name}[${index}].measure_unit`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
               placeholder={'L'}
-              defaultValue={''}
+              defaultValue={0}
               onInputChange={() => calculateSum(index)}
               label={'Lungimea'}
               disabled={disabledFields[index]}
-              name={`services[${index}].L`}
+              name={`${name}[${index}].L`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
               placeholder={'H'}
-              defaultValue={''}
+              defaultValue={0}
               onInputChange={() => calculateSum(index)}
               label={'Înălțimea'}
               disabled={disabledFields[index]}
-              name={`services[${index}].H`}
+              name={`${name}[${index}].H`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
               placeholder={'l'}
-              defaultValue={''}
+              defaultValue={0}
               onInputChange={() => calculateSum(index)}
               label={'Lățimea(grosimea)'}
               disabled={disabledFields[index]}
-              name={`services[${index}].l`}
+              name={`${name}[${index}].l`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
               placeholder={'Unități'}
-              defaultValue={''}
+              defaultValue={0}
               onInputChange={() => calculateSum(index)}
               label={'Unități'}
               disabled={disabledFields[index]}
-              name={`services[${index}].units`}
+              name={`${name}[${index}].units`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
             <NumberInput
               control={form.control}
               placeholder={'Cantitatea'}
-              defaultValue={''}
+              defaultValue={0}
               onInputChange={() => calculateSum(index)}
               label={'Cantitate(bucată)'}
-              name={`services[${index}].quantity_1`}
+              name={`${name}[${index}].quantity_1`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -237,7 +234,7 @@ const Service = ({ form }) => {
               defaultValue={0}
               disabled={true}
               label={'Cantitate(total)'}
-              name={`services[${index}].total_quantity`}
+              name={`${name}[${index}].total_quantity`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -247,7 +244,7 @@ const Service = ({ form }) => {
               defaultValue={0}
               label={'Preț'}
               disabled={true}
-              name={`services[${index}].price`}
+              name={`${name}[${index}].price`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -255,8 +252,9 @@ const Service = ({ form }) => {
               control={form.control}
               placeholder={'Suma'}
               defaultValue={0}
+              disabled={true}
               label={'Suma'}
-              name={`services[${index}].sum`}
+              name={`${name}[${index}].sum`}
             />
           </Col>
           <hr className='mt-4' />
@@ -269,7 +267,7 @@ const Service = ({ form }) => {
             label={'Reducere(%)'}
             defaultValue={0}
             onInputChange={() => calculateTotalServicePrice()}
-            name={'serviceTotalPriceReduction'}
+            name={`${name}.serviceTotalPriceReduction`}
           />
         </Col>
         <Col xs={6} md={2}>
@@ -278,7 +276,7 @@ const Service = ({ form }) => {
             disabled={true}
             label={'Total(lei)'}
             defaultValue={0}
-            name={'serviceTotalPrice'}
+            name={`${name}.serviceTotalPrice`}
           />
         </Col>
       </Row>

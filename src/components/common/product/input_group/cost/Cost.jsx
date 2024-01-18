@@ -6,14 +6,14 @@ import { useFieldArray } from 'react-hook-form';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import useAxios from '../../../../../utils/hooks/useAxios';
 
-const Cost = ({ form }) => {
+const Cost = ({ form, name }) => {
   const { fetchData, error } = useAxios();
   const SERVER_URL = process.env.REACT_APP_SERVER_URL;
   const [costList, setCostList] = useState([]);
   const costSelectOptions = costList.map((item) => item.attributes.cost_name);
   const { fields, append, remove } = useFieldArray({
     control: form.control,
-    name: 'costs',
+    name,
   });
 
   useEffect(() => {
@@ -30,30 +30,31 @@ const Cost = ({ form }) => {
 
   const calculateTotalCostPrice = () => {
     let total = fields.reduce((acc, field, index) => {
-      const sumValue = parseFloat(form.getValues(`costs[${index}].sum`)) || 0;
+      const sumValue = parseFloat(form.getValues(`${name}[${index}].sum`)) || 0;
       return acc + sumValue;
     }, 0);
-    form.setValue('costTotalPrice', total.toFixed(2));
+    form.setValue(`${name}.costTotalPrice`, total.toFixed(2));
   };
 
   const calculateSum = (index) => {
-    const costValue = form.getValues(`costs[${index}].cost`);
+    const costValue = form.getValues(`${name}[${index}].cost`);
     const selectedCost = costList.find((item) => item.attributes.cost_name === costValue);
 
     if (!selectedCost) return;
 
     const { unit_price: costPrice, measure_unit: measureUnit } = selectedCost.attributes;
 
-    form.setValue(`costs[${index}].price`, costPrice);
-    form.setValue(`costs[${index}].measure_unit`, measureUnit);
+    form.setValue(`${name}[${index}].price`, costPrice);
+    form.setValue(`${name}[${index}].measure_unit`, measureUnit);
 
-    const costFieldValues = form.getValues(`costs[${index}]`) || {};
+    const costFieldValues = form.getValues(`${name}[${index}]`) || {};
 
-    const getValue = (fieldName, defaultValue = undefined) => {
-      return parseFloat(costFieldValues[fieldName]) || defaultValue;
+    const getValue = (fieldName) => {
+      const value = parseFloat(costFieldValues[fieldName]);
+      return isNaN(value) ? 0 : value;
     };
 
-    const quantity1 = getValue('quantity_1', 0);
+    const quantity1 = getValue('quantity_1');
 
     let quantityTotal = 0;
     let sum = 0;
@@ -68,8 +69,8 @@ const Cost = ({ form }) => {
         break;
     }
 
-    form.setValue(`costs[${index}].total_quantity`, quantityTotal.toFixed(2));
-    form.setValue(`costs[${index}].sum`, sum.toFixed(2));
+    form.setValue(`${name}[${index}].total_quantity`, quantityTotal.toFixed(2));
+    form.setValue(`${name}[${index}].sum`, sum.toFixed(2));
 
     calculateTotalCostPrice();
   };
@@ -118,7 +119,7 @@ const Cost = ({ form }) => {
               options={costSelectOptions}
               onSelectChange={() => calculateSum(index)}
               label={'Cheltuieli'}
-              name={`costs[${index}].cost`}
+              name={`${name}[${index}].cost`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -127,7 +128,7 @@ const Cost = ({ form }) => {
               defaultValue={'Un.m'}
               label={'Unitate măsură'}
               disabled={true}
-              name={`costs[${index}].measure_unit`}
+              name={`${name}[${index}].measure_unit`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -137,7 +138,7 @@ const Cost = ({ form }) => {
               defaultValue={''}
               onInputChange={() => calculateSum(index)}
               label={'Cantitate(bucată)'}
-              name={`costs[${index}].quantity_1`}
+              name={`${name}[${index}].quantity_1`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -147,7 +148,7 @@ const Cost = ({ form }) => {
               defaultValue={0}
               disabled={true}
               label={'Cantitate(total)'}
-              name={`costs[${index}].total_quantity`}
+              name={`${name}[${index}].total_quantity`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -157,7 +158,7 @@ const Cost = ({ form }) => {
               defaultValue={0}
               disabled={true}
               label={'Preț'}
-              name={`costs[${index}].price`}
+              name={`${name}[${index}].price`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
@@ -167,7 +168,7 @@ const Cost = ({ form }) => {
               placeholder={'Suma'}
               defaultValue={0}
               label={'Suma'}
-              name={`costs[${index}].sum`}
+              name={`${name}[${index}].sum`}
             />
           </Col>
           <hr className='mt-4' />
@@ -180,7 +181,7 @@ const Cost = ({ form }) => {
             disabled={true}
             label={'Total(lei)'}
             defaultValue={0}
-            name={'costTotalPrice'}
+            name={`${name}.costTotalPrice`}
           />
         </Col>
       </Row>
