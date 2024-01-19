@@ -750,6 +750,7 @@ export interface ApiOrderrOrderr extends Schema.CollectionType {
     singularName: 'orderr';
     pluralName: 'orderrs';
     displayName: 'Orderr';
+    description: '';
   };
   options: {
     draftAndPublish: true;
@@ -761,11 +762,9 @@ export interface ApiOrderrOrderr extends Schema.CollectionType {
         minLength: 3;
       }>;
     customer_address: Attribute.String & Attribute.Required;
-    customer_telephone: Attribute.BigInteger & Attribute.Required;
     calculated_amount: Attribute.Decimal & Attribute.Required;
-    reduce: Attribute.Integer;
-    for_payment: Attribute.Decimal & Attribute.Required;
     product: Attribute.JSON & Attribute.Required;
+    customer_telephone: Attribute.String & Attribute.Required;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

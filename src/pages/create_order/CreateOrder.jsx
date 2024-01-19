@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Form, Row, Alert } from 'react-bootstrap';
 import { FaDownload, FaMinus, FaSave, FaTrash, FaPlus } from 'react-icons/fa';
+import useAxios from '../../utils/hooks/useAxios';
 import TextInput from '../../components/common/inputs/text_input/TextInput';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { PDFDownloadLink } from '@react-pdf/renderer';
@@ -13,7 +14,10 @@ import Cost from '../../components/common/product/input_group/cost/Cost';
 const CreateOrder = () => {
   const form = useForm();
   const errors = form.formState.errors;
+  const SERVER_URL = process.env.REACT_APP_SERVER_URL;
   const [totalAmount, setTotalAmount] = useState(0);
+  const { error, isLoading, fetchData } = useAxios();
+  const [successFetch, setSuccessFetch] = useState(false);
   const { fields, remove, append } = useFieldArray({
     control: form.control,
     name: 'product',
@@ -51,14 +55,37 @@ const CreateOrder = () => {
 
   const handleEnterKeyPress = (e) => {
     if (e.key === 'Enter') {
+      e.preventDefault();
       handleAddProduct();
     }
   };
 
-  const onSubmit = (data) => {
-    // console.log('Datele din formular:', data);
+  const onSubmit = async (data) => {
     try {
-    } catch (error) {}
+      await fetchData(`${SERVER_URL}/orderrs`, 'post', {
+        data: {
+          customer_name: data.client,
+          customer_address: data.address,
+          customer_telephone: data.phone,
+          calculated_amount: totalAmount,
+          product: data.product.map((product) => ({
+            name: product.name,
+            materials: product.materials,
+            services: product.services,
+            costs: product.costs,
+            materialsTotalPrice: product.materials.materialTotalPrice,
+            servicesTotalPrice: product.services.serviceTotalPrice,
+            costsTotalPrice: product.costs.costTotalPrice,
+          })),
+        },
+      });
+
+      setSuccessFetch(true);
+      form.reset({ product: [] });
+      setTimeout(() => setSuccessFetch(false), 3000);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   return (
@@ -66,7 +93,10 @@ const CreateOrder = () => {
       <Container fluid='lg'>
         <h2 className='mb-3'>Crează comanda</h2>
 
-        <Form onSubmit={form.handleSubmit(onSubmit)}>
+        <Form
+          onSubmit={form.handleSubmit(onSubmit)}
+          onKeyPress={(e) => handleEnterKeyPress(e)}
+        >
           <Row className='mb-4 g-3'>
             <Col xs={12} md={4}>
               <TextInput
@@ -101,7 +131,7 @@ const CreateOrder = () => {
                 placeholder={'Denumire produs'}
                 name={'product_name'}
                 defaultValue={''}
-                onKeyPress={(e) => handleEnterKeyPress(e)}
+                // onKeyPress={(e) => handleEnterKeyPress(e)}
               />
             </Col>
             <Col xs={4} md={2} className='d-flex align-items-end'>
@@ -122,12 +152,22 @@ const CreateOrder = () => {
             </Alert>
           )}
 
+          {error && (
+            <Alert className='text-danger mb-0' variant='danger'>
+              Eroare!
+            </Alert>
+          )}
+
+          {successFetch && !error && (
+            <Alert className='text-success' variant={'success'}>
+              Datele au fost procesate cu succes!
+            </Alert>
+          )}
+
           {fields.map((field, index) => (
             <div key={field.id}>
               <div className='d-flex justify-content-center align-items-center'>
-                <h2 className='mt-1'>
-                  {form.getValues(`product[${index}].name`)}
-                </h2>
+                <h2 className='mt-1'>{form.getValues(`product[${index}].name`)}</h2>
                 <Button
                   className='ms-2'
                   variant='danger'
@@ -149,14 +189,13 @@ const CreateOrder = () => {
                 Spre achitare: {totalAmount} lei
               </h3>
 
-              {/* {Object.keys(errors).length !== 0 && (
-                <Alert className='text-success' variant={'success'}>
-                  Datele au fost procesate cu succes!
-                </Alert>
-              )} */}
-
               <div className='mt-3 mb-3 d-flex justify-content-end'>
-                <Button type='submit' variant='success' onClick={onSubmit}>
+                <Button
+                  type='submit'
+                  variant='success'
+                  onClick={onSubmit}
+                  disabled={isLoading}
+                >
                   <FaSave />
                 </Button>
 

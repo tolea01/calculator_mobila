@@ -4,7 +4,8 @@
   "info": {
     "singularName": "orderr",
     "pluralName": "orderrs",
-    "displayName": "Orderr"
+    "displayName": "Orderr",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -20,24 +21,16 @@
       "type": "string",
       "required": true
     },
-    "customer_telephone": {
-      "type": "biginteger",
-      "required": true
-    },
     "calculated_amount": {
-      "type": "decimal",
-      "required": true
-    },
-    "reduce": {
-      "type": "integer",
-      "required": false
-    },
-    "for_payment": {
       "type": "decimal",
       "required": true
     },
     "product": {
       "type": "json",
+      "required": true
+    },
+    "customer_telephone": {
+      "type": "string",
       "required": true
     }
   }

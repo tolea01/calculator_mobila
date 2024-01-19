@@ -42,6 +42,7 @@ const Service = ({ form, name }) => {
     const reductionAmount = (total * reductionPercentage) / 100;
     total -= reductionAmount;
 
+    form.setValue(`${name}.serviceTotalPriceReduction`, reductionPercentage);
     form.setValue(`${name}.serviceTotalPrice`, total.toFixed(2));
   };
 
