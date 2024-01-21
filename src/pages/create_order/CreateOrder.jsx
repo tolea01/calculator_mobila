@@ -7,9 +7,9 @@ import { useFieldArray, useForm } from 'react-hook-form';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import PdfFile from '../../components/common/pdf/PDFFile';
 import NumberInput from '../../components/common/inputs/number_input/NumberInput';
-import Material from '../../components/common/product/input_group/material/Material';
-import Service from '../../components/common/product/input_group/service/Service';
-import Cost from '../../components/common/product/input_group/cost/Cost';
+import Material from '../../components/common/order/input_group/material/Material';
+import Service from '../../components/common/order/input_group/service/Service';
+import Cost from '../../components/common/order/input_group/cost/Cost';
 
 const CreateOrder = () => {
   const form = useForm();
@@ -131,12 +131,11 @@ const CreateOrder = () => {
                 placeholder={'Denumire produs'}
                 name={'product_name'}
                 defaultValue={''}
-                // onKeyPress={(e) => handleEnterKeyPress(e)}
               />
             </Col>
             <Col xs={4} md={2} className='d-flex align-items-end'>
               <Button
-                className='search-button d-flex justify-content-center align-items-center'
+                className='w-100 d-flex justify-content-center align-items-center'
                 variant='primary'
                 onClick={handleAddProduct}
               >

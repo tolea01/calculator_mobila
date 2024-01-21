@@ -1,6 +1,7 @@
 import Menu from './components/common/menu/Menu';
 import { Route, Routes } from 'react-router-dom';
-import Main from './pages/main/Main';
+import Main from './pages/main';
+import UpdateOrder from './pages/main/Update';
 import CreateOrder from './pages/create_order/CreateOrder';
 import Detail from './pages/detail';
 import Service from './pages/service';
@@ -21,6 +22,7 @@ function App() {
       <Menu />
       <Routes>
         <Route path='/' element={<Main />} />
+        <Route path='/orders/edit/:id' element={<UpdateOrder />} />
         <Route path='/create-order' element={<CreateOrder />} />
         <Route path='/materials' element={<Material />} />
         <Route path='/materials/create' element={<CreateMaterial />} />

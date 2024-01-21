@@ -11,9 +11,10 @@ const Material = () => {
   const [searchValue, setSearchValue] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(5);
+  const SERVER_URL = process.env.REACT_APP_SERVER_URL;
 
   useEffect(() => {
-    fetchData('http://localhost:1337/api/details', 'get');
+    fetchData(`${SERVER_URL}/details`, 'get');
   }, []);
 
   const filteredRows =
