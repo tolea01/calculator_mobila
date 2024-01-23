@@ -192,7 +192,7 @@ const CreateOrder = () => {
                 <Button
                   type='submit'
                   variant='success'
-                  onClick={onSubmit}
+                  onClick={() => onSubmit}
                   disabled={isLoading}
                 >
                   <FaSave />
