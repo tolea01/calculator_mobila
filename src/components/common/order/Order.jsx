@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, Button, Col, Container, Form, Row } from 'react-bootstrap';
 import TextInput from '../inputs/text_input/TextInput';
 import NumberInput from '../inputs/number_input/NumberInput';
@@ -9,6 +9,8 @@ import Cost from './input_group/cost/Cost';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import PdfFile from '../pdf/PDFFile';
 import { useFieldArray } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
+import Delete from '../../../pages/main/Delete';
 
 const Order = ({
   update,
@@ -21,6 +23,8 @@ const Order = ({
   form,
 }) => {
   const errors = form.formState.errors;
+  const { id } = useParams();
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const { fields, remove, append } = useFieldArray({
     control: form.control,
     name: 'product',
@@ -54,6 +58,10 @@ const Order = ({
       setTotalAmount(totalAmountAfterReduction.toFixed(2));
     }
   }, [form.watch()]);
+
+  const handleShowDeleteModal = () => {
+    setShowDeleteModal(true);
+  };
 
   const handleAddProduct = async () => {
     const isValid = await form.trigger('product_name');
@@ -210,13 +218,19 @@ const Order = ({
                 </Button>
               </PDFDownloadLink>
 
-              <Button variant='danger' onClick={() => window.location.reload()}>
+              <Button variant='danger' disabled={!id} onClick={handleShowDeleteModal}>
                 <FaTrash />
               </Button>
             </div>
           </>
         )}
       </Form>
+      <Delete
+        show={showDeleteModal}
+        handleClose={() => setShowDeleteModal(false)}
+        redirect={true}
+        id={id}
+      />
     </Container>
   );
 };

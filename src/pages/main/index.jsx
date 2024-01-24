@@ -3,7 +3,7 @@ import './styles/Main.css';
 import { Container, Row, Col } from 'react-bootstrap';
 import SearchInput from '../../components/common/inputs/search_input/SearchInput';
 import CustomTable from '../../components/common/custom_table/CustomTable';
-import { Delete } from './Delete';
+import Delete from './Delete';
 import useAxios from '../../utils/hooks/useAxios';
 import CustomPagination from '../../components/common/custom_pagination/CustomPagination';
 
