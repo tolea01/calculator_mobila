@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { FaEdit, FaInfoCircle, FaTrash } from 'react-icons/fa';
+import { FaEdit, FaTrash } from 'react-icons/fa';
 import { Button, Table } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import CustomPageStyles from './CustomTable.css';
+import './CustomTable.css';
 
 const CustomTable = ({
   cols,
@@ -67,10 +67,6 @@ const CustomTable = ({
                   className='order-delete mx-3'
                   size={15}
                   onClick={() => handleRemoveButton(rowData.id)}
-                />
-                <FaInfoCircle
-                  className={`order-edit ${infoIcon ? '' : 'hidden'}`}
-                  size={17}
                 />
               </td>
             </tr>
