@@ -30,19 +30,16 @@ const Service = ({ form, name }) => {
       });
   }, []);
 
+  useEffect(() => {
+    calculateTotalServicePrice();
+  }, []);
+
   const calculateTotalServicePrice = () => {
     let total = fields.reduce((acc, field, index) => {
       const sumValue = parseFloat(form.getValues(`${name}[${index}].sum`)) || 0;
       return acc + sumValue;
     }, 0);
 
-    const reductionPercentage =
-      parseFloat(form.getValues(`${name}.serviceTotalPriceReduction`)) || 0;
-
-    const reductionAmount = (total * reductionPercentage) / 100;
-    total -= reductionAmount;
-
-    form.setValue(`${name}.serviceTotalPriceReduction`, reductionPercentage);
     form.setValue(`${name}.serviceTotalPrice`, total.toFixed(2));
   };
 
@@ -261,16 +258,7 @@ const Service = ({ form, name }) => {
           <hr className='mt-4' />
         </Row>
       ))}
-      <Row className='d-flex justify-content-end mt-2'>
-        <Col xs={6} md={2}>
-          <NumberInput
-            control={form.control}
-            label={'Reducere(%)'}
-            defaultValue={0}
-            onInputChange={() => calculateTotalServicePrice()}
-            name={`${name}.serviceTotalPriceReduction`}
-          />
-        </Col>
+      <Row className='d-flex justify-content-end mt-2 ms-0 me-0 p-0'>
         <Col xs={6} md={2}>
           <NumberInput
             control={form.control}

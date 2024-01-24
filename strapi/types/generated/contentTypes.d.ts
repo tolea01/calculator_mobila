@@ -765,6 +765,7 @@ export interface ApiOrderrOrderr extends Schema.CollectionType {
     calculated_amount: Attribute.Decimal & Attribute.Required;
     product: Attribute.JSON & Attribute.Required;
     customer_telephone: Attribute.String & Attribute.Required;
+    reduction: Attribute.Integer;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

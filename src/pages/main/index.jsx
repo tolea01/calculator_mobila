@@ -48,13 +48,14 @@ const Main = () => {
 
         <Row>
           <CustomTable
-            cols={['nr', 'Client', 'Telefon', 'Adresa', 'Suma calculată']}
+            cols={['Nr', 'Client', 'Telefon', 'Adresa', 'Reducere', 'Suma calculată']}
             rows={currentItems}
             renderRow={(rowData) => [
               rowData.id,
               rowData.attributes.customer_name,
               rowData.attributes.customer_telephone,
               rowData.attributes.customer_address,
+              `${rowData.attributes.reduction} %`,
               `${rowData.attributes.calculated_amount} lei`,
             ]}
             name={'Comenzi'}

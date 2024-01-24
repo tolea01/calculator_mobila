@@ -32,6 +32,9 @@
     "customer_telephone": {
       "type": "string",
       "required": true
+    },
+    "reduction": {
+      "type": "integer"
     }
   }
 }

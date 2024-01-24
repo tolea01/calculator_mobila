@@ -30,6 +30,10 @@ const Material = ({ form, name }) => {
       });
   }, []);
 
+  useEffect(() => {
+    calculateTotalMaterialPrice();
+  }, []);
+
   const calculateTotalMaterialPrice = () => {
     let total = fields.reduce((acc, field, index) => {
       const sumValue = parseFloat(form.getValues(`${name}[${index}].sum`)) || 0;
@@ -254,7 +258,7 @@ const Material = ({ form, name }) => {
           <hr className='mt-4' />
         </Row>
       ))}
-      <Row className='d-flex justify-content-end mt-2'>
+      <Row className='d-flex justify-content-end mt-2 ms-0 me-0 p-0'>
         <Col xs={6} md={2}>
           <NumberInput
             control={form.control}
