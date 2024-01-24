@@ -32,7 +32,7 @@ const Main = () => {
   };
 
   return (
-    <section className='main'>
+    <section className='page-template'>
       <Container fluid='xl'>
         <h2 className='mb-3'>Baza de comenzi</h2>
 
@@ -59,7 +59,7 @@ const Main = () => {
               `${rowData.attributes.calculated_amount} lei`,
             ]}
             name={'Comenzi'}
-            pathToCreate={'/create-order'}
+            pathToCreate={'/orders/create'}
             pathToEdit={'orders/edit'}
             DeleteComponent={Delete}
             infoIcon={true}

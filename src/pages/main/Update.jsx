@@ -63,7 +63,7 @@ const Update = () => {
   };
 
   return (
-    <section className='update-order'>
+    <section className='page-template'>
       <Order
         error={error}
         isLoading={isLoading}

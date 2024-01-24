@@ -31,7 +31,7 @@ const Material = () => {
   };
 
   return (
-    <section className='detail'>
+    <section className='page-template'>
       <Container fluid='xl'>
         <h2 className='mb-3'>Detalii</h2>
 

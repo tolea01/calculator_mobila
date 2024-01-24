@@ -2,7 +2,7 @@ import Menu from './components/common/menu/Menu';
 import { Route, Routes } from 'react-router-dom';
 import Main from './pages/main';
 import UpdateOrder from './pages/main/Update';
-import CreateOrder from './pages/create_order/CreateOrder';
+import CreateOrder from './pages/main/Create';
 import Detail from './pages/detail';
 import Service from './pages/service';
 import Cost from './pages/cost';
@@ -23,7 +23,7 @@ function App() {
       <Routes>
         <Route path='/' element={<Main />} />
         <Route path='/orders/edit/:id' element={<UpdateOrder />} />
-        <Route path='/create-order' element={<CreateOrder />} />
+        <Route path='/orders/create' element={<CreateOrder />} />
         <Route path='/materials' element={<Material />} />
         <Route path='/materials/create' element={<CreateMaterial />} />
         <Route path='/materials/edit/:id' element={<UpdateMaterial />} />

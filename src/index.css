@@ -23,14 +23,7 @@ body {
     top: 0;
 }
 
-.main,
-.create-order,
-.update-order,
-.services,
-.costs,
-.detail,
-.materials,
-.form-template {
+.page-template {
     width: calc(100% - 45px);
     height: 100%;
     margin-top: 3%;

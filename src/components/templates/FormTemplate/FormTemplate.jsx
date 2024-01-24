@@ -13,7 +13,7 @@ const FormTemplate = ({
   isLoading,
 }) => {
   return (
-    <section className='form-template'>
+    <section className='page-template'>
       <Container fluid='xl'>
         <h2 className='text-center mb-3'>{name}</h2>
 

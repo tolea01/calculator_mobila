@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import Order from '../../components/common/order/Order';
 import { useForm } from 'react-hook-form';
 import useAxios from '../../utils/hooks/useAxios';
+import Order from '../../components/common/order/Order';
 
-const CreateOrder = () => {
+const Create = () => {
   const form = useForm();
   const { error, isLoading, fetchData } = useAxios();
   const [successFetch, setSuccessFetch] = useState(false);
@@ -37,7 +37,7 @@ const CreateOrder = () => {
   };
 
   return (
-    <section className='create-order'>
+    <section className='page-template'>
       <Order
         form={form}
         onSubmit={onSubmit}
@@ -51,4 +51,4 @@ const CreateOrder = () => {
   );
 };
 
-export default CreateOrder;
+export default Create;

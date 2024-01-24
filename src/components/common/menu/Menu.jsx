@@ -27,7 +27,7 @@ const Menu = () => {
         case '/':
           setSelectedItem(1);
           break;
-        case '/create-order':
+        case '/orders/create':
           setSelectedItem(2);
           break;
         default:
@@ -75,7 +75,7 @@ const Menu = () => {
           <nav className='menu'>
             <ul className='menu-list p-0'>
               {generateMenuItem('/', <FaDatabase />, 'Baza de comenzi', 1)}
-              {generateMenuItem('/create-order', <FaEdit />, 'Crează comanda', 2)}
+              {generateMenuItem('/orders/create', <FaEdit />, 'Crează comanda', 2)}
               {generateMenuItem('/materials', <FaToolbox />, 'Materiale', 3)}
               {generateMenuItem('/details', <FaTools />, 'Detalii', 4)}
               {generateMenuItem(
