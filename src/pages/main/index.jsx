@@ -19,9 +19,14 @@ const Main = () => {
   }, []);
 
   const filteredRows =
-    dataFromResponse?.data?.filter((data) =>
-      data.attributes.customer_name.toLowerCase().includes(searchValue.toLowerCase()),
-    ) || [];
+    dataFromResponse?.data?.filter((data) => {
+      const customerNameMatch = data.attributes.customer_name
+        .toLowerCase()
+        .includes(searchValue.toLowerCase());
+      const telephoneMatch = data.attributes.customer_telephone.includes(searchValue);
+
+      return customerNameMatch || telephoneMatch;
+    }) || [];
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
