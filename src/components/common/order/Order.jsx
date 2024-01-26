@@ -25,10 +25,20 @@ const Order = ({
   const errors = form.formState.errors;
   const { id } = useParams();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [totalMaterialPrice, setTotalMaterialPrice] = useState(0);
+  const [totalServicePrice, setTotalServicePrice] = useState(0);
+  const [totalCostPrice, setTotalCostPrice] = useState(0);
   const { fields, remove, append } = useFieldArray({
     control: form.control,
     name: 'product',
   });
+  const dataToPrint = {
+    ...form.getValues(),
+    totalMaterialPrice,
+    totalServicePrice,
+    totalCostPrice,
+    totalAmount,
+  };
 
   useEffect(() => {
     const products = form.getValues('product');
@@ -56,6 +66,9 @@ const Order = ({
       const totalAmountAfterReduction = totalAmountBeforeReduction - reductionAmount;
 
       setTotalAmount(totalAmountAfterReduction.toFixed(2));
+      setTotalMaterialPrice(totalMaterialPrice.toFixed(2));
+      setTotalServicePrice(totalServicePrice.toFixed(2));
+      setTotalCostPrice(totalCostPrice.toFixed(2));
     }
   }, [form.watch()]);
 
@@ -212,7 +225,10 @@ const Order = ({
                 <FaSave />
               </Button>
 
-              <PDFDownloadLink document={<PdfFile />} fileName='CEC'>
+              <PDFDownloadLink
+                document={<PdfFile invoiceData={dataToPrint} />}
+                fileName={`CEC ${form.getValues('client')}`}
+              >
                 <Button className='mx-3' variant='primary'>
                   <FaDownload />
                 </Button>

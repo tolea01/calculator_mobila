@@ -1,125 +1,252 @@
 import React from 'react';
-import { Page, Text, Document, StyleSheet, View } from '@react-pdf/renderer';
+import { Page, Text, View, Document, StyleSheet, Image, Font } from '@react-pdf/renderer';
+import logo from '../../../assets/images/logo.png';
+import RobotoRegular from '../../../assets/fonts/Roboto-Regular.ttf';
+import RobotoBold from '../../../assets/fonts/Roboto-Bold.ttf';
+
+Font.register({
+  family: 'Roboto',
+  fonts: [
+    { src: RobotoRegular, fontWeight: 'normal' },
+    { src: RobotoBold, fontWeight: 'bold' },
+  ],
+});
 
 const styles = StyleSheet.create({
   page: {
-    flexDirection: 'row',
-    backgroundColor: '#E4E4E4',
-  },
-  section: {
-    margin: 10,
+    flexDirection: 'column',
     padding: 10,
-    flexGrow: 1,
   },
+
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+  },
+
+  leftHeader: {
+    width: '50%',
+    textAlign: 'left',
+  },
+
+  rightHeader: {
+    width: '50%',
+    textAlign: 'right',
+    marginTop: -50,
+    marginRight: -90,
+  },
+
+  body: {
+    flexDirection: 'column',
+  },
+
   table: {
     display: 'table',
     width: 'auto',
     margin: 'auto',
+    marginBottom: 20,
   },
+
   tableRow: {
     flexDirection: 'row',
-    // marginTop: '20px',
   },
+
   tableCol: {
-    width: '25%',
+    textAlign: 'center',
     padding: 5,
     border: '1px solid #000',
+    fontSize: 12,
+    overflow: 'hidden',
+  },
+
+  tableTitle: {
+    marginBottom: 5,
+    textAlign: 'center',
+    marginTop: 12,
+  },
+
+  productTitle: {
+    textAlign: 'center',
+    fontSize: 16,
+  },
+
+  logo: {},
+
+  textBold: {
+    fontFamily: 'Roboto',
+    fontWeight: 'bold',
+    fontSize: 14,
+    marginBottom: 5,
+  },
+
+  text: {
+    fontFamily: 'Roboto',
+    fontWeight: 'normal',
+    fontSize: 12,
+    marginBottom: 5,
+  },
+
+  totalValue: {
+    fontFamily: 'Roboto',
+    fontWeight: 'bold',
+    fontSize: 12,
+    textAlign: 'right',
+    marginTop: -10,
   },
 });
 
-const PdfFile = () => {
-  const data = [
-    { field1: 'Value11', field2: 'Value12', field3: 'Value13', field4: 'Value14' },
-    { field1: 'Value21', field2: 'Value22', field3: 'Value23', field4: 'Value24' },
-    { field1: 'Value31', field2: 'Value32', field3: 'Value33', field4: 'Value34' },
-  ];
+const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Pret', 'Suma'];
+
+const materialTableCols = [
+  'Material',
+  'Un/m',
+  'Lungimea',
+  'Inaltimea',
+  'Latimea',
+  'Unitati',
+  'Cantitate',
+  'Pret',
+  'Suma',
+];
+const serviceTableCols = [
+  'Serviciu',
+  'Un/m',
+  'Lungimea',
+  'Inaltimea',
+  'Latimea',
+  'Unitati',
+  'Cantitate',
+  'Pret',
+  'Suma',
+];
+
+const PdfTable = ({ columnNames, propertyNames, data, totalValue }) => (
+  <View>
+    <Text style={{ ...styles.textBold, ...styles.tableTitle }}>{columnNames[0]}</Text>
+    <View style={styles.table}>
+      <View style={styles.tableRow}>
+        {columnNames.map((col, index) => (
+          <View
+            style={{ ...styles.tableCol, width: `${100 / columnNames.length}%` }}
+            key={index}
+          >
+            <Text style={styles.cellTextStyle}>{col}</Text>
+          </View>
+        ))}
+      </View>
+      {data.map((row, rowIndex) => (
+        <View style={styles.tableRow} key={rowIndex}>
+          {propertyNames.map((prop, propIndex) => (
+            <View
+              style={{ ...styles.tableCol, width: `${100 / columnNames.length}%` }}
+              key={propIndex}
+            >
+              <Text style={styles.cellTextStyle}>
+                {row[prop] === 0 ? '-' : row[prop]}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ))}
+    </View>
+    <Text style={styles.totalValue}>Total: {totalValue} lei</Text>
+  </View>
+);
+
+const PdfFile = ({ invoiceData }) => {
+  const {
+    client,
+    address,
+    phone,
+    product,
+    reduce,
+    totalAmount,
+    totalCostPrice,
+    totalMaterialPrice,
+    totalServicePrice,
+  } = invoiceData;
 
   return (
-    <Document>
+    <Document language='ro'>
       <Page size='A4' style={styles.page}>
-        <View style={styles.section}>
-          <Text>Test</Text>
-          <View style={styles.table}>
-            <View style={styles.tableRow}>
-              <View style={styles.tableCol}>
-                <Text>Col1</Text>
-              </View>
-              <View style={styles.tableCol}>
-                <Text>Col2</Text>
-              </View>
-              <View style={styles.tableCol}>
-                <Text>Col3</Text>
-              </View>
-              <View style={styles.tableCol}>
-                <Text>Col4</Text>
-              </View>
-            </View>
-            {data.map((item, index) => (
-              <View key={index} style={styles.tableRow}>
-                <View style={styles.tableCol}>
-                  <Text>{item.field1}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field2}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field3}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field4}</Text>
-                </View>
-              </View>
-            ))}
-            {data.map((item, index) => (
-              <View key={index} style={styles.tableRow}>
-                <View style={styles.tableCol}>
-                  <Text>{item.field1}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field2}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field3}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field4}</Text>
-                </View>
-              </View>
-            ))}
-            {data.map((item, index) => (
-              <View key={index} style={styles.tableRow}>
-                <View style={styles.tableCol}>
-                  <Text>{item.field1}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field2}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field3}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field4}</Text>
-                </View>
-              </View>
-            ))}
-
-            {data.map((item, index) => (
-              <View key={index} style={styles.tableRow}>
-                <View style={styles.tableCol}>
-                  <Text>{item.field1}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field2}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field3}</Text>
-                </View>
-                <View style={styles.tableCol}>
-                  <Text>{item.field4}</Text>
-                </View>
-              </View>
-            ))}
+        {/* Header */}
+        <View style={styles.header}>
+          {/* Partea stângă a header-ului */}
+          <View style={styles.leftHeader}>
+            <Text style={{ ...styles.textBold, marginBottom: 12 }}>Numele companiei</Text>
+            <Text style={styles.text}>Bălți str.Decebal 22</Text>
+            <Text style={styles.text}>Număr Comanda: 3</Text>
+            <Text style={styles.text}>Client: {client}</Text>
+            <Text style={styles.text}>Telefon: {phone}</Text>
+            <Text style={styles.text}>Adresa: {address}</Text>
+            <Text style={styles.text}>Reducere: {reduce}%</Text>
+            <Text style={styles.text}>Suma calculată: {totalAmount} lei</Text>
           </View>
+
+          {/* Partea dreaptă a header-ului */}
+          <View style={styles.rightHeader}>
+            <Image src={logo} style={styles.logo} />
+          </View>
+        </View>
+
+        {/* Body cu tabele */}
+        <View style={styles.body}>
+          {Array.isArray(product) &&
+            product.length > 0 &&
+            product.map((prod, prodIndex) => (
+              <View key={prodIndex}>
+                <Text style={{ ...styles.textBold, ...styles.productTitle }}>
+                  {prod.name}
+                </Text>
+
+                {prod.materials && prod.materials.length > 0 && (
+                  <PdfTable
+                    columnNames={materialTableCols}
+                    propertyNames={[
+                      'material',
+                      'measure_unit',
+                      'L',
+                      'H',
+                      'l',
+                      'units',
+                      'quantity_1',
+                      'price',
+                      'sum',
+                    ]}
+                    data={prod.materials}
+                    totalValue={totalMaterialPrice}
+                  />
+                )}
+
+                {prod.services && prod.services.length > 0 && (
+                  <PdfTable
+                    columnNames={serviceTableCols}
+                    propertyNames={[
+                      'service',
+                      'measure_unit',
+                      'L',
+                      'H',
+                      'l',
+                      'units',
+                      'quantity_1',
+                      'price',
+                      'sum',
+                    ]}
+                    data={prod.services}
+                    totalValue={totalServicePrice}
+                  />
+                )}
+
+                {prod.costs && prod.costs.length > 0 && (
+                  <PdfTable
+                    columnNames={costTableCols}
+                    propertyNames={['cost', 'measure_unit', 'quantity_1', 'price', 'sum']}
+                    data={prod.costs}
+                    totalValue={totalCostPrice}
+                  />
+                )}
+              </View>
+            ))}
         </View>
       </Page>
     </Document>
