@@ -6,7 +6,7 @@ import useAxios from '../../utils/hooks/useAxios';
 import CustomPagination from '../../components/common/custom_pagination/CustomPagination';
 import Delete from './Delete';
 
-const Material = () => {
+const Service = () => {
   const { error, dataFromResponse, fetchData } = useAxios();
   const [searchValue, setSearchValue] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -89,4 +89,4 @@ const Material = () => {
   );
 };
 
-export default Material;
+export default Service;
