@@ -23,10 +23,32 @@ const InputTemplate = ({ control }) => {
       />
       <NumberInput
         control={control}
-        name='price'
+        name='initial_price'
         placeholder='Prețul serviciului'
-        defaultValue=''
-        label='Introduceți prețul serviciului'
+        defaultValue={0}
+        label='Introduceți prețul inițial al serviciului'
+      />
+      <NumberInput
+        control={control}
+        name='employee_salary'
+        placeholder='Salariu angajat'
+        defaultValue={0}
+        label='Introduceți venitul angajatului'
+      />
+      <NumberInput
+        control={control}
+        name='other'
+        placeholder='Alte cheltuieli'
+        defaultValue={0}
+        label='Introduceți alte cheltuieli'
+      />
+      <NumberInput
+        control={control}
+        name='price'
+        placeholder='Prețul total'
+        defaultValue={0}
+        disabled={true}
+        label='Prețul total'
       />
     </>
   );

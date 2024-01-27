@@ -25,7 +25,7 @@ const InputTemplate = ({ control }) => {
         control={control}
         name='price'
         placeholder='Prețul'
-        defaultValue=''
+        defaultValue={0}
         label='Introduceți prețul'
       />
     </>

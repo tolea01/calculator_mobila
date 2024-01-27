@@ -10,7 +10,7 @@ const Material = () => {
   const { error, dataFromResponse, fetchData } = useAxios();
   const [searchValue, setSearchValue] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage] = useState(5);
+  const [itemsPerPage] = useState(20);
   const SERVER_URL = process.env.REACT_APP_SERVER_URL;
 
   useEffect(() => {
@@ -47,12 +47,23 @@ const Material = () => {
 
         <Row>
           <CustomTable
-            cols={['Nr', 'Serviciu', 'Un.m', 'Preț(unitate)']}
+            cols={[
+              'Nr',
+              'Serviciu',
+              'Un.m',
+              'Preț inițial',
+              'Salariu angajat',
+              'Altele',
+              'Preț',
+            ]}
             rows={currentItems}
             renderRow={(rowData) => [
               rowData.id,
               rowData.attributes.service_name,
               rowData.attributes.measure_unit,
+              `${rowData.attributes.initial_price} lei`,
+              `${rowData.attributes.employee_salary} lei`,
+              `${rowData.attributes.other} lei`,
               `${rowData.attributes.unit_price} lei`,
             ]}
             name={'Servicii'}

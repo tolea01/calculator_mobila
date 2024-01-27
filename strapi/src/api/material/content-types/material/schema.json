@@ -25,6 +25,19 @@
     "unit_price": {
       "type": "decimal",
       "required": true
+    },
+    "employee_salary": {
+      "type": "decimal",
+      "default": 0
+    },
+    "other": {
+      "type": "decimal",
+      "default": 0
+    },
+    "initial_price": {
+      "type": "decimal",
+      "default": 0,
+      "required": true
     }
   }
 }
