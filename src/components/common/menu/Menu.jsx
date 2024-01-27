@@ -77,7 +77,6 @@ const Menu = () => {
               {generateMenuItem('/', <FaDatabase />, 'Baza de comenzi', 1)}
               {generateMenuItem('/orders/create', <FaEdit />, 'Crează comanda', 2)}
               {generateMenuItem('/materials', <FaToolbox />, 'Materiale', 3)}
-              {generateMenuItem('/details', <FaTools />, 'Detalii', 4)}
               {generateMenuItem(
                 '/services',
                 <MdOutlineMiscellaneousServices />,
@@ -85,6 +84,7 @@ const Menu = () => {
                 5,
               )}
               {generateMenuItem('/costs', <FaWallet />, 'Cheltuieli', 6)}
+              {generateMenuItem('/details', <FaTools />, 'Detalii', 4)}
             </ul>
           </nav>
         </Offcanvas.Body>
