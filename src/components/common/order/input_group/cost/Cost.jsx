@@ -65,7 +65,7 @@ const Cost = ({ form, name }) => {
 
     switch (measureUnit) {
       case 'l':
-      case 'bucată':
+      case 'bucata':
       case 'm/l':
         sum = costPrice * quantity1;
         break;
@@ -139,7 +139,7 @@ const Cost = ({ form, name }) => {
             <NumberInput
               control={form.control}
               placeholder={'Cantitatea'}
-              defaultValue={''}
+              defaultValue={0}
               onInputChange={() => calculateSum(index)}
               label={'Cantitate(bucată)'}
               name={`${name}[${index}].quantity_1`}

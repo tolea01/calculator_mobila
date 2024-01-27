@@ -94,7 +94,7 @@ const Service = ({ form, name }) => {
         sum = servicePrice * quantityTotal;
         break;
       case 'l':
-      case 'bucată':
+      case 'bucata':
       case 'm/l':
         isDisabled = true;
         sum = servicePrice * quantity1;

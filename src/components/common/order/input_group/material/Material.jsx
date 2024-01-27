@@ -94,7 +94,7 @@ const Material = ({ form, name }) => {
         sum = materialPrice * quantityTotal;
         break;
       case 'l':
-      case 'bucată':
+      case 'bucata':
       case 'm/l':
         isDisabled = true;
         sum = materialPrice * quantity1;
