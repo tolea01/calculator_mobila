@@ -222,7 +222,7 @@ const Material = ({ form, name }) => {
               defaultValue={0}
               name={`${name}[${index}].quantity_1`}
               onInputChange={() => calculateSum(index)}
-              label={'Cantitate(bucată)'}
+              label={`Cantitate(${form.getValues(`${name}[${index}].measure_unit`)})`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>

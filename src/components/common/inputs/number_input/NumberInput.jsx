@@ -37,6 +37,17 @@ const NumberInput = ({
             autoComplete='off'
             {...field}
             disabled={disabled}
+            onFocus={(e) => {
+              const inputValue = parseFloat(e.target.value);
+              if (inputValue === 0 || isNaN(inputValue)) {
+                field.onChange('');
+              }
+            }}
+            onBlur={(e) => {
+              if (!e.target.value.trim()) {
+                field.onChange('0');
+              }
+            }}
             onChange={(e) => {
               field.onChange(e);
               if (onInputChange) {

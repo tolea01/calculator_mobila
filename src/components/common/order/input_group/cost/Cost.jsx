@@ -141,7 +141,7 @@ const Cost = ({ form, name }) => {
               placeholder={'Cantitatea'}
               defaultValue={0}
               onInputChange={() => calculateSum(index)}
-              label={'Cantitate(bucată)'}
+              label={`Cantitate(${form.getValues(`${name}[${index}].measure_unit`)})`}
               name={`${name}[${index}].quantity_1`}
             />
           </Col>
