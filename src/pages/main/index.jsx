@@ -24,8 +24,9 @@ const Main = () => {
         .toLowerCase()
         .includes(searchValue.toLowerCase());
       const telephoneMatch = data.attributes.customer_telephone.includes(searchValue);
+      const idMatch = String(data.id).includes(searchValue);
 
-      return customerNameMatch || telephoneMatch;
+      return customerNameMatch || telephoneMatch || idMatch;
     }) || [];
 
   const indexOfLastItem = currentPage * itemsPerPage;
