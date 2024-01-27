@@ -737,6 +737,7 @@ export interface ApiMaterialMaterial extends Schema.CollectionType {
     employee_salary: Attribute.Decimal & Attribute.DefaultTo<0>;
     other: Attribute.Decimal & Attribute.DefaultTo<0>;
     initial_price: Attribute.Decimal & Attribute.Required & Attribute.DefaultTo<0>;
+    amortization: Attribute.Decimal & Attribute.DefaultTo<0>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -802,6 +803,7 @@ export interface ApiServiceService extends Schema.CollectionType {
     employee_salary: Attribute.Decimal & Attribute.DefaultTo<0>;
     other: Attribute.Decimal & Attribute.DefaultTo<0>;
     initial_price: Attribute.Decimal & Attribute.Required & Attribute.DefaultTo<0>;
+    amortization: Attribute.Decimal & Attribute.DefaultTo<0>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

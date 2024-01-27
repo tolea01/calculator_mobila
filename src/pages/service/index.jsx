@@ -53,6 +53,7 @@ const Service = () => {
               'Un.m',
               'Preț inițial',
               'Salariu angajat',
+              'Amortizarea',
               'Altele',
               'Preț',
             ]}
@@ -63,6 +64,7 @@ const Service = () => {
               rowData.attributes.measure_unit,
               `${rowData.attributes.initial_price} lei`,
               `${rowData.attributes.employee_salary} lei`,
+              `${rowData.attributes.amortization} lei`,
               `${rowData.attributes.other} lei`,
               `${rowData.attributes.unit_price} lei`,
             ]}

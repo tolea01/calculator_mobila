@@ -38,6 +38,10 @@
       "type": "decimal",
       "default": 0,
       "required": true
+    },
+    "amortization": {
+      "type": "decimal",
+      "default": 0
     }
   }
 }

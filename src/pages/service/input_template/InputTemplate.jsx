@@ -37,6 +37,13 @@ const InputTemplate = ({ control }) => {
       />
       <NumberInput
         control={control}
+        name='amortization'
+        placeholder='Amortizarea'
+        defaultValue={0}
+        label='Introduceți amortizarea'
+      />
+      <NumberInput
+        control={control}
         name='other'
         placeholder='Alte cheltuieli'
         defaultValue={0}

@@ -25,6 +25,7 @@ const Update = () => {
         measure_unit: data.attributes.measure_unit || '',
         initial_price: data.attributes.initial_price || 0,
         employee_salary: data.attributes.employee_salary || 0,
+        amortization: data.attributes.amortization || 0,
         other: data.attributes.other || 0,
         price: data.attributes.unit_price || 0,
       });
@@ -32,14 +33,19 @@ const Update = () => {
   }, [data, form]);
 
   useEffect(() => {
-    const values = form.getValues(['initial_price', 'employee_salary', 'other']);
+    const values = form.getValues([
+      'initial_price',
+      'employee_salary',
+      'amortization',
+      'other',
+    ]);
     const totalPrice = values.reduce((acc, value) => {
       const parsedValue = parseFloat(value);
       return isNaN(parsedValue) ? acc : acc + parsedValue;
     }, 0);
 
     form.setValue('price', totalPrice.toFixed(2));
-  }, [form.watch(['initial_price', 'employee_salary', 'other'])]);
+  }, [form.watch(['initial_price', 'employee_salary', 'amortization', 'other'])]);
 
   const onSubmit = async (data) => {
     try {
@@ -49,6 +55,7 @@ const Update = () => {
           measure_unit: data.measure_unit,
           initial_price: data.initial_price,
           employee_salary: data.employee_salary,
+          amortization: data.amortization,
           other: data.other,
           unit_price: data.price,
         },
