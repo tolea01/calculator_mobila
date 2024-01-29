@@ -93,4 +93,45 @@ export const styles = StyleSheet.create({
     marginTop: -10,
     marginBottom: 7,
   },
+
+  signatureContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 30,
+  },
+
+  signatureLine: {
+    borderBottom: 1,
+    width: '40%',
+    paddingTop: 5,
+    marginBottom: 10,
+    position: 'relative',
+  },
+
+  signatureText: {
+    fontFamily: 'Roboto',
+    textAlign: 'center',
+    fontSize: 8,
+    position: 'absolute',
+    top: 10,
+    left: '50%',
+    transform: 'translateX(-50%)',
+  },
+
+  legalAgreementContainer: {
+    marginTop: 20,
+  },
+
+  legalAgreementContent: {
+    fontFamily: 'Roboto',
+    fontSize: 12,
+    marginBottom: 4,
+  },
+
+  legalAgreementDate: {
+    fontFamily: 'Roboto',
+    fontSize: 12,
+    textAlign: 'right',
+    marginBottom: 5,
+  },
 });

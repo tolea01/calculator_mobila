@@ -85,7 +85,7 @@ const PdfFile = ({ invoiceData }) => {
       <Page size='A4' style={styles.page}>
         {/* Header */}
         <View style={styles.header}>
-          {/* Partea stângă a header-ului */}
+          {/* Left header */}
           <View style={styles.leftHeader}>
             <Text style={{ ...styles.textBold, marginBottom: 3 }}>
               DIA-GREAT WOOD SRL c.f 1021602001647
@@ -108,13 +108,13 @@ const PdfFile = ({ invoiceData }) => {
             <Text style={styles.text}>Suma calculată: {totalAmount} lei</Text>
           </View>
 
-          {/* Partea dreaptă a header-ului */}
+          {/* Right header */}
           <View style={styles.rightHeader}>
             <Image src={logo} style={styles.logo} />
           </View>
         </View>
 
-        {/* Body cu tabele */}
+        {/* Body with tables */}
         <View style={styles.body}>
           {Array.isArray(product) &&
             product.length > 0 &&
@@ -172,6 +172,37 @@ const PdfFile = ({ invoiceData }) => {
                 )}
               </View>
             ))}
+        </View>
+
+        {/* Legal agreement */}
+        <View style={styles.legalAgreementContainer}>
+          <Text style={styles.legalAgreementContent}>
+            Subsemnatul, {client}, domiciliat în {address} și contactabil la numărul de
+            telefon {phone}, declar că am primit, am citit și am înțeles în totalitate
+            factura cu numărul {id} emisă de către DIA-GREAT WOOD SRL.
+          </Text>
+          <Text style={styles.legalAgreementContent}>
+            Prin prezenta, declar că nu am nicio obiecție sau pretenție împotriva
+            companiei în legătură cu produsele/serviciile furnizate sau cu prețurile
+            aferente acestora.
+          </Text>
+          <Text style={styles.legalAgreementContent}>
+            În semn de acord, semnez prezenta declarație fără nici o obiecție.
+          </Text>
+          <Text style={styles.legalAgreementDate}>{formattedDate}</Text>
+        </View>
+
+        {/* Signature Lines */}
+        <View style={styles.signatureContainer}>
+          {/* Left Signature Line */}
+          <View style={styles.signatureLine}>
+            <Text style={styles.signatureText}>Semnătura Clientului</Text>
+          </View>
+
+          {/* Right Signature Line */}
+          <View style={styles.signatureLine}>
+            <Text style={styles.signatureText}>Semnătura Companiei</Text>
+          </View>
         </View>
       </Page>
     </Document>
