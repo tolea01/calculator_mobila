@@ -3,6 +3,13 @@ import { Page, Text, View, Document, Image } from '@react-pdf/renderer';
 import logo from '../../../assets/images/logo2.png';
 import QRCode from '../../../assets/images/qr-code.png';
 import { styles } from './PDFStyles';
+import sponsorLogo1 from '../../../assets/images/blumb.png';
+import sponsorLogo2 from '../../../assets/images/company.png';
+import sponsorLogo3 from '../../../assets/images/crististil.png';
+import sponsorLogo4 from '../../../assets/images/eegger.png';
+import sponsorLogo5 from '../../../assets/images/hettich.png';
+import sponsorLogo6 from '../../../assets/images/kronospan.png';
+import sponsorLogo7 from '../../../assets/images/numina.png';
 
 const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Pret', 'Suma'];
 
@@ -204,6 +211,19 @@ const PdfFile = ({ invoiceData }) => {
           {/* Right Signature Line */}
           <View style={styles.signatureLine}>
             <Text style={styles.signatureText}>Semnătura Clientului</Text>
+          </View>
+        </View>
+
+        {/* Sponsor Logos */}
+        <View style={styles.sponsorLogosContainer}>
+          <View style={styles.sponsorRow}>
+            <Image src={sponsorLogo1} style={styles.sponsorLogo} />
+            <Image src={sponsorLogo2} style={styles.sponsorLogo} />
+            <Image src={sponsorLogo3} style={styles.sponsorLogo} />
+            <Image src={sponsorLogo4} style={styles.sponsorLogo} />
+            <Image src={sponsorLogo5} style={styles.sponsorLogo} />
+            <Image src={sponsorLogo6} style={styles.sponsorLogo} />
+            <Image src={sponsorLogo7} style={styles.sponsorLogo} />
           </View>
         </View>
       </Page>

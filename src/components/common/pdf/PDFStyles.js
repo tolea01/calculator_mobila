@@ -143,4 +143,21 @@ export const styles = StyleSheet.create({
     textAlign: 'right',
     marginBottom: 5,
   },
+
+  sponsorLogosContainer: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    marginTop: 50,
+  },
+
+  sponsorRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+
+  sponsorLogo: {
+    width: 70,
+    height: 50,
+  },
 });
