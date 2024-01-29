@@ -1,6 +1,7 @@
 import React from 'react';
 import { Page, Text, View, Document, Image } from '@react-pdf/renderer';
 import logo from '../../../assets/images/logo2.png';
+import QRCode from '../../../assets/images/qr-code.png';
 import { styles } from './PDFStyles';
 
 const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Pret', 'Suma'];
@@ -110,6 +111,7 @@ const PdfFile = ({ invoiceData }) => {
 
           {/* Right header */}
           <View style={styles.rightHeader}>
+            <Image src={QRCode} style={styles.qrCode} />
             <Image src={logo} style={styles.logo} />
           </View>
         </View>
@@ -196,12 +198,12 @@ const PdfFile = ({ invoiceData }) => {
         <View style={styles.signatureContainer}>
           {/* Left Signature Line */}
           <View style={styles.signatureLine}>
-            <Text style={styles.signatureText}>Semnătura Clientului</Text>
+            <Text style={styles.signatureText}>Semnătura Companiei</Text>
           </View>
 
           {/* Right Signature Line */}
           <View style={styles.signatureLine}>
-            <Text style={styles.signatureText}>Semnătura Companiei</Text>
+            <Text style={styles.signatureText}>Semnătura Clientului</Text>
           </View>
         </View>
       </Page>

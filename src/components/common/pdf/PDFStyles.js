@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, Font } from '@react-pdf/renderer';
 import RobotoRegular from '../../../assets/fonts/Roboto-Regular.ttf';
 import RobotoBold from '../../../assets/fonts/Roboto-Bold.ttf';
@@ -29,10 +28,10 @@ export const styles = StyleSheet.create({
   },
 
   rightHeader: {
+    flexDirection: 'row',
     width: '50%',
-    textAlign: 'right',
-    marginTop: -60,
-    marginRight: -90,
+    justifyContent: 'space-evenly',
+    marginRight: -40,
   },
 
   body: {
@@ -69,7 +68,17 @@ export const styles = StyleSheet.create({
     marginBottom: 5,
   },
 
-  logo: {},
+  logo: {
+    width: 90,
+    height: 90,
+  },
+
+  qrCode: {
+    width: 70,
+    height: 70,
+    marginTop: 22,
+    marginRight: -40,
+  },
 
   textBold: {
     fontFamily: 'Roboto',
