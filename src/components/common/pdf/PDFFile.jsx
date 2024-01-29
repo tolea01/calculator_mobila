@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page, Text, View, Document, Image } from '@react-pdf/renderer';
-import logo from '../../../assets/images/logo.png';
+import logo from '../../../assets/images/logo2.png';
 import { styles } from './PDFStyles';
 
 const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Pret', 'Suma'];

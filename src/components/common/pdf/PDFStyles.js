@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   rightHeader: {
     width: '50%',
     textAlign: 'right',
-    marginTop: -50,
+    marginTop: -60,
     marginRight: -90,
   },
 
