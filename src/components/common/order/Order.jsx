@@ -11,6 +11,7 @@ import PdfFile from '../pdf/PDFFile';
 import { useFieldArray } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import Delete from '../../../pages/main/Delete';
+import useAxios from '../../../utils/hooks/useAxios';
 
 const Order = ({
   update,
@@ -24,6 +25,10 @@ const Order = ({
 }) => {
   const errors = form.formState.errors;
   const { id } = useParams();
+  const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+  const { fetchData, dataFromResponse } = useAxios();
+  const orders = dataFromResponse?.data;
+  const orderId = orders && orders.length > 0 ? orders[orders.length - 1].id + 1 : null;
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [totalMaterialPrice, setTotalMaterialPrice] = useState(0);
   const [totalServicePrice, setTotalServicePrice] = useState(0);
@@ -33,6 +38,7 @@ const Order = ({
     name: 'product',
   });
   const dataToPrint = {
+    id: id || orderId || 'neidentificat',
     ...form.getValues(),
     totalMaterialPrice,
     totalServicePrice,
@@ -71,6 +77,10 @@ const Order = ({
       setTotalCostPrice(totalCostPrice.toFixed(2));
     }
   }, [form.watch()]);
+
+  useEffect(() => {
+    fetchData(`${SERVER_URL}/orderrs`, 'get');
+  }, []);
 
   const handleShowDeleteModal = () => {
     setShowDeleteModal(true);

@@ -1,104 +1,12 @@
 import React from 'react';
-import { Page, Text, View, Document, StyleSheet, Image, Font } from '@react-pdf/renderer';
+import { Page, Text, View, Document, Image } from '@react-pdf/renderer';
 import logo from '../../../assets/images/logo.png';
-import RobotoRegular from '../../../assets/fonts/Roboto-Regular.ttf';
-import RobotoBold from '../../../assets/fonts/Roboto-Bold.ttf';
-
-Font.register({
-  family: 'Roboto',
-  fonts: [
-    { src: RobotoRegular, fontWeight: 'normal' },
-    { src: RobotoBold, fontWeight: 'bold' },
-  ],
-});
-
-const styles = StyleSheet.create({
-  page: {
-    flexDirection: 'column',
-    padding: 10,
-  },
-
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 15,
-  },
-
-  leftHeader: {
-    width: '50%',
-    textAlign: 'left',
-  },
-
-  rightHeader: {
-    width: '50%',
-    textAlign: 'right',
-    marginTop: -50,
-    marginRight: -90,
-  },
-
-  body: {
-    flexDirection: 'column',
-  },
-
-  table: {
-    display: 'table',
-    width: 'auto',
-    margin: 'auto',
-    marginBottom: 20,
-  },
-
-  tableRow: {
-    flexDirection: 'row',
-  },
-
-  tableCol: {
-    textAlign: 'center',
-    padding: 5,
-    border: '1px solid #000',
-    fontSize: 12,
-    overflow: 'hidden',
-  },
-
-  tableTitle: {
-    marginBottom: 5,
-    textAlign: 'center',
-    marginTop: 12,
-  },
-
-  productTitle: {
-    textAlign: 'center',
-    fontSize: 16,
-  },
-
-  logo: {},
-
-  textBold: {
-    fontFamily: 'Roboto',
-    fontWeight: 'bold',
-    fontSize: 14,
-    marginBottom: 5,
-  },
-
-  text: {
-    fontFamily: 'Roboto',
-    fontWeight: 'normal',
-    fontSize: 12,
-    marginBottom: 5,
-  },
-
-  totalValue: {
-    fontFamily: 'Roboto',
-    fontWeight: 'bold',
-    fontSize: 12,
-    textAlign: 'right',
-    marginTop: -10,
-  },
-});
+import { styles } from './PDFStyles';
 
 const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Pret', 'Suma'];
 
 const materialTableCols = [
-  'Material',
+  'Materiale',
   'Un/m',
   'Lungimea',
   'Inaltimea',
@@ -109,7 +17,7 @@ const materialTableCols = [
   'Suma',
 ];
 const serviceTableCols = [
-  'Serviciu',
+  'Servicii',
   'Un/m',
   'Lungimea',
   'Inaltimea',
@@ -130,7 +38,7 @@ const PdfTable = ({ columnNames, propertyNames, data, totalValue }) => (
             style={{ ...styles.tableCol, width: `${100 / columnNames.length}%` }}
             key={index}
           >
-            <Text style={styles.cellTextStyle}>{col}</Text>
+            <Text style={{ ...styles.text, fontWeight: 'bold' }}>{col}</Text>
           </View>
         ))}
       </View>
@@ -141,9 +49,7 @@ const PdfTable = ({ columnNames, propertyNames, data, totalValue }) => (
               style={{ ...styles.tableCol, width: `${100 / columnNames.length}%` }}
               key={propIndex}
             >
-              <Text style={styles.cellTextStyle}>
-                {row[prop] === 0 ? '-' : row[prop]}
-              </Text>
+              <Text>{row[prop] === 0 ? '-' : row[prop]}</Text>
             </View>
           ))}
         </View>
@@ -154,7 +60,15 @@ const PdfTable = ({ columnNames, propertyNames, data, totalValue }) => (
 );
 
 const PdfFile = ({ invoiceData }) => {
+  const currentDate = new Date();
+  const formattedDate = `${currentDate.getDate().toString().padStart(2, '0')}.${(
+    currentDate.getMonth() + 1
+  )
+    .toString()
+    .padStart(2, '0')}.${currentDate.getFullYear()}`;
+
   const {
+    id,
     client,
     address,
     phone,
@@ -173,9 +87,20 @@ const PdfFile = ({ invoiceData }) => {
         <View style={styles.header}>
           {/* Partea stângă a header-ului */}
           <View style={styles.leftHeader}>
-            <Text style={{ ...styles.textBold, marginBottom: 12 }}>Numele companiei</Text>
-            <Text style={styles.text}>Bălți str.Decebal 22</Text>
-            <Text style={styles.text}>Număr Comanda: 3</Text>
+            <Text style={{ ...styles.textBold, marginBottom: 3 }}>
+              DIA-GREAT WOOD SRL c.f 1021602001647
+            </Text>
+            <Text style={{ ...styles.text, marginBottom: 3 }}>
+              c/d IBAN MD53ML000000022518211620
+            </Text>
+            <Text style={{ ...styles.text, marginBottom: 8 }}>MOLDMD2x321</Text>
+            <Text style={styles.text}>Adresa juridică: or.Bălți</Text>
+            <Text style={{ ...styles.text, marginBottom: 8 }}>
+              Telefon de contact: 078868111
+            </Text>
+            <Text style={{ ...styles.text, marginBottom: 8, fontWeight: 'bold' }}>
+              Comanda № {id} din data de {formattedDate}
+            </Text>
             <Text style={styles.text}>Client: {client}</Text>
             <Text style={styles.text}>Telefon: {phone}</Text>
             <Text style={styles.text}>Adresa: {address}</Text>
