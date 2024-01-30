@@ -44,29 +44,31 @@ const Order = ({
     const products = form.getValues('product');
     const reduction = form.getValues('reduce');
 
-    if (Array.isArray(products)) {
-      let totalMaterialPrice = 0;
-      let totalCostPrice = 0;
-      let totalServicePrice = 0;
-
-      products.forEach((product, index) => {
-        totalMaterialPrice += parseFloat(
-          form.getValues(`product[${index}].materials.materialTotalPrice`) || 0,
-        );
-        totalCostPrice += parseFloat(
-          form.getValues(`product[${index}].costs.costTotalPrice`) || 0,
-        );
-        totalServicePrice += parseFloat(
-          form.getValues(`product[${index}].services.serviceTotalPrice`) || 0,
-        );
-      });
-      const totalAmountBeforeReduction =
-        totalMaterialPrice + totalCostPrice + totalServicePrice;
-      const reductionAmount = (reduction / 100) * totalServicePrice;
-      const totalAmountAfterReduction = totalAmountBeforeReduction - reductionAmount;
-
-      setTotalAmount(totalAmountAfterReduction.toFixed(2));
+    if (!Array.isArray(products)) {
+      return;
     }
+
+    let totalMaterialPrice = 0;
+    let totalCostPrice = 0;
+    let totalServicePrice = 0;
+
+    products.forEach((product, index) => {
+      totalMaterialPrice += parseFloat(
+        form.getValues(`product[${index}].materials.materialTotalPrice`) || 0,
+      );
+      totalCostPrice += parseFloat(
+        form.getValues(`product[${index}].costs.costTotalPrice`) || 0,
+      );
+      totalServicePrice += parseFloat(
+        form.getValues(`product[${index}].services.serviceTotalPrice`) || 0,
+      );
+    });
+    const totalAmountBeforeReduction =
+      totalMaterialPrice + totalCostPrice + totalServicePrice;
+    const reductionAmount = (reduction / 100) * totalServicePrice;
+    const totalAmountAfterReduction = totalAmountBeforeReduction - reductionAmount;
+
+    setTotalAmount(totalAmountAfterReduction.toFixed(2));
   }, [form.watch()]);
 
   useEffect(() => {
