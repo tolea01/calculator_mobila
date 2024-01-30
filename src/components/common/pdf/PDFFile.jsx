@@ -36,7 +36,7 @@ const serviceTableCols = [
   'Suma',
 ];
 
-const PdfTable = ({ columnNames, propertyNames, data, totalValue }) => (
+const PdfTable = ({ columnNames, propertyNames, data, sum }) => (
   <View>
     <Text style={{ ...styles.textBold, ...styles.tableTitle }}>{columnNames[0]}</Text>
     <View style={styles.table}>
@@ -63,11 +63,12 @@ const PdfTable = ({ columnNames, propertyNames, data, totalValue }) => (
         </View>
       ))}
     </View>
-    <Text style={styles.totalValue}>Total: {totalValue} lei</Text>
+    <Text style={styles.totalValue}>Total: {sum} lei</Text>
   </View>
 );
 
 const PdfFile = ({ invoiceData }) => {
+  const { id, client, address, phone, product, reduce, totalAmount } = invoiceData;
   const currentDate = new Date();
   const formattedDate = `${currentDate.getDate().toString().padStart(2, '0')}.${(
     currentDate.getMonth() + 1
@@ -75,18 +76,9 @@ const PdfFile = ({ invoiceData }) => {
     .toString()
     .padStart(2, '0')}.${currentDate.getFullYear()}`;
 
-  const {
-    id,
-    client,
-    address,
-    phone,
-    product,
-    reduce,
-    totalAmount,
-    totalCostPrice,
-    totalMaterialPrice,
-    totalServicePrice,
-  } = invoiceData;
+  const calculateTotalSum = (data) => {
+    return data.reduce((total, row) => total + parseFloat(row.sum), 0);
+  };
 
   return (
     <Document language='ro'>
@@ -148,7 +140,7 @@ const PdfFile = ({ invoiceData }) => {
                       'sum',
                     ]}
                     data={prod.materials}
-                    totalValue={totalMaterialPrice}
+                    sum={calculateTotalSum(prod.materials)}
                   />
                 )}
 
@@ -167,7 +159,7 @@ const PdfFile = ({ invoiceData }) => {
                       'sum',
                     ]}
                     data={prod.services}
-                    totalValue={totalServicePrice}
+                    sum={calculateTotalSum(prod.services)}
                   />
                 )}
 
@@ -176,7 +168,7 @@ const PdfFile = ({ invoiceData }) => {
                     columnNames={costTableCols}
                     propertyNames={['cost', 'measure_unit', 'quantity_1', 'price', 'sum']}
                     data={prod.costs}
-                    totalValue={totalCostPrice}
+                    sum={calculateTotalSum(prod.costs)}
                   />
                 )}
               </View>

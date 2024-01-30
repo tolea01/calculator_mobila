@@ -30,9 +30,6 @@ const Order = ({
   const orders = dataFromResponse?.data;
   const orderId = orders && orders.length > 0 ? orders[orders.length - 1].id + 1 : null;
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [totalMaterialPrice, setTotalMaterialPrice] = useState(0);
-  const [totalServicePrice, setTotalServicePrice] = useState(0);
-  const [totalCostPrice, setTotalCostPrice] = useState(0);
   const { fields, remove, append } = useFieldArray({
     control: form.control,
     name: 'product',
@@ -40,9 +37,6 @@ const Order = ({
   const dataToPrint = {
     id: id || orderId || 'neidentificat',
     ...form.getValues(),
-    totalMaterialPrice,
-    totalServicePrice,
-    totalCostPrice,
     totalAmount,
   };
 
@@ -72,9 +66,6 @@ const Order = ({
       const totalAmountAfterReduction = totalAmountBeforeReduction - reductionAmount;
 
       setTotalAmount(totalAmountAfterReduction.toFixed(2));
-      setTotalMaterialPrice(totalMaterialPrice.toFixed(2));
-      setTotalServicePrice(totalServicePrice.toFixed(2));
-      setTotalCostPrice(totalCostPrice.toFixed(2));
     }
   }, [form.watch()]);
 
