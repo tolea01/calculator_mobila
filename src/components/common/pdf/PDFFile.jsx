@@ -213,9 +213,9 @@ const PdfFile = ({ invoiceData }) => {
             <Image src={sponsorLogo2} style={styles.sponsorLogo} />
             <Image src={sponsorLogo3} style={styles.sponsorLogo} />
             <Image src={sponsorLogo4} style={styles.sponsorLogo} />
+            <Image src={sponsorLogo7} style={styles.sponsorLogo} />
             <Image src={sponsorLogo5} style={styles.sponsorLogo} />
             <Image src={sponsorLogo6} style={styles.sponsorLogo} />
-            <Image src={sponsorLogo7} style={styles.sponsorLogo} />
           </View>
         </View>
       </Page>

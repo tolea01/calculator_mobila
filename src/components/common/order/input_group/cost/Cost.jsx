@@ -67,6 +67,7 @@ const Cost = ({ form, name }) => {
       case 'l':
       case 'bucata':
       case 'm/l':
+      case 'km':
         sum = costPrice * quantity1;
         break;
       default:
