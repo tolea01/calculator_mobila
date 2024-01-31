@@ -178,7 +178,7 @@ const PdfFile = ({ invoiceData }) => {
         {/* Legal agreement */}
         <View style={styles.legalAgreementContainer}>
           <Text style={styles.legalAgreementContent}>
-            Subsemnatul/Subsemnata, {client}, domiciliat în {address} și contactabil la
+            Subsemnatul/Subsemnata, {client}, domiciliat în {address} si contactabil la
             numarul de telefon {phone}, declar ca am primit, am citit si am inteles in
             totalitate factura cu numarul {id} emisa de catre DIA-GREAT WOOD SRL.
           </Text>
