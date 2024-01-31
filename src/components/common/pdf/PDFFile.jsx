@@ -94,7 +94,7 @@ const PdfFile = ({ invoiceData }) => {
               c/d IBAN MD53ML000000022518211620
             </Text>
             <Text style={{ ...styles.text, marginBottom: 8 }}>MOLDMD2x321</Text>
-            <Text style={styles.text}>Adresa juridică: or.Bălți</Text>
+            <Text style={styles.text}>Adresa juridica: or.Bălți</Text>
             <Text style={{ ...styles.text, marginBottom: 8 }}>
               Telefon de contact: 078868111
             </Text>
@@ -105,7 +105,7 @@ const PdfFile = ({ invoiceData }) => {
             <Text style={styles.text}>Telefon: {phone}</Text>
             <Text style={styles.text}>Adresa: {address}</Text>
             <Text style={styles.text}>Reducere: {reduce}%</Text>
-            <Text style={styles.text}>Suma calculată: {totalAmount} lei</Text>
+            <Text style={styles.text}>Suma calculata: {totalAmount} lei</Text>
           </View>
 
           {/* Right header */}
@@ -178,17 +178,17 @@ const PdfFile = ({ invoiceData }) => {
         {/* Legal agreement */}
         <View style={styles.legalAgreementContainer}>
           <Text style={styles.legalAgreementContent}>
-            Subsemnatul, {client}, domiciliat în {address} și contactabil la numărul de
-            telefon {phone}, declar că am primit, am citit și am înțeles în totalitate
-            factura cu numărul {id} emisă de către DIA-GREAT WOOD SRL.
+            Subsemnatul/Subsemnata, {client}, domiciliat în {address} și contactabil la
+            numarul de telefon {phone}, declar ca am primit, am citit si am inteles in
+            totalitate factura cu numarul {id} emisa de catre DIA-GREAT WOOD SRL.
           </Text>
           <Text style={styles.legalAgreementContent}>
-            Prin prezenta, declar că nu am nicio obiecție sau pretenție împotriva
-            companiei în legătură cu produsele/serviciile furnizate sau cu prețurile
+            Prin prezenta, declar ca nu am nici o obiectie sau pretentie impotriva
+            companiei in legatura cu produsele/serviciile furnizate sau cu preturile
             aferente acestora.
           </Text>
           <Text style={styles.legalAgreementContent}>
-            În semn de acord, semnez prezenta declarație fără nici o obiecție.
+            In semn de acord, semnez prezenta declaratie fara nici o obiectie.
           </Text>
           <Text style={styles.legalAgreementDate}>{formattedDate}</Text>
         </View>
@@ -197,12 +197,12 @@ const PdfFile = ({ invoiceData }) => {
         <View style={styles.signatureContainer}>
           {/* Left Signature Line */}
           <View style={styles.signatureLine}>
-            <Text style={styles.signatureText}>Semnătura Companiei</Text>
+            <Text style={styles.signatureText}>Semnatura Companiei</Text>
           </View>
 
           {/* Right Signature Line */}
           <View style={styles.signatureLine}>
-            <Text style={styles.signatureText}>Semnătura Clientului</Text>
+            <Text style={styles.signatureText}>Semnatura Clientului</Text>
           </View>
         </View>
 
