@@ -93,7 +93,7 @@ const Service = ({ form, name }) => {
         }
         sum = servicePrice * quantityTotal;
         break;
-      case 'l':
+      case 'litri':
       case 'bucata':
       case 'm/l':
         isDisabled = true;
@@ -199,7 +199,7 @@ const Service = ({ form, name }) => {
               placeholder={'l'}
               defaultValue={0}
               onInputChange={() => calculateSum(index)}
-              label={'Lățimea(grosimea)'}
+              label={'Grosimea'}
               disabled={disabledFields[index]}
               name={`${name}[${index}].l`}
             />

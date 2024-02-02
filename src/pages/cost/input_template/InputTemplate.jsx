@@ -4,7 +4,7 @@ import TextInput from '../../../components/common/inputs/text_input/TextInput';
 import SelectInput from '../../../components/common/inputs/select_input/SelectInput';
 
 const InputTemplate = ({ control }) => {
-  const selectInputOptions = ['m2', 'm3', 'l', 'bucata', 'm/l', 'km'];
+  const selectInputOptions = ['m2', 'm3', 'litri', 'bucata', 'm/l', 'km', 'kWh'];
   return (
     <>
       <TextInput

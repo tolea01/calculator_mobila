@@ -93,7 +93,7 @@ const Material = ({ form, name }) => {
         }
         sum = materialPrice * quantityTotal;
         break;
-      case 'l':
+      case 'litri':
       case 'bucata':
       case 'm/l':
         isDisabled = true;
@@ -200,7 +200,7 @@ const Material = ({ form, name }) => {
               defaultValue={0}
               name={`${name}[${index}].l`}
               onInputChange={() => calculateSum(index)}
-              label={'Lățimea(grosimea)'}
+              label={'Grosimea'}
               disabled={disabledFields[index]}
             />
           </Col>

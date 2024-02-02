@@ -20,7 +20,7 @@ const TextInput = ({
       rules={{
         required: true,
         pattern: {
-          value: /^[a-zA-Z]{2}/,
+          value: /^[a-zA-ZăâîșțĂÂÎȘȚ]{2}/,
         },
         minLength: 3,
       }}

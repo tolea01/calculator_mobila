@@ -64,10 +64,11 @@ const Cost = ({ form, name }) => {
     let sum = 0;
 
     switch (measureUnit) {
-      case 'l':
+      case 'litri':
       case 'bucata':
       case 'm/l':
       case 'km':
+      case 'kWh':
         sum = costPrice * quantity1;
         break;
       default:
@@ -144,16 +145,6 @@ const Cost = ({ form, name }) => {
               onInputChange={() => calculateSum(index)}
               label={`Cantitate(${form.getValues(`${name}[${index}].measure_unit`)})`}
               name={`${name}[${index}].quantity_1`}
-            />
-          </Col>
-          <Col xs={6} md={4} lg={2}>
-            <NumberInput
-              control={form.control}
-              placeholder={'Cantitate(total)'}
-              defaultValue={0}
-              disabled={true}
-              label={'Cantitate(total)'}
-              name={`${name}[${index}].total_quantity`}
             />
           </Col>
           <Col xs={6} md={4} lg={2}>
