@@ -1,6 +1,6 @@
 import { StyleSheet, Font } from '@react-pdf/renderer';
-import RobotoRegular from '../../../assets/fonts/Roboto-Regular.ttf';
-import RobotoBold from '../../../assets/fonts/Roboto-Bold.ttf';
+import RobotoRegular from '../../../../assets/fonts/Roboto-Regular.ttf';
+import RobotoBold from '../../../../assets/fonts/Roboto-Bold.ttf';
 
 Font.register({
   family: 'Roboto',

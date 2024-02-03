@@ -1,15 +1,15 @@
 import React from 'react';
 import { Page, Text, View, Document, Image } from '@react-pdf/renderer';
-import logo from '../../../assets/images/logo2.png';
-import QRCode from '../../../assets/images/qr-code.png';
+import logo from '../../../../assets/images/logo2.png';
+import QRCode from '../../../../assets/images/qr-code.png';
 import { styles } from './PDFStyles';
-import sponsorLogo1 from '../../../assets/images/blumb.png';
-import sponsorLogo2 from '../../../assets/images/company.png';
-import sponsorLogo3 from '../../../assets/images/crististil.png';
-import sponsorLogo4 from '../../../assets/images/eegger.png';
-import sponsorLogo5 from '../../../assets/images/hettich.png';
-import sponsorLogo6 from '../../../assets/images/kronospan.png';
-import sponsorLogo7 from '../../../assets/images/numina.png';
+import sponsorLogo1 from '../../../../assets/images/blumb.png';
+import sponsorLogo2 from '../../../../assets/images/company.png';
+import sponsorLogo3 from '../../../../assets/images/crististil.png';
+import sponsorLogo4 from '../../../../assets/images/eegger.png';
+import sponsorLogo5 from '../../../../assets/images/hettich.png';
+import sponsorLogo6 from '../../../../assets/images/kronospan.png';
+import sponsorLogo7 from '../../../../assets/images/numina.png';
 
 const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Pret', 'Suma'];
 

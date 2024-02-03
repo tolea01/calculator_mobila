@@ -7,7 +7,8 @@ import Material from './input_group/material/Material';
 import Service from './input_group/service/Service';
 import Cost from './input_group/cost/Cost';
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import PdfFile from '../pdf/PDFFile';
+import DetailedPdfFile from '../pdf/detailed_pdf/PDFFile';
+import SimplePdfFile from '../pdf/simple_pdf/PDFFile';
 import { useFieldArray } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import Delete from '../../../pages/main/Delete';
@@ -225,20 +226,33 @@ const Order = ({
                 onClick={() => onSubmit}
                 disabled={isLoading}
               >
-                <FaSave />
+                Salvează
+                <FaSave className='ms-2' />
               </Button>
 
               <PDFDownloadLink
-                document={<PdfFile invoiceData={dataToPrint} />}
+                document={<SimplePdfFile invoiceData={dataToPrint} />}
                 fileName={`CEC ${form.getValues('client')}`}
               >
                 <Button className='mx-3' variant='primary'>
-                  <FaDownload />
+                  PDF simplu
+                  <FaDownload className='ms-2' />
+                </Button>
+              </PDFDownloadLink>
+
+              <PDFDownloadLink
+                document={<DetailedPdfFile invoiceData={dataToPrint} />}
+                fileName={`CEC ${form.getValues('client')}`}
+              >
+                <Button className='me-3' variant='primary'>
+                  PDF detaliat
+                  <FaDownload className='ms-2' />
                 </Button>
               </PDFDownloadLink>
 
               <Button variant='danger' disabled={!id} onClick={handleShowDeleteModal}>
-                <FaTrash />
+                Șterge
+                <FaTrash className='ms-2' />
               </Button>
             </div>
           </>
