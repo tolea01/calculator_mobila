@@ -31,6 +31,7 @@ const Order = ({
   const orders = dataFromResponse?.data;
   const orderId = orders && orders.length > 0 ? orders[orders.length - 1].id + 1 : null;
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [downloadPDF, setDownloadPDF] = useState(false);
   const { fields, remove, append } = useFieldArray({
     control: form.control,
     name: 'product',
@@ -219,41 +220,54 @@ const Order = ({
               </Col>
             </Row>
 
-            <div className='mt-2 mb-3 d-flex justify-content-end'>
-              <Button
-                type='submit'
-                variant='success'
-                onClick={() => onSubmit}
-                disabled={isLoading}
-              >
-                Salvează
-                <FaSave className='ms-2' />
-              </Button>
+            <div className='mt-2 mb-5 d-flex flex-column align-items-end'>
+              <div>
+                <Button
+                  type='submit'
+                  variant='success'
+                  onClick={() => onSubmit}
+                  disabled={isLoading}
+                >
+                  Salvează
+                  <FaSave className='ms-2' />
+                </Button>
 
-              <PDFDownloadLink
-                document={<SimplePdfFile invoiceData={dataToPrint} />}
-                fileName={`CEC ${form.getValues('client')}`}
-              >
-                <Button className='mx-3' variant='primary'>
-                  PDF simplu
+                <Button
+                  className='mx-3'
+                  variant='primary'
+                  onClick={() => setDownloadPDF(true)}
+                >
+                  Descarcă PDF
                   <FaDownload className='ms-2' />
                 </Button>
-              </PDFDownloadLink>
 
-              <PDFDownloadLink
-                document={<DetailedPdfFile invoiceData={dataToPrint} />}
-                fileName={`CEC ${form.getValues('client')}`}
-              >
-                <Button className='me-3' variant='primary'>
-                  PDF detaliat
-                  <FaDownload className='ms-2' />
+                <Button variant='danger' disabled={!id} onClick={handleShowDeleteModal}>
+                  Șterge
+                  <FaTrash className='ms-2' />
                 </Button>
-              </PDFDownloadLink>
+              </div>
 
-              <Button variant='danger' disabled={!id} onClick={handleShowDeleteModal}>
-                Șterge
-                <FaTrash className='ms-2' />
-              </Button>
+              {downloadPDF && (
+                <div className='mt-3'>
+                  <PDFDownloadLink
+                    document={<SimplePdfFile invoiceData={dataToPrint} />}
+                    fileName={`CEC ${form.getValues('client')}`}
+                  >
+                    <Button className='mx-3' variant='primary'>
+                      PDF simplu
+                    </Button>
+                  </PDFDownloadLink>
+
+                  <PDFDownloadLink
+                    document={<DetailedPdfFile invoiceData={dataToPrint} />}
+                    fileName={`CEC ${form.getValues('client')}`}
+                  >
+                    <Button className='me-3' variant='primary'>
+                      PDF detaliat
+                    </Button>
+                  </PDFDownloadLink>
+                </div>
+              )}
             </div>
           </>
         )}
