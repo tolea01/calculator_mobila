@@ -220,8 +220,8 @@ const Order = ({
               </Col>
             </Row>
 
-            <div className='mt-2 mb-5 d-flex flex-column align-items-end'>
-              <div>
+            <div className='mt-2 mb-5'>
+              <div className='d-flex justify-content-end'>
                 <Button
                   type='submit'
                   variant='success'
@@ -248,7 +248,7 @@ const Order = ({
               </div>
 
               {downloadPDF && (
-                <div className='mt-3'>
+                <div className='mt-3 d-flex justify-content-end'>
                   <PDFDownloadLink
                     document={<SimplePdfFile invoiceData={dataToPrint} />}
                     fileName={`CEC ${form.getValues('client')}`}
@@ -262,9 +262,7 @@ const Order = ({
                     document={<DetailedPdfFile invoiceData={dataToPrint} />}
                     fileName={`CEC ${form.getValues('client')}`}
                   >
-                    <Button className='me-3' variant='primary'>
-                      PDF detaliat
-                    </Button>
+                    <Button variant='primary'>PDF detaliat</Button>
                   </PDFDownloadLink>
                 </div>
               )}

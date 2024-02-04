@@ -60,13 +60,7 @@ const Menu = () => {
         <AiOutlineMenuUnfold className='menu-button' size={35} onClick={toggleShow} />
       </div>
 
-      <Offcanvas
-        className='admin-panel'
-        show={show}
-        onHide={handleClose}
-        scroll={true}
-        backdrop={false}
-      >
+      <Offcanvas className='admin-panel' show={show} onHide={handleClose} scroll={true}>
         <Offcanvas.Header className='mb-5'>
           <Offcanvas.Title>Admin Panou</Offcanvas.Title>
           <AiOutlineClose className='admin-panel-close' onClick={handleClose} size={20} />
