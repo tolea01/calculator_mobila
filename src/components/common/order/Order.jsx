@@ -253,16 +253,34 @@ const Order = ({
                     document={<SimplePdfFile invoiceData={dataToPrint} />}
                     fileName={`CEC ${form.getValues('client')}`}
                   >
-                    <Button className='mx-3' variant='primary'>
-                      PDF simplu
-                    </Button>
+                    {({ loading }) =>
+                      loading ? (
+                        <Button className='mx-3' variant='primary' disabled={loading}>
+                          Se încarcă...
+                        </Button>
+                      ) : (
+                        <Button className='mx-3' variant='primary' disabled={loading}>
+                          PDF simplu
+                        </Button>
+                      )
+                    }
                   </PDFDownloadLink>
 
                   <PDFDownloadLink
                     document={<DetailedPdfFile invoiceData={dataToPrint} />}
                     fileName={`CEC ${form.getValues('client')}`}
                   >
-                    <Button variant='primary'>PDF detaliat</Button>
+                    {({ loading }) =>
+                      loading ? (
+                        <Button variant='primary' disabled={loading}>
+                          Se încarcă...
+                        </Button>
+                      ) : (
+                        <Button variant='primary' disabled={loading}>
+                          PDF detaliat
+                        </Button>
+                      )
+                    }
                   </PDFDownloadLink>
                 </div>
               )}
