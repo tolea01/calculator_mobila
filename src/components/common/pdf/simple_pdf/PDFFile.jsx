@@ -11,33 +11,6 @@ import sponsorLogo5 from '../../../../assets/images/hettich.png';
 import sponsorLogo6 from '../../../../assets/images/kronospan.png';
 import sponsorLogo7 from '../../../../assets/images/numina.png';
 
-const PdfTable = ({ columnNames, propertyNames, data, sum }) => (
-  <View>
-    <Text style={{ ...styles.textBold, ...styles.tableTitle }}>{columnNames[0]}</Text>
-    <View style={styles.table}>
-      <View style={styles.tableRow}>
-        <View style={{ ...styles.tableCol, width: '50%' }}>
-          <Text style={{ ...styles.text, fontWeight: 'bold' }}>{columnNames[0]}</Text>
-        </View>
-        <View style={{ ...styles.tableCol, width: '50%' }}>
-          <Text style={{ ...styles.text, fontWeight: 'bold' }}>{columnNames[1]}</Text>
-        </View>
-      </View>
-      {data.map((row, rowIndex) => (
-        <View style={styles.tableRow} key={rowIndex}>
-          <View style={{ ...styles.tableCol, width: '50%' }}>
-            <Text>{row[propertyNames[0]] === 0 ? '-' : row[propertyNames[0]]}</Text>
-          </View>
-          <View style={{ ...styles.tableCol, width: '50%' }}>
-            <Text>{row[propertyNames[1]] === 0 ? '-' : row[propertyNames[1]]}</Text>
-          </View>
-        </View>
-      ))}
-    </View>
-    <Text style={styles.totalValue}>Total: {sum} lei</Text>
-  </View>
-);
-
 const PdfFile = ({ invoiceData }) => {
   const { id, client, address, phone, product, reduce, totalAmount } = invoiceData;
   const currentDate = new Date();
@@ -47,8 +20,17 @@ const PdfFile = ({ invoiceData }) => {
     .toString()
     .padStart(2, '0')}.${currentDate.getFullYear()}`;
 
-  const calculateTotalSum = (data) => {
-    return data.reduce((total, row) => total + parseFloat(row.sum), 0);
+  const calculateTotalSum = (prod) => {
+    const materialsSum = prod.materials.reduce(
+      (acc, curr) => acc + parseFloat(curr.sum),
+      0,
+    );
+    const servicesSum = prod.services.reduce(
+      (acc, curr) => acc + parseFloat(curr.sum),
+      0,
+    );
+    const costsSum = prod.costs.reduce((acc, curr) => acc + parseFloat(curr.sum), 0);
+    return (materialsSum + servicesSum + costsSum).toFixed(2);
   };
 
   return (
@@ -86,87 +68,78 @@ const PdfFile = ({ invoiceData }) => {
           </View>
         </View>
 
-        {/* Body with tables */}
+        {/* Body with table */}
         <View style={styles.body}>
-          {Array.isArray(product) &&
-            product.length > 0 &&
-            product.map((prod, prodIndex) => (
-              <View key={prodIndex}>
-                <Text style={{ ...styles.textBold, ...styles.productTitle }}>
-                  {prod.name}
-                </Text>
-
-                {prod.materials && prod.materials.length > 0 && (
-                  <PdfTable
-                    columnNames={['Materiale', 'Suma totala']}
-                    propertyNames={['material', 'sum']}
-                    data={prod.materials}
-                    sum={calculateTotalSum(prod.materials)}
-                  />
-                )}
-
-                {prod.services && prod.services.length > 0 && (
-                  <PdfTable
-                    columnNames={['Servicii', 'Suma totala']}
-                    propertyNames={['service', 'sum']}
-                    data={prod.services}
-                    sum={calculateTotalSum(prod.services)}
-                  />
-                )}
-
-                {prod.costs && prod.costs.length > 0 && (
-                  <PdfTable
-                    columnNames={['Cheltuieli', 'Suma totala']}
-                    propertyNames={['cost', 'sum']}
-                    data={prod.costs}
-                    sum={calculateTotalSum(prod.costs)}
-                  />
-                )}
+          {Array.isArray(product) && product.length > 0 && (
+            <View>
+              <View style={styles.table}>
+                <View style={styles.tableRow}>
+                  <View style={{ ...styles.tableCol, width: '50%' }}>
+                    <Text style={{ ...styles.text, fontWeight: 'bold' }}>Produs</Text>
+                  </View>
+                  <View style={{ ...styles.tableCol, width: '50%' }}>
+                    <Text style={{ ...styles.text, fontWeight: 'bold' }}>
+                      Suma totala
+                    </Text>
+                  </View>
+                </View>
+                {product.map((prod) => (
+                  <View style={styles.tableRow} key={prod.id}>
+                    <View style={{ ...styles.tableCol, width: '50%' }}>
+                      <Text>{prod.name}</Text>
+                    </View>
+                    <View style={{ ...styles.tableCol, width: '50%' }}>
+                      <Text>{calculateTotalSum(prod)}</Text>
+                    </View>
+                  </View>
+                ))}
               </View>
-            ))}
-        </View>
+              <Text style={styles.totalValue}>Total: {totalAmount} lei</Text>
+            </View>
+          )}
 
-        {/* Legal agreement */}
-        <View style={styles.legalAgreementContainer}>
-          <Text style={styles.legalAgreementContent}>
-            Subsemnatul/Subsemnata, {client}, domiciliat în {address} și contactabil la
-            numărul de telefon {phone}, declar că am primit, am citit și am înțeles în
-            totalitate factura cu numărul {id} emisă de către DIA-GREAT WOOD SRL.
-          </Text>
-          <Text style={styles.legalAgreementContent}>
-            Prin prezenta, declar că nu am nicio obiecție sau pretenție împotriva
-            companiei în legătură cu produsele/serviciile furnizate sau cu prețurile
-            aferente acestora.
-          </Text>
-          <Text style={styles.legalAgreementContent}>
-            În semn de acord, semnez prezenta declarație fără nici o obiecție.
-          </Text>
-          <Text style={styles.legalAgreementDate}>{formattedDate}</Text>
-        </View>
-
-        {/* Signature Lines */}
-        <View style={styles.signatureContainer}>
-          {/* Left Signature Line */}
-          <View style={styles.signatureLine}>
-            <Text style={styles.signatureText}>Semnătura Companiei</Text>
+          {/* Legal agreement */}
+          <View style={styles.legalAgreementContainer}>
+            <Text style={styles.legalAgreementContent}>
+              Subsemnatul/Subsemnata, {client}, domiciliat în {address} și contactabil la
+              numărul de telefon {phone}, declar că am primit, am citit și am înțeles în
+              totalitate factura cu numărul {id} emisă de către DIA-GREAT WOOD SRL.
+            </Text>
+            <Text style={styles.legalAgreementContent}>
+              Prin prezenta, declar că nu am nicio obiecție sau pretenție împotriva
+              companiei în legătură cu produsele/serviciile furnizate sau cu prețurile
+              aferente acestora.
+            </Text>
+            <Text style={styles.legalAgreementContent}>
+              În semn de acord, semnez prezenta declarație fără nici o obiecție.
+            </Text>
+            <Text style={styles.legalAgreementDate}>{formattedDate}</Text>
           </View>
 
-          {/* Right Signature Line */}
-          <View style={styles.signatureLine}>
-            <Text style={styles.signatureText}>Semnătura Clientului</Text>
-          </View>
-        </View>
+          {/* Signature Lines */}
+          <View style={styles.signatureContainer}>
+            {/* Left Signature Line */}
+            <View style={styles.signatureLine}>
+              <Text style={styles.signatureText}>Semnătura Companiei</Text>
+            </View>
 
-        {/* Sponsor Logos */}
-        <View style={styles.sponsorLogosContainer}>
-          <View style={styles.sponsorRow}>
-            <Image src={sponsorLogo1} style={styles.sponsorLogo} />
-            <Image src={sponsorLogo2} style={styles.sponsorLogo} />
-            <Image src={sponsorLogo3} style={styles.sponsorLogo} />
-            <Image src={sponsorLogo4} style={styles.sponsorLogo} />
-            <Image src={sponsorLogo7} style={styles.sponsorLogo} />
-            <Image src={sponsorLogo5} style={styles.sponsorLogo} />
-            <Image src={sponsorLogo6} style={styles.sponsorLogo} />
+            {/* Right Signature Line */}
+            <View style={styles.signatureLine}>
+              <Text style={styles.signatureText}>Semnătura Clientului</Text>
+            </View>
+          </View>
+
+          {/* Sponsor Logos */}
+          <View style={styles.sponsorLogosContainer}>
+            <View style={styles.sponsorRow}>
+              <Image src={sponsorLogo1} style={styles.sponsorLogo} />
+              <Image src={sponsorLogo2} style={styles.sponsorLogo} />
+              <Image src={sponsorLogo3} style={styles.sponsorLogo} />
+              <Image src={sponsorLogo4} style={styles.sponsorLogo} />
+              <Image src={sponsorLogo7} style={styles.sponsorLogo} />
+              <Image src={sponsorLogo5} style={styles.sponsorLogo} />
+              <Image src={sponsorLogo6} style={styles.sponsorLogo} />
+            </View>
           </View>
         </View>
       </Page>
