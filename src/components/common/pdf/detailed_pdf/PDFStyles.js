@@ -5,7 +5,7 @@ import RobotoBold from '../../../../assets/fonts/Roboto-Bold.ttf';
 Font.register({
   family: 'Roboto',
   fonts: [
-    { src: RobotoRegular, fontWeight: 'normal' },
+    { src: RobotoRegular, fontWeight: 'semibold' },
     { src: RobotoBold, fontWeight: 'bold' },
   ],
 });
@@ -57,6 +57,13 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
 
+  tableColText: {
+    fontFamily: 'Roboto',
+    fontWeight: 'semibold',
+    fontSize: 12,
+    marginBottom: 0,
+  },
+
   tableTitle: {
     marginBottom: 5,
     textAlign: 'center',
@@ -89,7 +96,7 @@ export const styles = StyleSheet.create({
 
   text: {
     fontFamily: 'Roboto',
-    fontWeight: 'normal',
+    fontWeight: 'semibold',
     fontSize: 12,
     marginBottom: 4,
   },
@@ -119,6 +126,7 @@ export const styles = StyleSheet.create({
 
   signatureText: {
     fontFamily: 'Roboto',
+    fontWeight: 'semibold',
     textAlign: 'center',
     fontSize: 8,
     position: 'absolute',
@@ -133,12 +141,14 @@ export const styles = StyleSheet.create({
 
   legalAgreementContent: {
     fontFamily: 'Roboto',
+    fontWeight: 'semibold',
     fontSize: 12,
     marginBottom: 4,
   },
 
   legalAgreementDate: {
     fontFamily: 'Roboto',
+    fontWeight: 'semibold',
     fontSize: 12,
     textAlign: 'right',
     marginBottom: 5,

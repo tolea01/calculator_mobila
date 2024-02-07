@@ -46,7 +46,7 @@ const PdfTable = ({ columnNames, propertyNames, data, sum }) => (
             style={{ ...styles.tableCol, width: `${100 / columnNames.length}%` }}
             key={index}
           >
-            <Text style={{ ...styles.text, fontWeight: 'bold' }}>{col}</Text>
+            <Text style={{ ...styles.tableColText, fontWeight: 'bold' }}>{col}</Text>
           </View>
         ))}
       </View>
@@ -57,7 +57,7 @@ const PdfTable = ({ columnNames, propertyNames, data, sum }) => (
               style={{ ...styles.tableCol, width: `${100 / columnNames.length}%` }}
               key={propIndex}
             >
-              <Text>{row[prop] === 0 ? '-' : row[prop]}</Text>
+              <Text style={styles.tableColText}>{row[prop] === 0 ? '-' : row[prop]}</Text>
             </View>
           ))}
         </View>

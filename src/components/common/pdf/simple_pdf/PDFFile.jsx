@@ -75,10 +75,12 @@ const PdfFile = ({ invoiceData }) => {
               <View style={styles.table}>
                 <View style={styles.tableRow}>
                   <View style={{ ...styles.tableCol, width: '50%' }}>
-                    <Text style={{ ...styles.text, fontWeight: 'bold' }}>Produs</Text>
+                    <Text style={{ ...styles.tableColText, fontWeight: 'bold' }}>
+                      Produs
+                    </Text>
                   </View>
                   <View style={{ ...styles.tableCol, width: '50%' }}>
-                    <Text style={{ ...styles.text, fontWeight: 'bold' }}>
+                    <Text style={{ ...styles.tableColText, fontWeight: 'bold' }}>
                       Suma totala
                     </Text>
                   </View>
@@ -86,10 +88,10 @@ const PdfFile = ({ invoiceData }) => {
                 {product.map((prod) => (
                   <View style={styles.tableRow} key={prod.id}>
                     <View style={{ ...styles.tableCol, width: '50%' }}>
-                      <Text>{prod.name}</Text>
+                      <Text style={styles.tableColText}>{prod.name}</Text>
                     </View>
                     <View style={{ ...styles.tableCol, width: '50%' }}>
-                      <Text>{calculateTotalSum(prod)}</Text>
+                      <Text style={styles.tableColText}>{calculateTotalSum(prod)}</Text>
                     </View>
                   </View>
                 ))}
