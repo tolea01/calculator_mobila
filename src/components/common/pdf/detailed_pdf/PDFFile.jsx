@@ -11,28 +11,28 @@ import sponsorLogo5 from '../../../../assets/images/hettich.png';
 import sponsorLogo6 from '../../../../assets/images/kronospan.png';
 import sponsorLogo7 from '../../../../assets/images/numina.png';
 
-const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Pret', 'Suma'];
+const costTableCols = ['Cheltuieli', 'Un/m', 'Cantitate', 'Preț', 'Suma'];
 
 const materialTableCols = [
   'Materiale',
   'Un/m',
   'Lungimea',
-  'Inaltimea',
+  'Înălțimea',
   'Grosimea',
-  'Unitati',
+  'Unități',
   'Cantitate',
-  'Pret',
+  'Preț',
   'Suma',
 ];
 const serviceTableCols = [
   'Servicii',
   'Un/m',
   'Lungimea',
-  'Inaltimea',
+  'Înălțimea',
   'Grosimea',
-  'Unitati',
+  'Unități',
   'Cantitate',
-  'Pret',
+  'Preț',
   'Suma',
 ];
 
