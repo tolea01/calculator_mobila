@@ -32,14 +32,17 @@ const Order = ({
   const orderId = orders && orders.length > 0 ? orders[orders.length - 1].id + 1 : null;
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [downloadPDF, setDownloadPDF] = useState(false);
+  const [totalAmountBeforeReduction, setTotalAmountBeforeReduction] = useState(0);
   const { fields, remove, append } = useFieldArray({
     control: form.control,
     name: 'product',
   });
+
   const dataToPrint = {
     id: id || orderId || 'neidentificat',
     ...form.getValues(),
     totalAmount,
+    totalAmountBeforeReduction,
   };
 
   useEffect(() => {
@@ -71,6 +74,7 @@ const Order = ({
     const totalAmountAfterReduction = totalAmountBeforeReduction - reductionAmount;
 
     setTotalAmount(totalAmountAfterReduction.toFixed(2));
+    setTotalAmountBeforeReduction(totalAmountBeforeReduction.toFixed(2));
   }, [form.watch()]);
 
   useEffect(() => {

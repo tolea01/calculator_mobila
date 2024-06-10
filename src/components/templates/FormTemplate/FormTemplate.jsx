@@ -46,7 +46,7 @@ const FormTemplate = ({
             <div className='d-flex justify-content-center'>
               <Button
                 variant='success'
-                className='d-flex justify-content-center align-items-center save-button'
+                className='d-flex justify-content-center align-items-center save-button mb-3'
                 type='submit'
                 disabled={isLoading}
               >

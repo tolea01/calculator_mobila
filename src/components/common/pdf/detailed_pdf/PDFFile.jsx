@@ -24,6 +24,7 @@ const materialTableCols = [
   'Preț',
   'Suma',
 ];
+
 const serviceTableCols = [
   'Servicii',
   'Un/m',
@@ -57,7 +58,13 @@ const PdfTable = ({ columnNames, propertyNames, data, sum }) => (
               style={{ ...styles.tableCol, width: `${100 / columnNames.length}%` }}
               key={propIndex}
             >
-              <Text style={styles.tableColText}>{row[prop] === 0 ? '-' : row[prop]}</Text>
+              <Text style={styles.tableColText}>
+                {prop === 'quantity'
+                  ? getQuantity(row)
+                  : row[prop] === 0
+                    ? '-'
+                    : row[prop]}
+              </Text>
             </View>
           ))}
         </View>
@@ -67,8 +74,21 @@ const PdfTable = ({ columnNames, propertyNames, data, sum }) => (
   </View>
 );
 
+const getQuantity = (row) => {
+  return row.total_quantity === '0.00' ? row.quantity_1 : row.total_quantity;
+};
+
 const PdfFile = ({ invoiceData }) => {
-  const { id, client, address, phone, product, reduce, totalAmount } = invoiceData;
+  const {
+    id,
+    client,
+    address,
+    phone,
+    product,
+    reduce,
+    totalAmount,
+    totalAmountBeforeReduction,
+  } = invoiceData;
   const currentDate = new Date();
   const formattedDate = `${currentDate.getDate().toString().padStart(2, '0')}.${(
     currentDate.getMonth() + 1
@@ -104,7 +124,16 @@ const PdfFile = ({ invoiceData }) => {
             <Text style={styles.text}>Client: {client}</Text>
             <Text style={styles.text}>Telefon: {phone}</Text>
             <Text style={styles.text}>Adresa: {address}</Text>
-            <Text style={styles.text}>Reducere: {reduce}%</Text>
+            {reduce !== 0 && (
+              <>
+                <Text style={styles.text}>
+                  Reducere din suma serviciilor prestate: {reduce}%
+                </Text>
+                <Text style={styles.text}>
+                  Suma fără reducere: {totalAmountBeforeReduction} lei
+                </Text>
+              </>
+            )}
             <Text style={styles.text}>Suma calculată: {totalAmount} lei</Text>
           </View>
 
@@ -135,7 +164,7 @@ const PdfFile = ({ invoiceData }) => {
                       'H',
                       'l',
                       'units',
-                      'quantity_1',
+                      'quantity',
                       'price',
                       'sum',
                     ]}
@@ -154,7 +183,7 @@ const PdfFile = ({ invoiceData }) => {
                       'H',
                       'l',
                       'units',
-                      'quantity_1',
+                      'quantity',
                       'price',
                       'sum',
                     ]}
@@ -166,7 +195,7 @@ const PdfFile = ({ invoiceData }) => {
                 {prod.costs && prod.costs.length > 0 && (
                   <PdfTable
                     columnNames={costTableCols}
-                    propertyNames={['cost', 'measure_unit', 'quantity_1', 'price', 'sum']}
+                    propertyNames={['cost', 'measure_unit', 'quantity', 'price', 'sum']}
                     data={prod.costs}
                     sum={calculateTotalSum(prod.costs)}
                   />

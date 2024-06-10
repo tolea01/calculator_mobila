@@ -12,7 +12,16 @@ import sponsorLogo6 from '../../../../assets/images/kronospan.png';
 import sponsorLogo7 from '../../../../assets/images/numina.png';
 
 const PdfFile = ({ invoiceData }) => {
-  const { id, client, address, phone, product, reduce, totalAmount } = invoiceData;
+  const {
+    id,
+    client,
+    address,
+    phone,
+    product,
+    reduce,
+    totalAmount,
+    totalAmountBeforeReduction,
+  } = invoiceData;
   const currentDate = new Date();
   const formattedDate = `${currentDate.getDate().toString().padStart(2, '0')}.${(
     currentDate.getMonth() + 1
@@ -57,7 +66,16 @@ const PdfFile = ({ invoiceData }) => {
             <Text style={styles.text}>Client: {client}</Text>
             <Text style={styles.text}>Telefon: {phone}</Text>
             <Text style={styles.text}>Adresa: {address}</Text>
-            <Text style={styles.text}>Reducere: {reduce}%</Text>
+            {reduce !== 0 && (
+              <>
+                <Text style={styles.text}>
+                  Reducere din suma serviciilor prestate: {reduce}%
+                </Text>
+                <Text style={styles.text}>
+                  Suma fără reducere: {totalAmountBeforeReduction} lei
+                </Text>
+              </>
+            )}
             <Text style={styles.text}>Suma calculată: {totalAmount} lei</Text>
           </View>
 
