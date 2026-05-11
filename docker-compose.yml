@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: calculator_mobila_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./strapi
+      dockerfile: Dockerfile
+    container_name: calculator_mobila_backend
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      NODE_ENV: production
+      APP_KEYS: "toChange1,toChange2,toChange3,toChange4"
+      API_TOKEN_SALT: "toChangeApiTokenSalt"
+      ADMIN_JWT_SECRET: "toChangeAdminJwtSecret"
+      JWT_SECRET: "toChangeJwtSecret"
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: .tmp/data.db
+    volumes:
+      - strapi_data:/app/.tmp
+      - strapi_uploads:/app/public/uploads
+    ports:
+      - "1337:1337"
+    restart: unless-stopped
+
+volumes:
+  strapi_data:
+  strapi_uploads:
