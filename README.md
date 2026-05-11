@@ -1,70 +1,171 @@
-# Getting Started with Create React App
+# Calculator Mobila
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack furniture quotation and order management application with:
+- **Frontend**: React (Create React App)
+- **Backend**: Strapi v4 (SQLite by default)
 
-## Available Scripts
+This repository includes production-ready Docker setup and a GitHub Actions CI/CD pipeline.
 
-In the project directory, you can run:
+## Architecture
 
-### `npm start`
+- `src/` — React client application.
+- `strapi/` — Strapi CMS/API for business entities (orders, materials, costs, services, customers, details).
+- `Dockerfile` — Production image for frontend (React build served by Nginx).
+- `strapi/Dockerfile` — Production image for backend.
+- `docker-compose.yml` — Local orchestration for frontend + backend.
+- `.github/workflows/ci-cd.yml` — CI/CD pipeline.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Prerequisites
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Node.js **20.x**
+- npm **9+**
+- Docker + Docker Compose plugin
 
-### `npm test`
+## Local Development (without Docker)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1) Frontend
+```bash
+npm ci
+npm start
+```
+Frontend runs on `http://localhost:3000`.
 
-### `npm run build`
+### 2) Backend (Strapi)
+```bash
+cd strapi
+npm ci
+npm run develop
+```
+Backend runs on `http://localhost:1337`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Environment Configuration
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+This project uses environment variables for both frontend and backend.
 
-### `npm run eject`
+### Frontend (`.env`)
+Create a `.env` in the repository root (or copy from `.env.example`):
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```env
+REACT_APP_SERVER_URL=http://localhost:1337/api
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Used by the React app to call Strapi APIs.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Backend (`strapi/.env`)
+Create `strapi/.env` (or copy from `strapi/.env.example`) with at least:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```env
+HOST=0.0.0.0
+PORT=1337
+NODE_ENV=development
+APP_KEYS=changeMe1,changeMe2,changeMe3,changeMe4
+API_TOKEN_SALT=changeMeApiTokenSalt
+ADMIN_JWT_SECRET=changeMeAdminJwtSecret
+TRANSFER_TOKEN_SALT=changeMeTransferTokenSalt
+JWT_SECRET=changeMeJwtSecret
+DATABASE_CLIENT=sqlite
+DATABASE_FILENAME=.tmp/data.db
+```
 
-## Learn More
+> In production, always use strong secrets and store them in a secure secret manager (or GitHub Secrets for CI/CD).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Production-like Run with Docker Compose
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+From repository root:
 
-### Code Splitting
+```bash
+docker compose up --build -d
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Services:
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:1337`
 
-### Analyzing the Bundle Size
+Stop services:
+```bash
+docker compose down
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Reset containers + volumes:
+```bash
+docker compose down -v
+```
 
-### Making a Progressive Web App
+## Docker Configuration Details
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Frontend Dockerfile
+- Multi-stage build for small runtime image.
+- Uses Node 20 Alpine to build static assets.
+- Serves compiled app with Nginx on port `80`.
 
-### Advanced Configuration
+### Backend Dockerfile
+- Uses Node 20 Alpine.
+- Installs production dependencies.
+- Builds Strapi admin panel and starts Strapi on port `1337`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Environment Variables (backend)
+Configured in `docker-compose.yml`:
+- `HOST`, `PORT`, `NODE_ENV`
+- `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `JWT_SECRET`
+- `DATABASE_CLIENT`, `DATABASE_FILENAME`
 
-### Deployment
+> **Important:** Replace placeholder secrets with strong values before deploying.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## CI/CD (GitHub Actions)
 
-### `npm run build` fails to minify
+Pipeline file: `.github/workflows/ci-cd.yml`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Trigger Rules
+- Pull requests targeting `main`
+- Pushes to `main`
+
+### Jobs
+1. **frontend-ci**
+   - Installs frontend dependencies.
+   - Builds React app.
+
+2. **backend-ci**
+   - Installs Strapi dependencies.
+   - Builds Strapi admin/backend.
+
+3. **docker** *(only on push to `main`)*
+   - Builds Docker images.
+   - Pushes images to **GitHub Container Registry (GHCR)**:
+     - `ghcr.io/<owner>/<repo>/frontend:latest`
+     - `ghcr.io/<owner>/<repo>/backend:latest`
+
+## Deployment Notes
+
+- The provided workflow is registry-ready and can be extended with deployment jobs (e.g., VPS via SSH, Kubernetes, ECS, Azure Web App).
+- For production:
+  - Store all secrets in GitHub Secrets.
+  - Use a managed database if moving beyond SQLite.
+  - Put Strapi behind a reverse proxy (Nginx/Traefik) with TLS.
+  - Add health checks and monitoring.
+
+## Useful Commands
+
+### Frontend
+```bash
+npm run build
+npm test
+```
+
+### Backend
+```bash
+cd strapi
+npm run build
+npm run start
+```
+
+### Docker
+```bash
+docker compose ps
+docker compose logs -f frontend
+docker compose logs -f backend
+```
+
+## License
+
+Internal/project-specific unless otherwise specified.
