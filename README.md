@@ -1,59 +1,132 @@
-# Calculator Mobila
+# Furniture Calculator
 
-A full-stack furniture quotation and order management application with:
-- **Frontend**: React (Create React App)
-- **Backend**: Strapi v4 (SQLite by default)
+A full-stack application for calculating furniture quotations and managing furniture orders.
 
-This repository includes production-ready Docker setup and a GitHub Actions CI/CD pipeline.
+The project includes:
 
-## Architecture
+- a React frontend for managing orders, materials, services, costs, and details;
+- a Strapi v4 backend for the API and data storage;
+- SQLite as the default local database;
+- Docker configuration for running the full application quickly;
+- PDF generation for created orders.
 
-- `src/` — React client application.
-- `strapi/` — Strapi CMS/API for business entities (orders, materials, costs, services, customers, details).
-- `Dockerfile` — Production image for frontend (React build served by Nginx).
-- `strapi/Dockerfile` — Production image for backend.
-- `docker-compose.yml` — Local orchestration for frontend + backend.
-- `.github/workflows/ci-cd.yml` — CI/CD pipeline.
+## Features
 
-## Prerequisites
+- Create, edit, and delete orders.
+- Create, edit, and delete materials.
+- Create, edit, and delete services.
+- Create, edit, and delete costs.
+- Create, edit, and delete furniture details/accessories.
+- Automatically calculate order totals based on materials, services, costs, and discount.
+- Search through the main lists.
+- Export simple and detailed PDF documents for orders.
+- Automatically seed demo data when the backend starts for the first time.
 
-- Node.js **20.x**
-- npm **9+**
-- Docker + Docker Compose plugin
+## Technologies
 
-## Local Development (without Docker)
+- React 18
+- Create React App
+- React Router
+- React Bootstrap
+- Axios
+- React Hook Form
+- React PDF
+- Strapi 4.15
+- SQLite
+- Docker and Docker Compose
+- Nginx for serving the production frontend container
 
-### 1) Frontend
-```bash
-npm ci
-npm start
+## Project Structure
+
+```text
+calculator_mobila/
+  src/                    React frontend application
+  public/                 Frontend public files
+  strapi/                 Strapi backend
+  strapi/src/api/         API models, routes, controllers, and services
+  Dockerfile              Docker image for the frontend
+  strapi/Dockerfile       Docker image for the backend
+  docker-compose.yml      Frontend + backend orchestration
+  nginx.conf              Nginx configuration for React routes
+  .env.example            Frontend environment example
 ```
-Frontend runs on `http://localhost:3000`.
 
-### 2) Backend (Strapi)
+## Requirements
+
+The recommended way to run the project is with Docker.
+
+For Docker:
+
+- Docker Desktop
+- Docker Compose plugin
+
+For running without Docker:
+
+- Node.js 20.x
+- npm 9+
+
+Important: the Strapi backend uses `better-sqlite3`. On Windows, installation may fail with Node.js 22 if Visual Studio Build Tools are not installed. For local development without Docker, Node.js 20 is recommended.
+
+## Quick Start With Docker
+
+From the project root:
+
 ```bash
-cd strapi
-npm ci
-npm run develop
+docker compose up --build -d
 ```
-Backend runs on `http://localhost:1337`.
 
+The application will be available at:
 
-## Environment Configuration
+- Frontend: http://localhost:3000
+- Strapi backend: http://localhost:1337
+- Strapi admin: http://localhost:1337/admin
 
-This project uses environment variables for both frontend and backend.
+Check running containers:
 
-### Frontend (`.env`)
-Create a `.env` in the repository root (or copy from `.env.example`):
+```bash
+docker compose ps
+```
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+Reset containers and Docker volumes:
+
+```bash
+docker compose down -v
+```
+
+The `-v` option removes the SQLite volume used by Strapi. On the next startup, demo data will be created again.
+
+## Local Development Without Docker
+
+### 1. Frontend Setup
+
+Create a `.env` file in the project root:
 
 ```env
 REACT_APP_SERVER_URL=http://localhost:1337/api
 ```
 
-Used by the React app to call Strapi APIs.
+Install dependencies and start the frontend:
 
-### Backend (`strapi/.env`)
-Create `strapi/.env` (or copy from `strapi/.env.example`) with at least:
+```bash
+npm ci
+npm start
+```
+
+The frontend runs at:
+
+```text
+http://localhost:3000
+```
+
+### 2. Strapi Backend Setup
+
+Create `strapi/.env`:
 
 ```env
 HOST=0.0.0.0
@@ -68,104 +141,70 @@ DATABASE_CLIENT=sqlite
 DATABASE_FILENAME=.tmp/data.db
 ```
 
-> In production, always use strong secrets and store them in a secure secret manager (or GitHub Secrets for CI/CD).
-
-## Production-like Run with Docker Compose
-
-From repository root:
+Then start the backend:
 
 ```bash
-docker compose up --build -d
+cd strapi
+npm ci
+npm run develop
 ```
 
-Services:
-- Frontend: `http://localhost:3000`
-- Backend: `http://localhost:1337`
+The backend runs at:
 
-Stop services:
-```bash
-docker compose down
+```text
+http://localhost:1337
 ```
 
-Reset containers + volumes:
-```bash
-docker compose down -v
+## Demo Data
+
+When the backend starts, `strapi/src/index.js` runs bootstrap logic and automatically creates demo data if it does not already exist.
+
+The demo data includes:
+
+- materials such as `PAL Alb Kronospan 18mm`, `MDF Vopsit Mat`, and `Cant ABS 2mm`;
+- services such as `Debitare PAL`, `Aplicare Cant ABS`, and `Montaj mobilier`;
+- costs such as `Suruburi si dibluri`, `Adeziv D3`, and `Combustibil livrare`;
+- demo customers;
+- demo orders.
+
+The bootstrap logic also enables public API permissions required by the React frontend. This allows the frontend to read, create, update, and delete data without logging in to the Strapi admin panel.
+
+## Main API Endpoints
+
+The frontend communicates with Strapi through the URL configured in `REACT_APP_SERVER_URL`.
+
+Used endpoints:
+
+```text
+/api/orderrs
+/api/materials
+/api/services
+/api/costs
+/api/details
+/api/customers
 ```
 
-## Docker Configuration Details
+## Build
 
-### Frontend Dockerfile
-- Multi-stage build for small runtime image.
-- Uses Node 20 Alpine to build static assets.
-- Serves compiled app with Nginx on port `80`.
+Build the frontend:
 
-### Backend Dockerfile
-- Uses Node 20 Alpine.
-- Installs production dependencies.
-- Builds Strapi admin panel and starts Strapi on port `1337`.
-
-### Environment Variables (backend)
-Configured in `docker-compose.yml`:
-- `HOST`, `PORT`, `NODE_ENV`
-- `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `JWT_SECRET`
-- `DATABASE_CLIENT`, `DATABASE_FILENAME`
-
-> **Important:** Replace placeholder secrets with strong values before deploying.
-
-## CI/CD (GitHub Actions)
-
-Pipeline file: `.github/workflows/ci-cd.yml`
-
-### Trigger Rules
-- Pull requests targeting `main`
-- Pushes to `main`
-
-### Jobs
-1. **frontend-ci**
-   - Installs frontend dependencies.
-   - Builds React app.
-
-2. **backend-ci**
-   - Installs Strapi dependencies.
-   - Builds Strapi admin/backend.
-
-3. **docker** *(only on push to `main`)*
-   - Builds Docker images.
-   - Pushes images to **GitHub Container Registry (GHCR)**:
-     - `ghcr.io/<owner>/<repo>/frontend:latest`
-     - `ghcr.io/<owner>/<repo>/backend:latest`
-
-## Deployment Notes
-
-- The provided workflow is registry-ready and can be extended with deployment jobs (e.g., VPS via SSH, Kubernetes, ECS, Azure Web App).
-- For production:
-  - Store all secrets in GitHub Secrets.
-  - Use a managed database if moving beyond SQLite.
-  - Put Strapi behind a reverse proxy (Nginx/Traefik) with TLS.
-  - Add health checks and monitoring.
-
-## Useful Commands
-
-### Frontend
 ```bash
 npm run build
-npm test
 ```
 
-### Backend
+Build the backend:
+
 ```bash
 cd strapi
 npm run build
-npm run start
 ```
 
-### Docker
+## Useful Commands
+
 ```bash
+docker compose up --build -d
 docker compose ps
 docker compose logs -f frontend
 docker compose logs -f backend
+docker compose down
 ```
-
-## License
-
-Internal/project-specific unless otherwise specified.
