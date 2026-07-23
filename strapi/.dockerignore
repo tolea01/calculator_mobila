@@ -1,0 +1,8 @@
+node_modules
+.tmp
+build
+dist
+.cache
+.git
+.idea
+npm-debug.log*
